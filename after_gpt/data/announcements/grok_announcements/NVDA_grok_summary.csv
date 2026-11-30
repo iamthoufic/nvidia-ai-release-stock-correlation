@@ -1,0 +1,18 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-11-03,Grok 1 / 1.5,Grok 1 Launched (Beta for X Premium+),44.02,45.309,43.723,45.004,398180980,390,2.2353,UP
+2024-04-12,Grok 1 / 1.5,Grok 1.5 Vision (Multimodal) Announced,89.699,90.175,87.53,88.23,392934430,390,-1.6377,DOWN
+2024-05-15,Grok 1 / 1.5,Grok 1.5 Released to All X Premium Users,92.472,94.861,91.599,94.656,390254310,390,2.3618,UP
+2024-08-14,Grok 2,Grok 2 + Grok 2 Mini Released — Image Generation Added,118.49,118.6,114.07,117.97,316261374,390,-0.4389,DOWN
+2024-09-19,Grok 2,xAI API Public Beta Launched ($25 Free Credits),117.625,119.66,117.45,117.98,254882513,390,0.3018,UP
+2024-12-11,Grok 2,Grok Free for All X Users + Web & iOS App Beta,137.405,140.17,135.21,139.27,156551778,390,1.3573,UP
+2025-02-04,Grok 2,Standalone Grok Android App Launched,116.94,121.2,116.7,118.68,217599462,390,1.4879,UP
+2025-02-18,Grok 3,Grok 3 Released — Think Mode + DeepSearch,141.25,143.44,137.925,139.41,190113983,390,-1.3027,DOWN
+2025-02-20,Grok 3,Grok 3 Made Free for All Users — Tops App Store,140.13,140.53,136.79,140.12,129173954,390,-0.0071,DOWN
+2025-05-28,Grok 3,xAI + Telegram Integration Announced ($300M Deal),136.05,137.25,134.79,134.812,216226729,390,-0.9103,DOWN
+2025-07-09,Grok 4,Grok 4 + Grok 4 Heavy Released — Multi-Agent Architecture,161.19,164.42,161.16,162.83,164452492,390,1.0174,UP
+2025-11-17,Grok 4,Grok 4.1 Default Model Rollout Begins,185.9,189.0,184.32,186.59,178031812,390,0.3712,UP
+2025-11-19,Grok 4,Grok 4.1 + Grok 4.1 Fast Officially Released + Agent Tools API,184.8,187.854,182.83,186.78,276352543,390,1.0714,UP
+2026-01-28,Grok 4.2+,Grok Imagine API Launched — Video Generation,191.29,192.35,189.84,191.53,99338751,390,0.1255,UP
+2026-02-17,Grok 4.2+,Grok 4.2 Released as Public Beta,181.72,187.15,179.18,184.98,143315333,390,1.794,UP
+2026-03-03,Grok 4.2+,Grok 4.20 Beta 2 Released,178.477,180.9,176.92,179.99,158696421,390,0.8475,UP
+2026-04-17,Grok 4.2+,Grok 4.3 Beta Released,199.88,201.7,199.27,201.65,138912086,390,0.8855,UP

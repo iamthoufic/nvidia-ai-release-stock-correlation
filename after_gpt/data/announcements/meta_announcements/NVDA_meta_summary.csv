@@ -1,0 +1,18 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-02-24,Llama 1 / 2,Llama 1 Released — First Meta Open-Source LLM,23.225,23.474,22.947,23.285,561639270,390,0.2583,UP
+2023-07-18,Llama 1 / 2,"Llama 2 Released — Open Commercial License, 70B Model + Llama 2 x Microsoft Azure Partnership Announced",46.701,47.896,45.734,47.5,538967310,390,1.7109,UP
+2023-09-27,Llama 1 / 2,Meta AI Assistant Launched on WhatsApp/Instagram/FB/Messenger,42.33,42.872,41.629,42.468,418823370,390,0.326,UP
+2023-11-06,Llama 1 / 2,Meta Connect — AI Features + Ray-Ban Meta Glasses Launched,45.284,45.935,44.899,45.756,384440970,390,1.0405,UP
+2024-01-18,Llama 1 / 2,Meta FAIR + GenAI Teams Merged Into Unified AI Division,57.26,57.6,56.107,57.098,463476700,390,-0.2825,DOWN
+2024-04-18,Llama 3 / 3.x,"Llama 3 Released — 8B & 70B, Open Standard for Its Time + Meta AI Assistant Upgraded with Llama 3 + Image Generation",84.977,86.19,82.402,84.658,429759100,390,-0.3754,DOWN
+2024-07-23,Llama 3 / 3.x,Llama 3.1 Released — 405B Competes with GPT-4 Open-Weight,122.965,124.69,122.1,122.43,152219135,388,-0.4351,DOWN
+2024-09-25,Llama 3 / 3.x,Llama 3.2 Released — First Multimodal + Edge Models + Meta Connect 2024 — Ray-Ban Meta Glasses AI + Orion AR Preview,122.25,124.93,122.2,123.56,269937031,388,1.0716,UP
+2024-12-06,Llama 3 / 3.x,Llama 3.3 Released — 70B Matches 3.1-405B at Lower Cost,144.63,145.7,141.31,142.4,161847470,390,-1.5419,DOWN
+2025-03-11,Llama 3 / 3.x,Llama 1 Billion Downloads Milestone Announced,107.005,112.236,104.77,108.64,327408267,390,1.528,UP
+2025-04-29,Llama 4 / Meta AI App,LlamaCon 2025 — Llama API Launched + Meta AI Standalone App,107.87,110.2,107.82,108.92,151211128,390,0.9734,UP
+2025-05-14,Llama 4 / Meta AI App,Meta AI Reaches 1 Billion Monthly Active Users,133.17,135.435,131.68,135.347,247241234,390,1.6348,UP
+2025-05-20,Llama 4 / Meta AI App,Llama for Startups Program Launched,134.29,134.58,132.62,134.38,145947731,390,0.067,UP
+2025-06-30,Llama 4 / Meta AI App,Meta Superintelligence Labs (MSL) Founded,158.405,158.66,155.96,157.87,144354449,390,-0.3377,DOWN
+2025-09-17,Llama 4 / Meta AI App,Meta Connect 2025 — Ray-Ban Meta Display + Oakley AI Glasses,172.58,173.2,168.41,170.21,192885875,390,-1.3733,DOWN
+2026-04-08,Muse Spark / MSL,Muse Spark Released — First Model from Meta Superintelligence Labs,184.45,185.25,180.31,182.1,126534650,390,-1.2741,DOWN
+2026-04-29,Muse Spark / MSL,LlamaCon 2026 Held — AI Infrastructure + Model Roadmap,212.715,212.715,207.576,209.315,103762245,390,-1.5984,DOWN

@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDAAnthropicData symbol="NVDA" exchange="NASDAQ" company="Anthropic" generated="2026-11-30T16:31:59.230835" total_events="24">
+  <AnnouncementDay era="Claude 1-2">
+    <Date>2023-03-14</Date>
+    <Announcement>Claude 1 Public Launch (API + Claude Instant)</Announcement>
+    <Open>23.496</Open>
+    <High>24.219</High>
+    <Low>23.46</Low>
+    <Close>24.062</Close>
+    <Volume>437202720</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.4089</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 1-2">
+    <Date>2023-05-11</Date>
+    <Announcement>Claude 100K Context Window Released</Announcement>
+    <Open>28.896</Open>
+    <High>28.95</High>
+    <Low>28.246</Low>
+    <Close>28.581</Close>
+    <Volume>303912540</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.0901</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 1-2">
+    <Date>2023-07-11</Date>
+    <Announcement>Claude 2 Released — Public Access + 100K Tokens</Announcement>
+    <Open>42.481</Open>
+    <High>42.733</High>
+    <Low>42.067</Low>
+    <Close>42.401</Close>
+    <Volume>268721270</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1883</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 1-2">
+    <Date>2023-11-21</Date>
+    <Announcement>Claude 2.1 Released — 200K Context Window</Announcement>
+    <Open>50.126</Open>
+    <High>50.517</High>
+    <Low>49.222</Low>
+    <Close>49.989</Close>
+    <Volume>446840500</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2723</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3">
+    <Date>2024-03-04</Date>
+    <Announcement>Claude 3 Family Launched (Haiku, Sonnet, Opus)</Announcement>
+    <Open>84.338</Open>
+    <High>87.695</High>
+    <Low>83.806</Low>
+    <Close>85.251</Close>
+    <Volume>647950650</Volume>
+    <MinuteBars>389</MinuteBars>
+    <PctChange>1.0831</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3">
+    <Date>2024-05-30</Date>
+    <Announcement>Tool Use GA Across Claude 3 on API + Bedrock + Vertex</Announcement>
+    <Open>114.617</Open>
+    <High>115.819</High>
+    <Low>109.672</Low>
+    <Close>110.554</Close>
+    <Volume>446571220</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.5448</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3">
+    <Date>2024-06-20</Date>
+    <Announcement>Claude 3.5 Sonnet Released — Beats Opus at Lower Cost</Announcement>
+    <Open>139.85</Open>
+    <High>140.76</High>
+    <Low>129.53</Low>
+    <Close>130.72</Close>
+    <Volume>471375217</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-6.5284</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3">
+    <Date>2024-07-09</Date>
+    <Announcement>Claude.ai Artifacts Launched (Interactive Canvas)</Announcement>
+    <Open>130.31</Open>
+    <High>133.82</High>
+    <Low>128.66</Low>
+    <Close>131.45</Close>
+    <Volume>263442542</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.8748</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3">
+    <Date>2024-08-22</Date>
+    <Announcement>Prompt Caching Launched on Claude API</Announcement>
+    <Open>130.03</Open>
+    <High>130.75</High>
+    <Low>123.1</Low>
+    <Close>123.79</Close>
+    <Volume>336529856</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-4.7989</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3">
+    <Date>2024-10-22</Date>
+    <Announcement>Claude 3.5 Sonnet v2 + Computer Use Public Beta + Claude 3.5 Haiku Announced + Claude for Desktop Beta</Announcement>
+    <Open>142.27</Open>
+    <High>144.42</High>
+    <Low>141.78</Low>
+    <Close>143.57</Close>
+    <Volume>204674595</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.9138</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3">
+    <Date>2024-11-13</Date>
+    <Announcement>Model Context Protocol (MCP) Introduced</Announcement>
+    <Open>149.05</Open>
+    <High>149.33</High>
+    <Low>145.91</Low>
+    <Close>146.42</Close>
+    <Volume>154470055</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.7645</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3">
+    <Date>2024-12-12</Date>
+    <Announcement>Claude 3.5 Haiku Generally Available</Announcement>
+    <Open>137.1</Open>
+    <High>138.41</High>
+    <Low>135.8</Low>
+    <Close>137.31</Close>
+    <Volume>135591889</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.1532</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3.7-4">
+    <Date>2025-02-24</Date>
+    <Announcement>Claude 3.7 Sonnet Launched — Hybrid Reasoning Model + Claude Code Research Preview Launched</Announcement>
+    <Open>136.755</Open>
+    <High>138.59</High>
+    <Low>130.09</Low>
+    <Close>130.1</Close>
+    <Volume>211395657</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-4.8664</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3.7-4">
+    <Date>2025-03-12</Date>
+    <Announcement>Web Search Launched in Claude</Announcement>
+    <Open>114.12</Open>
+    <High>116.76</High>
+    <Low>112.88</Low>
+    <Close>115.74</Close>
+    <Volume>296901734</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.4196</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3.7-4">
+    <Date>2025-04-09</Date>
+    <Announcement>Claude for Education Released</Announcement>
+    <Open>98.88</Open>
+    <High>115.1</High>
+    <Low>97.53</Low>
+    <Close>114.25</Close>
+    <Volume>543552205</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>15.5441</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3.7-4">
+    <Date>2025-05-22</Date>
+    <Announcement>Claude Opus 4 + Claude Sonnet 4 Launched + Claude Code Generally Available</Announcement>
+    <Open>132.18</Open>
+    <High>134.25</High>
+    <Low>131.555</Low>
+    <Close>132.79</Close>
+    <Volume>169858724</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4614</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3.7-4">
+    <Date>2025-08-01</Date>
+    <Announcement>Claude Opus 4.1 Released</Announcement>
+    <Open>174.09</Open>
+    <High>176.54</High>
+    <Low>170.89</Low>
+    <Close>173.59</Close>
+    <Volume>186605579</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2872</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3.7-4">
+    <Date>2025-10-15</Date>
+    <Announcement>Claude Haiku 4.5 Released</Announcement>
+    <Open>184.84</Open>
+    <High>184.87</High>
+    <Low>177.29</Low>
+    <Close>179.87</Close>
+    <Volume>190593393</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.6888</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 3.7-4">
+    <Date>2025-10-20</Date>
+    <Announcement>Claude Code Web Version + Sandboxing Launched</Announcement>
+    <Open>183.07</Open>
+    <High>185.2</High>
+    <Low>181.73</Low>
+    <Close>182.57</Close>
+    <Volume>115520938</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2731</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 4.6+">
+    <Date>2026-01-30</Date>
+    <Announcement>Claude Cowork Research Preview Launched</Announcement>
+    <Open>191.215</Open>
+    <High>194.49</High>
+    <Low>189.47</Low>
+    <Close>191.285</Close>
+    <Volume>133482742</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.0366</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 4.6+">
+    <Date>2026-02-05</Date>
+    <Announcement>Claude Opus 4.6 Released — 1M Token Context Window</Announcement>
+    <Open>174.925</Open>
+    <High>176.81</High>
+    <Low>171.03</Low>
+    <Close>171.82</Close>
+    <Volume>112645520</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.775</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 4.6+">
+    <Date>2026-02-17</Date>
+    <Announcement>Claude Sonnet 4.6 Released</Announcement>
+    <Open>181.72</Open>
+    <High>187.15</High>
+    <Low>179.18</Low>
+    <Close>184.98</Close>
+    <Volume>143315333</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.794</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 4.6+">
+    <Date>2026-04-01</Date>
+    <Announcement>Claude Opus 4.7 Released</Announcement>
+    <Open>176.0</Open>
+    <High>177.37</High>
+    <Low>174.76</Low>
+    <Close>175.8</Close>
+    <Volume>139801515</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1136</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Claude 4.6+">
+    <Date>2026-05-28</Date>
+    <Announcement>Claude Opus 4.8 Released</Announcement>
+    <Open>211.275</Open>
+    <High>215.519</High>
+    <Low>211.222</Low>
+    <Close>214.3</Close>
+    <Volume>110138338</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.4318</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+</NVDAAnthropicData>

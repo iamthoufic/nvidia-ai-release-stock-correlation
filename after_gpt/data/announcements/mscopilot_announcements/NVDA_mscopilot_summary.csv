@@ -1,0 +1,26 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-02-07,Bing Chat / Launch,Bing Chat Launched — GPT-4 Powered AI Search (1M Waitlist),21.382,22.259,21.15,22.172,632120640,390,3.6947,UP
+2023-03-16,Bing Chat / Launch,Bing Chat Opens to Public — No Waitlist Required,24.027,25.588,23.894,25.542,541793390,390,6.3054,UP
+2023-03-17,Bing Chat / Launch,Microsoft 365 Copilot First Announced at Work Trend Index,25.982,26.399,25.668,25.713,668810600,390,-1.0353,DOWN
+2023-05-23,Bing Chat / Launch,Microsoft Build 2023 — Copilot Integrated into Windows 11,31.0,31.288,30.631,30.693,332858510,390,-0.9903,DOWN
+2023-07-18,Bing Chat / Launch,Microsoft Inspire — M365 Copilot Priced at $30/user/month,46.701,47.896,45.734,47.5,538967310,390,1.7109,UP
+2023-09-21,Bing Chat / Launch,Microsoft Copilot Unified Brand Announced + Windows Rollout,41.583,42.1,40.98,41.006,425281160,390,-1.3876,DOWN
+2023-09-26,Bing Chat / Launch,Copilot Rolls Out in Windows 11 + Bing + Edge,42.001,42.82,41.655,41.912,376606960,390,-0.2119,DOWN
+2023-11-01,M365 Copilot / Enterprise,Microsoft 365 Copilot GA for Enterprise — Word/Excel/Teams,40.884,42.381,40.869,42.31,415987900,390,3.4879,UP
+2023-11-15,M365 Copilot / Enterprise,Bing Chat Rebranded to Microsoft Copilot — Unified Naming,49.935,49.96,48.2,48.909,452021900,390,-2.0547,DOWN
+2023-12-26,M365 Copilot / Enterprise,Copilot Standalone App Launched on Android,48.968,49.6,48.95,49.281,219716110,390,0.6392,UP
+2024-01-25,M365 Copilot / Enterprise,Dedicated Copilot Key Announced for Windows Keyboards,62.15,62.719,60.916,61.644,449463070,390,-0.8142,DOWN
+2024-05-20,Copilot+ PC / Pro,"Copilot+ PC Announced — On-Device AI, Recall Feature",93.75,95.2,93.44,94.834,300986680,390,1.1563,UP
+2024-05-21,Copilot+ PC / Pro,Microsoft Build 2024 — Copilot Studio GA + Team Copilot,93.599,95.4,93.18,95.351,305450380,390,1.8718,UP
+2024-06-18,Copilot+ PC / Pro,Copilot+ PCs Go on Sale — First AI PC Category,131.04,136.33,130.77,135.68,269702570,390,3.5409,UP
+2024-09-16,Copilot+ PC / Pro,M365 Copilot Phase 2 — OneDrive Integration + AI Agents,116.26,118.18,114.36,116.77,219990052,390,0.4388,UP
+2024-10-01,Copilot+ PC / Pro,Copilot Wave 2 — Copilot Pages + Agents in M365,121.5,122.39,115.79,116.95,265676687,390,-3.7449,DOWN
+2024-11-19,Copilot+ PC / Pro,Microsoft Ignite 2024 — Copilot Actions + Researcher Agent,141.325,147.13,140.99,146.99,196536934,390,4.0085,UP
+2025-01-15,Agentic Copilot,Microsoft 365 Copilot App Launched — Unified Work Assistant,133.63,136.425,131.29,136.2,160035977,390,1.9232,UP
+2025-04-04,Agentic Copilot,Copilot Reaches 100M Monthly Active Users (Commercial),98.9,100.124,92.11,94.32,483321451,390,-4.6309,DOWN
+2025-05-19,Agentic Copilot,Microsoft Build 2025 — Copilot Studio + MCP + AI Agents,132.41,135.87,132.41,135.49,174907570,390,2.3261,UP
+2025-09-17,Agentic Copilot,Microsoft Ignite 2025 — Copilot Vision + Deep Research,172.58,173.2,168.41,170.21,192885875,390,-1.3733,DOWN
+2025-11-24,Agentic Copilot,GPT-5 Rolls Out to Copilot Studio — GA for US/EU,179.5,183.48,176.48,182.55,226841305,390,1.6992,UP
+2026-01-15,100M MAU / Build 2026,Copilot on WhatsApp Discontinued,186.49,189.7,186.33,187.14,168417775,390,0.3485,UP
+2026-03-24,100M MAU / Build 2026,"Copilot Chat Available in Teams Chats, Channels & Meetings",174.762,176.22,173.98,175.31,123014468,390,0.3136,UP
+2026-05-19,100M MAU / Build 2026,Microsoft Build 2026 — Copilot Agentic Loops + Multi-Agent,219.695,224.48,217.91,220.63,114901697,390,0.4256,UP

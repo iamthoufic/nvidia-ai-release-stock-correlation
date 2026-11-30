@@ -1,0 +1,29 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-04-11,Qwen 1 / 1.5,Tongyi Qianwen (Qwen) Announced at Alibaba Cloud Summit,27.724,27.79,27.126,27.169,287513710,390,-2.0001,DOWN
+2023-08-03,Qwen 1 / 1.5,Qwen-7B Open-Source Weights Released (Apache 2.0),43.8,45.118,43.8,44.514,308994500,390,1.6301,UP
+2023-09-25,Qwen 1 / 1.5,Qwen Approved by Chinese Government for Public Release,41.591,42.536,41.177,42.229,395880350,390,1.534,UP
+2023-11-02,Qwen 1 / 1.5,Qwen-1.8B Released — Low-Latency Edge Deployment,43.328,43.884,42.894,43.511,378310280,390,0.4224,UP
+2023-12-14,Qwen 1 / 1.5,Qwen-72B + Qwen-1.8B Weights Released for Download,48.475,48.67,47.422,48.35,360727860,390,-0.2579,DOWN
+2024-04-02,Qwen 1 / 1.5,Qwen1.5-32B Released,88.47,90.094,87.62,89.447,406624980,390,1.1043,UP
+2024-04-25,Qwen 1 / 1.5,Qwen1.5-110B Released — Largest Open-Source MoE at Time,78.868,83.323,78.223,82.601,390458310,390,4.7332,UP
+2024-06-06,Qwen 2 / 2.5,"Qwen2 Released — 5 Sizes, Beats Llama 3 70B",124.091,125.587,118.32,120.941,635341290,390,-2.5385,DOWN
+2024-07-16,Qwen 2 / 2.5,Qwen2-Audio Released — Voice Chat Mode,128.41,129.04,124.58,126.315,192389940,389,-1.6315,DOWN
+2024-08-09,Qwen 2 / 2.5,Qwen2-Audio-Instruct Released — Improved Audio-Language,105.57,106.6,103.44,104.71,275528830,390,-0.8146,DOWN
+2024-09-05,Qwen 2 / 2.5,Qwen2-VL Released — Vision-Language Multimodal Model,105.25,109.639,105.25,107.24,280287514,389,1.8907,UP
+2024-09-19,Qwen 2 / 2.5,"Qwen2.5 Series Released — 7 Sizes, 100+ Languages",117.625,119.66,117.45,117.98,254882513,390,0.3018,UP
+2024-11-12,Qwen 2 / 2.5,Qwen2.5-Coder-32B Released — Matches GPT-4o on Coding,146.735,149.62,146.01,148.4,174276784,390,1.1347,UP
+2025-01-28,QwQ / Qwen2.5-Max,Qwen2.5-Max Released — Outperforms DeepSeek V3,121.81,129.0,116.26,129.0,18186127,390,5.9026,UP
+2025-02-25,QwQ / Qwen2.5-Max,Qwen2.5-Max Open-Source Weights Released,129.96,130.2,124.44,126.63,248344375,390,-2.5623,DOWN
+2025-03-05,QwQ / Qwen2.5-Max,QwQ-32B GA Released — Full Reasoning Model,117.52,118.278,114.51,117.29,249075169,390,-0.1957,DOWN
+2025-03-24,QwQ / Qwen2.5-Max,Qwen2.5-VL-32B Released — Visual Reasoning Upgrade,119.89,122.22,119.34,121.23,180347533,390,1.1177,UP
+2025-03-27,QwQ / Qwen2.5-Max,Qwen2.5-Omni Released — Multimodal Text + Audio + Video,111.345,114.45,110.67,111.43,204128064,390,0.0763,UP
+2025-04-29,Qwen 3,"Qwen3 Released — 235B MoE, Hybrid Thinking Mode",107.87,110.2,107.82,108.92,151211128,390,0.9734,UP
+2025-07-21,Qwen 3,Qwen3-235B-A22B-Instruct-2507 Released — 256K Context,172.735,173.38,171.06,171.46,103726063,390,-0.7381,DOWN
+2025-08-15,Qwen 3,Qwen-Image-Edit Released — Semantic Image Editing,181.76,181.9,178.045,180.44,136654326,390,-0.7262,DOWN
+2026-01-26,Qwen 3.x / 3.7,Qwen3-Max-Thinking Released — Flagship Reasoning Model,187.07,189.12,185.99,186.39,103183023,390,-0.3635,DOWN
+2026-02-04,Qwen 3.x / 3.7,Qwen3.5 Released — Agentic Coding + MCP Support,179.44,179.57,171.91,174.2,165275617,390,-2.9202,DOWN
+2026-03-02,Qwen 3.x / 3.7,Alibaba Unifies Brand — All AI Products Renamed Qwen,174.8,183.46,174.64,182.35,1374003406,390,4.3192,UP
+2026-04-02,Qwen 3.x / 3.7,Qwen3.6-Plus Released — Agentic Coding Benchmark Leader,172.18,177.48,171.37,177.4,126563662,390,3.0317,UP
+2026-04-15,Qwen 3.x / 3.7,Qwen3.6-35B-A3B Released — Open-Weight MoE,196.56,200.395,195.75,198.85,7304638,390,1.165,UP
+2026-04-22,Qwen 3.x / 3.7,Qwen3.6-27B Released,201.0,202.5,199.32,202.42,91762360,390,0.7065,UP
+2026-05-18,Qwen 3.x / 3.7,Qwen3.7 Max + Plus Released — Latest Flagship Models,229.82,230.0,218.37,222.35,130625763,390,-3.2504,DOWN

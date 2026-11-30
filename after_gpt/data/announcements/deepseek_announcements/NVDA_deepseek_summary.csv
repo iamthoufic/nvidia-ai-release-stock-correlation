@@ -1,0 +1,17 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction,Market_Note
+2023-11-02,V1 / V2 / Coder,DeepSeek Coder Released — First Open-Source Code Model,43.328,43.884,42.894,43.511,378310280,390,0.4224,UP,
+2023-11-29,V1 / V2 / Coder,DeepSeek-LLM (7B & 67B) Released — General Purpose Models,48.379,48.762,47.86,48.135,332055210,390,-0.5044,DOWN,
+2024-01-11,V1 / V2 / Coder,DeepSeek-MoE Released — Mixture of Experts Architecture,54.999,55.346,53.56,54.83,575609000,390,-0.3073,DOWN,
+2024-03-14,V1 / V2 / Coder,DeepSeek-VL Released — Vision-Language Model,89.577,90.646,86.6,88.036,569705590,390,-1.7203,DOWN,
+2024-05-07,V1 / V2 / Coder,"DeepSeek-V2 Released — Strong MoE Performance, Low Cost",91.086,91.781,89.012,90.535,414042730,390,-0.6049,DOWN,
+2024-06-17,V1 / V2 / Coder,"DeepSeek-Coder-V2 Released — 236B, Beats GPT-4 on Coding",132.78,133.73,129.58,131.09,260857195,390,-1.2728,DOWN,
+2024-07-16,V1 / V2 / Coder,DeepSeek-V2.5 Update Released,128.41,129.04,124.58,126.315,192389940,389,-1.6315,DOWN,
+2024-09-05,V1 / V2 / Coder,DeepSeek-V2.5-0905 Update + API Pricing Cut,105.25,109.639,105.25,107.24,280287514,389,1.8907,UP,
+2024-12-26,V3 / R1 Disruption,"DeepSeek-V3 Released — 671B MoE, MIT License, $6M Training",139.525,140.85,137.73,139.89,105514531,390,0.2616,UP,
+2025-01-10,V3 / R1 Disruption,DeepSeek Chatbot App Launched (iOS + Android),137.37,137.675,134.22,135.86,180485293,390,-1.0992,DOWN,
+2025-01-27,V3 / R1 Disruption,DeepSeek #1 on US App Store — NVDA Stock Drops 18%,124.79,128.4,116.7,118.51,744983889,390,-5.0325,DOWN,🚨 HISTORIC — NVDA -17% this day
+2025-03-24,R1 Upgrades / V3.x,DeepSeek-V3-0324 Released — Improved Reasoning + Coding,119.89,122.22,119.34,121.23,180347533,390,1.1177,UP,
+2025-04-30,R1 Upgrades / V3.x,DeepSeek-Prover-V2 Released — Mathematical Proof Model,104.47,108.88,104.08,108.775,178955422,390,4.1208,UP,
+2025-05-28,R1 Upgrades / V3.x,"DeepSeek-R1-0528 Released — Major R1 Upgrade, MIT License",136.05,137.25,134.79,134.812,216226729,390,-0.9103,DOWN,
+2025-08-01,R1 Upgrades / V3.x,DeepSeek-V3.1 Released — DeepThink Toggle Mode,174.09,176.54,170.89,173.59,186605579,390,-0.2872,DOWN,
+2026-04-24,V4,DeepSeek-V4 Pro + V4 Flash Released — Open-Source,199.96,210.95,199.81,208.19,192529958,390,4.1158,UP,

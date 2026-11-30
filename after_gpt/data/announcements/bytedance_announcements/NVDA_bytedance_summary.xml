@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDAByteDanceData symbol="NVDA" exchange="NASDAQ" company="ByteDance / Doubao" generated="2026-11-30T16:32:00.104970" total_events="16">
+  <AnnouncementDay era="Doubao Beta / Launch">
+    <Date>2023-08-17</Date>
+    <Announcement>Doubao (AI Chatbot) Invitation-Only Beta Launched</Announcement>
+    <Open>43.97</Open>
+    <High>44.062</High>
+    <Low>43.001</Low>
+    <Close>43.343</Close>
+    <Volume>420836840</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.426</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Doubao Beta / Launch">
+    <Date>2023-09-12</Date>
+    <Announcement>Doubao Public Release — China's First Major AI Chatbot</Announcement>
+    <Open>44.738</Open>
+    <High>45.653</High>
+    <Low>44.531</Low>
+    <Close>44.869</Close>
+    <Volume>330045340</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.2928</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Doubao Large Model / Price War">
+    <Date>2024-05-15</Date>
+    <Announcement>Doubao Large Model Officially Released — 99% Price Cut + Doubao API Enterprise Platform (Volcano Engine) Launched</Announcement>
+    <Open>92.472</Open>
+    <High>94.861</High>
+    <Low>91.599</Low>
+    <Close>94.656</Close>
+    <Volume>390254310</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.3618</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Doubao Large Model / Price War">
+    <Date>2024-08-21</Date>
+    <Announcement>Doubao Major Upgrade — 20.3% Overall Capability Increase</Announcement>
+    <Open>127.315</Open>
+    <High>129.35</High>
+    <Low>126.66</Low>
+    <Close>128.45</Close>
+    <Volume>237817536</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.8915</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Doubao Large Model / Price War">
+    <Date>2024-09-24</Date>
+    <Announcement>Doubao Video Generation Model Preview Released</Announcement>
+    <Open>116.515</Open>
+    <High>121.8</High>
+    <Low>115.38</Low>
+    <Close>120.95</Close>
+    <Volume>312005786</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.8064</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Doubao Large Model / Price War">
+    <Date>2024-10-16</Date>
+    <Announcement>Volcano Engine FORCE Conference — Doubao Vision + Updates</Announcement>
+    <Open>133.955</Open>
+    <High>136.62</High>
+    <Low>131.58</Low>
+    <Close>135.71</Close>
+    <Volume>243485781</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.3101</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Doubao Large Model / Price War">
+    <Date>2024-12-18</Date>
+    <Announcement>Doubao 1.8 + Seedance 1.5 Pro Released — 50T Daily Tokens</Announcement>
+    <Open>133.87</Open>
+    <High>136.7</High>
+    <Low>128.41</Low>
+    <Close>128.83</Close>
+    <Volume>319023705</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.7648</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Seed Series / Reasoning">
+    <Date>2025-01-22</Date>
+    <Announcement>Doubao 1.5 Pro + 1.5-Vision-Pro Released</Announcement>
+    <Open>144.75</Open>
+    <High>147.79</High>
+    <Low>143.67</Low>
+    <Close>147.04</Close>
+    <Volume>209013263</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.582</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Seed Series / Reasoning">
+    <Date>2025-04-17</Date>
+    <Announcement>Seed-Thinking-v1.5 Public Beta — Beats DeepSeek R1</Announcement>
+    <Open>104.425</Open>
+    <High>104.47</High>
+    <Low>100.05</Low>
+    <Close>101.41</Close>
+    <Volume>271933290</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.8872</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Seed Series / Reasoning">
+    <Date>2025-05-13</Date>
+    <Announcement>Seed1.5-VL Released — SOTA on 38/60 Multimodal Benchmarks</Announcement>
+    <Open>124.97</Open>
+    <High>131.219</High>
+    <Low>124.47</Low>
+    <Close>129.84</Close>
+    <Volume>303810981</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.8969</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Seed Series / Reasoning">
+    <Date>2025-08-01</Date>
+    <Announcement>Doubao Surpasses DeepSeek — #1 China AI App by MAU</Announcement>
+    <Open>174.09</Open>
+    <High>176.54</High>
+    <Low>170.89</Low>
+    <Close>173.59</Close>
+    <Volume>186605579</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2872</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Seed Series / Reasoning">
+    <Date>2025-11-11</Date>
+    <Announcement>Doubao-Seed-Code Released — Advanced Coding Reasoning Model</Announcement>
+    <Open>195.155</Open>
+    <High>195.42</High>
+    <Low>191.3</Low>
+    <Close>193.23</Close>
+    <Volume>156297993</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.9864</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Seed 2.0 / 100M DAU">
+    <Date>2025-12-05</Date>
+    <Announcement>Doubao-Seed-ASR-2.0 Released — Speech Recognition Model</Announcement>
+    <Open>183.86</Open>
+    <High>184.66</High>
+    <Low>180.91</Low>
+    <Close>182.35</Close>
+    <Volume>115077339</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.8213</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Seed 2.0 / 100M DAU">
+    <Date>2025-12-18</Date>
+    <Announcement>Volcano Engine FORCE Winter — Doubao 1.8 + Seedance 1.5 Pro</Announcement>
+    <Open>174.53</Open>
+    <High>176.15</High>
+    <Low>171.82</Low>
+    <Close>174.01</Close>
+    <Volume>278887596</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2979</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Seed 2.0 / 100M DAU">
+    <Date>2025-12-24</Date>
+    <Announcement>Doubao DAU Surpasses 100 Million — China's #1 AI App</Announcement>
+    <Open>188.0</Open>
+    <High>188.72</High>
+    <Low>186.59</Low>
+    <Close>188.62</Close>
+    <Volume>46315819</Volume>
+    <MinuteBars>210</MinuteBars>
+    <PctChange>0.3298</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Seed 2.0 / 100M DAU">
+    <Date>2026-02-12</Date>
+    <Announcement>Seedance 2.0 Integrated into Doubao App — Went Viral</Announcement>
+    <Open>193.03</Open>
+    <High>193.6</High>
+    <Low>186.51</Low>
+    <Close>186.91</Close>
+    <Volume>107461471</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.1705</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+</NVDAByteDanceData>

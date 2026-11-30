@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDASarvamData symbol="NVDA" exchange="NASDAQ" company="Sarvam AI" generated="2026-11-30T16:32:00.371428" total_events="9">
+  <AnnouncementDay era="Platform / First Models">
+    <Date>2023-12-07</Date>
+    <Announcement>Sarvam AI $41M Series A — Lightspeed + Khosla + Peak XV</Announcement>
+    <Open>45.7</Open>
+    <High>46.629</High>
+    <Low>45.604</Low>
+    <Close>46.598</Close>
+    <Volume>304790980</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.965</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Platform / First Models">
+    <Date>2024-08-13</Date>
+    <Announcement>Sarvam Full-Stack GenAI Platform Launched — 10 Indian Languages + Shuka 1.0 Released — India's First Open-Source AudioLM + Bulbul v1 TTS Released — Indian Language Text-to-Speech + Saaras ASR Released — Indian Language Speech Recognition</Announcement>
+    <Open>112.43</Open>
+    <High>116.23</High>
+    <Low>111.58</Low>
+    <Close>116.17</Close>
+    <Volume>278014748</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.3265</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Platform / First Models">
+    <Date>2024-10-24</Date>
+    <Announcement>Sarvam-1 Released — 2B Indic LLM Trained From Scratch</Announcement>
+    <Open>140.82</Open>
+    <High>141.35</High>
+    <Low>138.46</Low>
+    <Close>140.4</Close>
+    <Volume>155830103</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2983</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="IndiaAI Mission / Sovereign LLM">
+    <Date>2025-05-01</Date>
+    <Announcement>Bulbul v2 Released — 11 Indian Language TTS Upgrade</Announcement>
+    <Open>113.1</Open>
+    <High>114.94</High>
+    <Low>111.32</Low>
+    <Close>111.53</Close>
+    <Volume>207295994</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.3882</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="IndiaAI Mission / Sovereign LLM">
+    <Date>2025-05-23</Date>
+    <Announcement>Sarvam-M Released — 24B Hybrid Reasoning Model</Announcement>
+    <Open>129.99</Open>
+    <High>132.68</High>
+    <Low>129.17</Low>
+    <Close>131.31</Close>
+    <Volume>183665307</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0155</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="30B / 105B Flagship LLMs">
+    <Date>2026-02-05</Date>
+    <Announcement>Bulbul V3 Released — 35+ Voices, 11 Languages (Day 1 of 14) + Sarvam Vision Released — 3B VLM for OCR &amp; Document Parsing</Announcement>
+    <Open>174.925</Open>
+    <High>176.81</High>
+    <Low>171.03</Low>
+    <Close>171.82</Close>
+    <Volume>112645520</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.775</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="30B / 105B Flagship LLMs">
+    <Date>2026-02-10</Date>
+    <Announcement>Saaras V3 Released — 22 Indian Languages + English ASR</Announcement>
+    <Open>191.405</Open>
+    <High>192.48</High>
+    <Low>188.12</Low>
+    <Close>188.61</Close>
+    <Volume>114796800</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.4603</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="30B / 105B Flagship LLMs">
+    <Date>2026-02-18</Date>
+    <Announcement>Sarvam-30B + Sarvam-105B Released at India AI Impact Summit</Announcement>
+    <Open>188.75</Open>
+    <High>190.37</High>
+    <Low>186.76</Low>
+    <Close>187.89</Close>
+    <Volume>294393204</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.4556</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="30B / 105B Flagship LLMs">
+    <Date>2026-02-20</Date>
+    <Announcement>Sarvam-105B Beta (Indus) Released to Public</Announcement>
+    <Open>186.52</Open>
+    <High>190.33</High>
+    <Low>185.938</Low>
+    <Close>189.83</Close>
+    <Volume>132818051</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.7746</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+</NVDASarvamData>

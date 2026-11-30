@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDAGrokData symbol="NVDA" exchange="NASDAQ" company="xAI" generated="2026-11-30T16:31:59.304805" total_events="17">
+  <AnnouncementDay era="Grok 1 / 1.5">
+    <Date>2023-11-03</Date>
+    <Announcement>Grok 1 Launched (Beta for X Premium+)</Announcement>
+    <Open>44.02</Open>
+    <High>45.309</High>
+    <Low>43.723</Low>
+    <Close>45.004</Close>
+    <Volume>398180980</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.2353</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 1 / 1.5">
+    <Date>2024-04-12</Date>
+    <Announcement>Grok 1.5 Vision (Multimodal) Announced</Announcement>
+    <Open>89.699</Open>
+    <High>90.175</High>
+    <Low>87.53</Low>
+    <Close>88.23</Close>
+    <Volume>392934430</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.6377</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 1 / 1.5">
+    <Date>2024-05-15</Date>
+    <Announcement>Grok 1.5 Released to All X Premium Users</Announcement>
+    <Open>92.472</Open>
+    <High>94.861</High>
+    <Low>91.599</Low>
+    <Close>94.656</Close>
+    <Volume>390254310</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.3618</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 2">
+    <Date>2024-08-14</Date>
+    <Announcement>Grok 2 + Grok 2 Mini Released — Image Generation Added</Announcement>
+    <Open>118.49</Open>
+    <High>118.6</High>
+    <Low>114.07</Low>
+    <Close>117.97</Close>
+    <Volume>316261374</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.4389</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 2">
+    <Date>2024-09-19</Date>
+    <Announcement>xAI API Public Beta Launched ($25 Free Credits)</Announcement>
+    <Open>117.625</Open>
+    <High>119.66</High>
+    <Low>117.45</Low>
+    <Close>117.98</Close>
+    <Volume>254882513</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.3018</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 2">
+    <Date>2024-12-11</Date>
+    <Announcement>Grok Free for All X Users + Web &amp; iOS App Beta</Announcement>
+    <Open>137.405</Open>
+    <High>140.17</High>
+    <Low>135.21</Low>
+    <Close>139.27</Close>
+    <Volume>156551778</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.3573</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 2">
+    <Date>2025-02-04</Date>
+    <Announcement>Standalone Grok Android App Launched</Announcement>
+    <Open>116.94</Open>
+    <High>121.2</High>
+    <Low>116.7</Low>
+    <Close>118.68</Close>
+    <Volume>217599462</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.4879</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 3">
+    <Date>2025-02-18</Date>
+    <Announcement>Grok 3 Released — Think Mode + DeepSearch</Announcement>
+    <Open>141.25</Open>
+    <High>143.44</High>
+    <Low>137.925</Low>
+    <Close>139.41</Close>
+    <Volume>190113983</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.3027</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 3">
+    <Date>2025-02-20</Date>
+    <Announcement>Grok 3 Made Free for All Users — Tops App Store</Announcement>
+    <Open>140.13</Open>
+    <High>140.53</High>
+    <Low>136.79</Low>
+    <Close>140.12</Close>
+    <Volume>129173954</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.0071</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 3">
+    <Date>2025-05-28</Date>
+    <Announcement>xAI + Telegram Integration Announced ($300M Deal)</Announcement>
+    <Open>136.05</Open>
+    <High>137.25</High>
+    <Low>134.79</Low>
+    <Close>134.812</Close>
+    <Volume>216226729</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.9103</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 4">
+    <Date>2025-07-09</Date>
+    <Announcement>Grok 4 + Grok 4 Heavy Released — Multi-Agent Architecture</Announcement>
+    <Open>161.19</Open>
+    <High>164.42</High>
+    <Low>161.16</Low>
+    <Close>162.83</Close>
+    <Volume>164452492</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0174</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 4">
+    <Date>2025-11-17</Date>
+    <Announcement>Grok 4.1 Default Model Rollout Begins</Announcement>
+    <Open>185.9</Open>
+    <High>189.0</High>
+    <Low>184.32</Low>
+    <Close>186.59</Close>
+    <Volume>178031812</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.3712</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 4">
+    <Date>2025-11-19</Date>
+    <Announcement>Grok 4.1 + Grok 4.1 Fast Officially Released + Agent Tools API</Announcement>
+    <Open>184.8</Open>
+    <High>187.854</High>
+    <Low>182.83</Low>
+    <Close>186.78</Close>
+    <Volume>276352543</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0714</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 4.2+">
+    <Date>2026-01-28</Date>
+    <Announcement>Grok Imagine API Launched — Video Generation</Announcement>
+    <Open>191.29</Open>
+    <High>192.35</High>
+    <Low>189.84</Low>
+    <Close>191.53</Close>
+    <Volume>99338751</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.1255</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 4.2+">
+    <Date>2026-02-17</Date>
+    <Announcement>Grok 4.2 Released as Public Beta</Announcement>
+    <Open>181.72</Open>
+    <High>187.15</High>
+    <Low>179.18</Low>
+    <Close>184.98</Close>
+    <Volume>143315333</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.794</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 4.2+">
+    <Date>2026-03-03</Date>
+    <Announcement>Grok 4.20 Beta 2 Released</Announcement>
+    <Open>178.477</Open>
+    <High>180.9</High>
+    <Low>176.92</Low>
+    <Close>179.99</Close>
+    <Volume>158696421</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.8475</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Grok 4.2+">
+    <Date>2026-04-17</Date>
+    <Announcement>Grok 4.3 Beta Released</Announcement>
+    <Open>199.88</Open>
+    <High>201.7</High>
+    <Low>199.27</Low>
+    <Close>201.65</Close>
+    <Volume>138912086</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.8855</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+</NVDAGrokData>

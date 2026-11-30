@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDADeepSeekData symbol="NVDA" exchange="NASDAQ" company="DeepSeek" generated="2026-11-30T16:31:59.703695" total_events="16">
+  <AnnouncementDay era="V1 / V2 / Coder">
+    <Date>2023-11-02</Date>
+    <Announcement>DeepSeek Coder Released — First Open-Source Code Model</Announcement>
+    <Open>43.328</Open>
+    <High>43.884</High>
+    <Low>42.894</Low>
+    <Close>43.511</Close>
+    <Volume>378310280</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4224</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V1 / V2 / Coder">
+    <Date>2023-11-29</Date>
+    <Announcement>DeepSeek-LLM (7B &amp; 67B) Released — General Purpose Models</Announcement>
+    <Open>48.379</Open>
+    <High>48.762</High>
+    <Low>47.86</Low>
+    <Close>48.135</Close>
+    <Volume>332055210</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.5044</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V1 / V2 / Coder">
+    <Date>2024-01-11</Date>
+    <Announcement>DeepSeek-MoE Released — Mixture of Experts Architecture</Announcement>
+    <Open>54.999</Open>
+    <High>55.346</High>
+    <Low>53.56</Low>
+    <Close>54.83</Close>
+    <Volume>575609000</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.3073</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V1 / V2 / Coder">
+    <Date>2024-03-14</Date>
+    <Announcement>DeepSeek-VL Released — Vision-Language Model</Announcement>
+    <Open>89.577</Open>
+    <High>90.646</High>
+    <Low>86.6</Low>
+    <Close>88.036</Close>
+    <Volume>569705590</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.7203</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V1 / V2 / Coder">
+    <Date>2024-05-07</Date>
+    <Announcement>DeepSeek-V2 Released — Strong MoE Performance, Low Cost</Announcement>
+    <Open>91.086</Open>
+    <High>91.781</High>
+    <Low>89.012</Low>
+    <Close>90.535</Close>
+    <Volume>414042730</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.6049</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V1 / V2 / Coder">
+    <Date>2024-06-17</Date>
+    <Announcement>DeepSeek-Coder-V2 Released — 236B, Beats GPT-4 on Coding</Announcement>
+    <Open>132.78</Open>
+    <High>133.73</High>
+    <Low>129.58</Low>
+    <Close>131.09</Close>
+    <Volume>260857195</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.2728</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V1 / V2 / Coder">
+    <Date>2024-07-16</Date>
+    <Announcement>DeepSeek-V2.5 Update Released</Announcement>
+    <Open>128.41</Open>
+    <High>129.04</High>
+    <Low>124.58</Low>
+    <Close>126.315</Close>
+    <Volume>192389940</Volume>
+    <MinuteBars>389</MinuteBars>
+    <PctChange>-1.6315</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V1 / V2 / Coder">
+    <Date>2024-09-05</Date>
+    <Announcement>DeepSeek-V2.5-0905 Update + API Pricing Cut</Announcement>
+    <Open>105.25</Open>
+    <High>109.639</High>
+    <Low>105.25</Low>
+    <Close>107.24</Close>
+    <Volume>280287514</Volume>
+    <MinuteBars>389</MinuteBars>
+    <PctChange>1.8907</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V3 / R1 Disruption">
+    <Date>2024-12-26</Date>
+    <Announcement>DeepSeek-V3 Released — 671B MoE, MIT License, $6M Training</Announcement>
+    <Open>139.525</Open>
+    <High>140.85</High>
+    <Low>137.73</Low>
+    <Close>139.89</Close>
+    <Volume>105514531</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.2616</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V3 / R1 Disruption">
+    <Date>2025-01-10</Date>
+    <Announcement>DeepSeek Chatbot App Launched (iOS + Android)</Announcement>
+    <Open>137.37</Open>
+    <High>137.675</High>
+    <Low>134.22</Low>
+    <Close>135.86</Close>
+    <Volume>180485293</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.0992</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V3 / R1 Disruption">
+    <Date>2025-01-27</Date>
+    <Announcement>DeepSeek #1 on US App Store — NVDA Stock Drops 18%</Announcement>
+    <Open>124.79</Open>
+    <High>128.4</High>
+    <Low>116.7</Low>
+    <Close>118.51</Close>
+    <Volume>744983889</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-5.0325</PctChange>
+    <Direction>DOWN</Direction>
+    <MarketNote>🚨 HISTORIC — NVDA -17% this day</MarketNote>
+  </AnnouncementDay>
+  <AnnouncementDay era="R1 Upgrades / V3.x">
+    <Date>2025-03-24</Date>
+    <Announcement>DeepSeek-V3-0324 Released — Improved Reasoning + Coding</Announcement>
+    <Open>119.89</Open>
+    <High>122.22</High>
+    <Low>119.34</Low>
+    <Close>121.23</Close>
+    <Volume>180347533</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.1177</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="R1 Upgrades / V3.x">
+    <Date>2025-04-30</Date>
+    <Announcement>DeepSeek-Prover-V2 Released — Mathematical Proof Model</Announcement>
+    <Open>104.47</Open>
+    <High>108.88</High>
+    <Low>104.08</Low>
+    <Close>108.775</Close>
+    <Volume>178955422</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>4.1208</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="R1 Upgrades / V3.x">
+    <Date>2025-05-28</Date>
+    <Announcement>DeepSeek-R1-0528 Released — Major R1 Upgrade, MIT License</Announcement>
+    <Open>136.05</Open>
+    <High>137.25</High>
+    <Low>134.79</Low>
+    <Close>134.812</Close>
+    <Volume>216226729</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.9103</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="R1 Upgrades / V3.x">
+    <Date>2025-08-01</Date>
+    <Announcement>DeepSeek-V3.1 Released — DeepThink Toggle Mode</Announcement>
+    <Open>174.09</Open>
+    <High>176.54</High>
+    <Low>170.89</Low>
+    <Close>173.59</Close>
+    <Volume>186605579</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2872</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="V4">
+    <Date>2026-04-24</Date>
+    <Announcement>DeepSeek-V4 Pro + V4 Flash Released — Open-Source</Announcement>
+    <Open>199.96</Open>
+    <High>210.95</High>
+    <Low>199.81</Low>
+    <Close>208.19</Close>
+    <Volume>192529958</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>4.1158</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+</NVDADeepSeekData>

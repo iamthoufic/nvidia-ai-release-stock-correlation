@@ -1,0 +1,10 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-12-07,Platform / First Models,Sarvam AI $41M Series A — Lightspeed + Khosla + Peak XV,45.7,46.629,45.604,46.598,304790980,390,1.965,UP
+2024-08-13,Platform / First Models,Sarvam Full-Stack GenAI Platform Launched — 10 Indian Languages + Shuka 1.0 Released — India's First Open-Source AudioLM + Bulbul v1 TTS Released — Indian Language Text-to-Speech + Saaras ASR Released — Indian Language Speech Recognition,112.43,116.23,111.58,116.17,278014748,390,3.3265,UP
+2024-10-24,Platform / First Models,Sarvam-1 Released — 2B Indic LLM Trained From Scratch,140.82,141.35,138.46,140.4,155830103,390,-0.2983,DOWN
+2025-05-01,IndiaAI Mission / Sovereign LLM,Bulbul v2 Released — 11 Indian Language TTS Upgrade,113.1,114.94,111.32,111.53,207295994,390,-1.3882,DOWN
+2025-05-23,IndiaAI Mission / Sovereign LLM,Sarvam-M Released — 24B Hybrid Reasoning Model,129.99,132.68,129.17,131.31,183665307,390,1.0155,UP
+2026-02-05,30B / 105B Flagship LLMs,"Bulbul V3 Released — 35+ Voices, 11 Languages (Day 1 of 14) + Sarvam Vision Released — 3B VLM for OCR & Document Parsing",174.925,176.81,171.03,171.82,112645520,390,-1.775,DOWN
+2026-02-10,30B / 105B Flagship LLMs,Saaras V3 Released — 22 Indian Languages + English ASR,191.405,192.48,188.12,188.61,114796800,390,-1.4603,DOWN
+2026-02-18,30B / 105B Flagship LLMs,Sarvam-30B + Sarvam-105B Released at India AI Impact Summit,188.75,190.37,186.76,187.89,294393204,390,-0.4556,DOWN
+2026-02-20,30B / 105B Flagship LLMs,Sarvam-105B Beta (Indus) Released to Public,186.52,190.33,185.938,189.83,132818051,390,1.7746,UP

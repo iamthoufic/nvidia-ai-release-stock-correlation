@@ -1,0 +1,21 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-10-09,Kimi 1 / Long Context,Kimi Chat Launched — World's First 200K Chinese Char Context,44.842,45.605,44.368,45.273,391618840,390,0.9612,UP
+2023-11-16,Kimi 1 / Long Context,Kimi Chat Public Release — 128K Token Context Window,48.82,49.525,48.33,49.488,316650420,390,1.3675,UP
+2024-03-18,Kimi 1 / Long Context,Kimi 2 Million Character Context Window Beta Launched,90.371,92.405,87.085,88.46,612624290,390,-2.1146,DOWN
+2024-07-01,Kimi 1 / Long Context,Kimi Context Caching Feature Public Beta on Open Platform,123.455,124.84,118.83,124.18,266110164,390,0.5873,UP
+2024-10-11,Kimi 1 / Long Context,Kimi Explore Edition Launched — Autonomous AI Search,134.02,135.78,133.66,134.75,156790413,390,0.5447,UP
+2024-11-15,Kimi 1 / Long Context,Moonshot AI Raises $300M — Valuation Hits $3.3B (Tencent),144.79,145.24,140.08,141.97,222288981,390,-1.9474,DOWN
+2024-11-20,Kimi 1 / Long Context,Kimi AI Video Generation Internal Beta Begins,146.36,147.38,142.73,145.93,235809863,390,-0.2938,DOWN
+2025-02-18,K1.5 / Kimi-VL,Kimi Latest Model Announced — Continuous Upgrade Pipeline,141.25,143.44,137.925,139.41,190113983,390,-1.3027,DOWN
+2025-04-15,K1.5 / Kimi-VL,Kimi-VL Released — First Open-Source Multimodal Model (16B MoE),110.97,113.615,110.5,112.1,196237110,390,1.0183,UP
+2025-06-10,K1.5 / Kimi-VL,Kimi-Dev-72B Released — Open-Source Coding Model,142.67,144.29,141.525,143.95,133429685,390,0.8972,UP
+2025-06-25,K1.5 / Kimi-VL,Kimi-VL-Thinking Released — Reasoning Vision Model,149.31,154.45,149.28,154.31,247690550,390,3.3487,UP
+2025-07-11,K2 / K2 Thinking,Kimi K2 Released + Open-Sourced — 1T Parameter MoE,163.715,167.89,163.52,164.88,176783442,390,0.7116,UP
+2025-09-05,K2 / K2 Thinking,"Kimi K2-Instruct-0905 Updated — 256K Context, 69.2% SWEbench",168.03,169.03,164.07,167.04,207591168,390,-0.5892,DOWN
+2025-09-26,K2 / K2 Thinking,Kimi OK Computer (Agent Mode) Alpha Launched,177.0,178.64,174.93,178.19,196339708,390,0.6723,UP
+2025-10-15,K2 / K2 Thinking,Kimi Linear Released — 48B MoE with Delta Attention,184.84,184.87,177.29,179.87,190593393,390,-2.6888,DOWN
+2025-11-06,K2 / K2 Thinking,Kimi K2 Thinking Released — Chain-of-Thought Reasoning,196.355,197.62,186.38,188.17,142766485,390,-4.1685,DOWN
+2025-12-31,K2 / K2 Thinking,Moonshot AI Completes $500M Series C — 10B+ Yuan Cash Reserve,189.75,190.56,186.49,186.49,116965124,390,-1.718,DOWN
+2026-01-27,K2.5 / K2.6,"Kimi K2.5 Released — 1T MoE, Native Multimodal + Agent Swarm",187.24,190.0,185.7,188.54,182741652,390,0.6943,UP
+2026-02-17,K2.5 / K2.6,Moonshot AI Raises $700M — Valuation Exceeds $10B,181.72,187.15,179.18,184.98,143315333,390,1.794,UP
+2026-04-20,K2.5 / K2.6,Kimi K2.6 Released — Enhanced Coding + Multi-Agent,199.98,202.16,197.84,202.11,106857512,390,1.0651,UP

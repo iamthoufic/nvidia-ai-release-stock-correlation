@@ -1,0 +1,30 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2022-12-07,Launch / Early Growth,Perplexity AI Answer Engine Publicly Launched,15.772,16.186,15.667,16.117,353782110,390,2.1874,UP
+2023-03-28,Launch / Early Growth,Series A $25.6M Raised + Mobile App Announced,26.447,26.513,25.85,26.414,340906320,390,-0.1248,DOWN
+2023-08-23,Launch / Early Growth,Series B $73.6M Raised — 10M Monthly Users Milestone,46.048,47.2,45.208,47.122,578220420,390,2.3327,UP
+2024-01-04,Pro / Enterprise,Perplexity Pro Subscription Launched ($20/month),47.767,48.5,47.508,47.994,284044190,390,0.4752,UP
+2024-04-23,Pro / Enterprise,Series B Extension — $62.7M at $1B Valuation,80.795,82.769,80.264,82.477,412713790,390,2.0817,UP
+2024-05-14,Pro / Enterprise,Perplexity Pages Launched — AI-Generated Web Pages,89.599,91.651,88.945,91.375,281807800,390,1.9822,UP
+2024-06-17,Pro / Enterprise,SoftBank Strategic Partnership + $1B Valuation Confirmed,132.78,133.73,129.58,131.09,260857195,390,-1.2728,DOWN
+2024-07-25,Pro / Enterprise,Series C $250M Raised at $3B Valuation,113.08,116.63,106.3,112.34,432243389,390,-0.6544,DOWN
+2024-10-15,Pro / Enterprise,Perplexity Finance Tools + Reasoning Mode in Pro Search,137.58,138.57,128.74,131.61,346188340,390,-4.3393,DOWN
+2024-11-19,Pro / Enterprise,Perplexity AI Shopping Assistant Launched,141.325,147.13,140.99,146.99,196536934,390,4.0085,UP
+2024-12-16,Pro / Enterprise,Perplexity Spaces Launched — Collaborative Research,134.165,134.4,130.42,131.99,205431319,390,-1.6211,DOWN
+2024-12-19,Pro / Enterprise,Carbon Acquisition — Enhanced Enterprise Data Connectivity,131.72,134.03,129.55,130.672,176029967,390,-0.7956,DOWN
+2025-01-22,Sonar API / Agentic,Sonar API Launched — Real-Time Search for Developers,144.75,147.79,143.67,147.04,209013263,390,1.582,UP
+2025-01-23,Sonar API / Agentic,Perplexity Assistant Launched — Rival to Google Assistant,145.02,147.23,143.72,147.2,139269315,390,1.5032,UP
+2025-01-28,Sonar API / Agentic,DeepSeek R1 Integrated into Perplexity,121.81,129.0,116.26,129.0,18186127,390,5.9026,UP
+2025-01-30,Sonar API / Agentic,Sonar Reasoning API Launched,123.08,125.0,118.1,124.91,342427770,390,1.4868,UP
+2025-03-11,Sonar API / Agentic,Series D $500M Raised at $9B Valuation,107.005,112.236,104.77,108.64,327408267,390,1.528,UP
+2025-05-19,Sonar API / Agentic,Perplexity Labs Launched — Spreadsheet & Report Generation,132.41,135.87,132.41,135.49,174907570,390,2.3261,UP
+2025-07-02,Sonar API / Agentic,Perplexity Max Launched ($200/month) + Comet Preview,153.03,157.6,152.98,157.24,151077155,390,2.7511,UP
+2025-07-09,Comet / Computer,Comet Browser Released for Windows & macOS,161.19,164.42,161.16,162.83,164452492,390,1.0174,UP
+2025-09-15,Comet / Computer,Series E Funding — $20B Valuation,175.66,178.85,174.51,177.78,136146076,390,1.2069,UP
+2025-10-01,Comet / Computer,Comet Browser Free for All Users,185.21,188.14,183.9,187.17,152324018,390,1.0583,UP
+2025-11-20,Comet / Computer,Comet Browser Android Released,195.95,196.0,179.85,180.94,260980523,390,-7.6601,DOWN
+2025-12-01,Comet / Computer,Perplexity Computer (AI Agent) Announced,174.7,180.3,173.68,179.99,133423689,390,3.0281,UP
+2026-01-15,Comet / Computer,Publisher Program Launched — $42.5M Payout Pool,186.49,189.7,186.33,187.14,168417775,390,0.3485,UP
+2026-02-10,Comet / Computer,Advertising Abandoned — Subscription-Only Model,191.405,192.48,188.12,188.61,114796800,390,-1.4603,DOWN
+2026-03-18,Comet / Computer,Comet Browser iOS Released + Made Free Globally,182.49,183.38,180.33,180.35,1142638535,390,-1.1727,DOWN
+2026-04-01,Comet / Computer,Computer in Microsoft 365 Apps Launched,176.0,177.37,174.76,175.8,139801515,390,-0.1136,DOWN
+2026-05-15,Comet / Computer,Personal Computer for Mac Launched,229.75,231.5,224.25,225.23,147879973,390,-1.9674,DOWN

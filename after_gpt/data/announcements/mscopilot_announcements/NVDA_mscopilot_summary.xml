@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDAMSCopilotData symbol="NVDA" exchange="NASDAQ" company="Microsoft Copilot" generated="2026-11-30T16:32:00.226850" total_events="25">
+  <AnnouncementDay era="Bing Chat / Launch">
+    <Date>2023-02-07</Date>
+    <Announcement>Bing Chat Launched — GPT-4 Powered AI Search (1M Waitlist)</Announcement>
+    <Open>21.382</Open>
+    <High>22.259</High>
+    <Low>21.15</Low>
+    <Close>22.172</Close>
+    <Volume>632120640</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.6947</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bing Chat / Launch">
+    <Date>2023-03-16</Date>
+    <Announcement>Bing Chat Opens to Public — No Waitlist Required</Announcement>
+    <Open>24.027</Open>
+    <High>25.588</High>
+    <Low>23.894</Low>
+    <Close>25.542</Close>
+    <Volume>541793390</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>6.3054</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bing Chat / Launch">
+    <Date>2023-03-17</Date>
+    <Announcement>Microsoft 365 Copilot First Announced at Work Trend Index</Announcement>
+    <Open>25.982</Open>
+    <High>26.399</High>
+    <Low>25.668</Low>
+    <Close>25.713</Close>
+    <Volume>668810600</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.0353</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bing Chat / Launch">
+    <Date>2023-05-23</Date>
+    <Announcement>Microsoft Build 2023 — Copilot Integrated into Windows 11</Announcement>
+    <Open>31.0</Open>
+    <High>31.288</High>
+    <Low>30.631</Low>
+    <Close>30.693</Close>
+    <Volume>332858510</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.9903</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bing Chat / Launch">
+    <Date>2023-07-18</Date>
+    <Announcement>Microsoft Inspire — M365 Copilot Priced at $30/user/month</Announcement>
+    <Open>46.701</Open>
+    <High>47.896</High>
+    <Low>45.734</Low>
+    <Close>47.5</Close>
+    <Volume>538967310</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.7109</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bing Chat / Launch">
+    <Date>2023-09-21</Date>
+    <Announcement>Microsoft Copilot Unified Brand Announced + Windows Rollout</Announcement>
+    <Open>41.583</Open>
+    <High>42.1</High>
+    <Low>40.98</Low>
+    <Close>41.006</Close>
+    <Volume>425281160</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.3876</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bing Chat / Launch">
+    <Date>2023-09-26</Date>
+    <Announcement>Copilot Rolls Out in Windows 11 + Bing + Edge</Announcement>
+    <Open>42.001</Open>
+    <High>42.82</High>
+    <Low>41.655</Low>
+    <Close>41.912</Close>
+    <Volume>376606960</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2119</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="M365 Copilot / Enterprise">
+    <Date>2023-11-01</Date>
+    <Announcement>Microsoft 365 Copilot GA for Enterprise — Word/Excel/Teams</Announcement>
+    <Open>40.884</Open>
+    <High>42.381</High>
+    <Low>40.869</Low>
+    <Close>42.31</Close>
+    <Volume>415987900</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.4879</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="M365 Copilot / Enterprise">
+    <Date>2023-11-15</Date>
+    <Announcement>Bing Chat Rebranded to Microsoft Copilot — Unified Naming</Announcement>
+    <Open>49.935</Open>
+    <High>49.96</High>
+    <Low>48.2</Low>
+    <Close>48.909</Close>
+    <Volume>452021900</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.0547</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="M365 Copilot / Enterprise">
+    <Date>2023-12-26</Date>
+    <Announcement>Copilot Standalone App Launched on Android</Announcement>
+    <Open>48.968</Open>
+    <High>49.6</High>
+    <Low>48.95</Low>
+    <Close>49.281</Close>
+    <Volume>219716110</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.6392</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="M365 Copilot / Enterprise">
+    <Date>2024-01-25</Date>
+    <Announcement>Dedicated Copilot Key Announced for Windows Keyboards</Announcement>
+    <Open>62.15</Open>
+    <High>62.719</High>
+    <Low>60.916</Low>
+    <Close>61.644</Close>
+    <Volume>449463070</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.8142</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Copilot+ PC / Pro">
+    <Date>2024-05-20</Date>
+    <Announcement>Copilot+ PC Announced — On-Device AI, Recall Feature</Announcement>
+    <Open>93.75</Open>
+    <High>95.2</High>
+    <Low>93.44</Low>
+    <Close>94.834</Close>
+    <Volume>300986680</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.1563</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Copilot+ PC / Pro">
+    <Date>2024-05-21</Date>
+    <Announcement>Microsoft Build 2024 — Copilot Studio GA + Team Copilot</Announcement>
+    <Open>93.599</Open>
+    <High>95.4</High>
+    <Low>93.18</Low>
+    <Close>95.351</Close>
+    <Volume>305450380</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.8718</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Copilot+ PC / Pro">
+    <Date>2024-06-18</Date>
+    <Announcement>Copilot+ PCs Go on Sale — First AI PC Category</Announcement>
+    <Open>131.04</Open>
+    <High>136.33</High>
+    <Low>130.77</Low>
+    <Close>135.68</Close>
+    <Volume>269702570</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.5409</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Copilot+ PC / Pro">
+    <Date>2024-09-16</Date>
+    <Announcement>M365 Copilot Phase 2 — OneDrive Integration + AI Agents</Announcement>
+    <Open>116.26</Open>
+    <High>118.18</High>
+    <Low>114.36</Low>
+    <Close>116.77</Close>
+    <Volume>219990052</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4388</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Copilot+ PC / Pro">
+    <Date>2024-10-01</Date>
+    <Announcement>Copilot Wave 2 — Copilot Pages + Agents in M365</Announcement>
+    <Open>121.5</Open>
+    <High>122.39</High>
+    <Low>115.79</Low>
+    <Close>116.95</Close>
+    <Volume>265676687</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.7449</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Copilot+ PC / Pro">
+    <Date>2024-11-19</Date>
+    <Announcement>Microsoft Ignite 2024 — Copilot Actions + Researcher Agent</Announcement>
+    <Open>141.325</Open>
+    <High>147.13</High>
+    <Low>140.99</Low>
+    <Close>146.99</Close>
+    <Volume>196536934</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>4.0085</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agentic Copilot">
+    <Date>2025-01-15</Date>
+    <Announcement>Microsoft 365 Copilot App Launched — Unified Work Assistant</Announcement>
+    <Open>133.63</Open>
+    <High>136.425</High>
+    <Low>131.29</Low>
+    <Close>136.2</Close>
+    <Volume>160035977</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.9232</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agentic Copilot">
+    <Date>2025-04-04</Date>
+    <Announcement>Copilot Reaches 100M Monthly Active Users (Commercial)</Announcement>
+    <Open>98.9</Open>
+    <High>100.124</High>
+    <Low>92.11</Low>
+    <Close>94.32</Close>
+    <Volume>483321451</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-4.6309</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agentic Copilot">
+    <Date>2025-05-19</Date>
+    <Announcement>Microsoft Build 2025 — Copilot Studio + MCP + AI Agents</Announcement>
+    <Open>132.41</Open>
+    <High>135.87</High>
+    <Low>132.41</Low>
+    <Close>135.49</Close>
+    <Volume>174907570</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.3261</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agentic Copilot">
+    <Date>2025-09-17</Date>
+    <Announcement>Microsoft Ignite 2025 — Copilot Vision + Deep Research</Announcement>
+    <Open>172.58</Open>
+    <High>173.2</High>
+    <Low>168.41</Low>
+    <Close>170.21</Close>
+    <Volume>192885875</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.3733</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agentic Copilot">
+    <Date>2025-11-24</Date>
+    <Announcement>GPT-5 Rolls Out to Copilot Studio — GA for US/EU</Announcement>
+    <Open>179.5</Open>
+    <High>183.48</High>
+    <Low>176.48</Low>
+    <Close>182.55</Close>
+    <Volume>226841305</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.6992</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="100M MAU / Build 2026">
+    <Date>2026-01-15</Date>
+    <Announcement>Copilot on WhatsApp Discontinued</Announcement>
+    <Open>186.49</Open>
+    <High>189.7</High>
+    <Low>186.33</Low>
+    <Close>187.14</Close>
+    <Volume>168417775</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.3485</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="100M MAU / Build 2026">
+    <Date>2026-03-24</Date>
+    <Announcement>Copilot Chat Available in Teams Chats, Channels &amp; Meetings</Announcement>
+    <Open>174.762</Open>
+    <High>176.22</High>
+    <Low>173.98</Low>
+    <Close>175.31</Close>
+    <Volume>123014468</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.3136</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="100M MAU / Build 2026">
+    <Date>2026-05-19</Date>
+    <Announcement>Microsoft Build 2026 — Copilot Agentic Loops + Multi-Agent</Announcement>
+    <Open>219.695</Open>
+    <High>224.48</High>
+    <Low>217.91</Low>
+    <Close>220.63</Close>
+    <Volume>114901697</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4256</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+</NVDAMSCopilotData>

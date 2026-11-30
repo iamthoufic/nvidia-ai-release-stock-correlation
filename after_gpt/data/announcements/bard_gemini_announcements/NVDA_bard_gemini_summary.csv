@@ -1,0 +1,26 @@
+Date,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-02-08,Google Bard Announced & Limited Preview,22.387,22.878,22.008,22.209,525821910,390,-0.7951,DOWN
+2023-03-21,Google Bard Public Launch (Broader Access),26.18,26.392,25.381,26.205,516949530,390,0.0955,UP
+2023-05-10,Google I/O 2023 — Bard Expansion + PaLM 2,29.005,29.113,28.461,28.885,347908980,390,-0.4137,DOWN
+2023-07-13,Bard Expanded to 40+ Languages Worldwide,44.518,46.155,44.492,45.981,442958900,390,3.2863,UP
+2023-09-19,"Bard Gets Google Services Integration (Maps, Flights, YouTube)",43.833,43.966,43.002,43.509,354249050,390,-0.7392,DOWN
+2023-12-06,"Gemini 1.0 Announced (Ultra, Pro, Nano) — Bard Upgraded",47.214,47.387,45.412,45.5,347135690,390,-3.6313,DOWN
+2023-12-13,Gemini Pro Available to Developers via API,47.629,48.594,47.608,48.09,411570850,390,0.9679,UP
+2024-02-08,Bard Renamed to Gemini + Android App Launch,70.074,70.794,69.455,69.64,389571630,390,-0.6193,DOWN
+2024-02-15,Gemini 1.5 Pro Announced (1M Token Context Window),73.869,73.975,72.4,72.657,395469270,390,-1.6407,DOWN
+2024-02-21,Gemini Ultra 1.0 Released — Gemini Advanced Launched,68.0,68.888,66.248,67.495,528008010,390,-0.7426,DOWN
+2024-05-14,Google I/O 2024 — Gemini 1.5 Pro Upgrades + Project Astra,89.599,91.651,88.945,91.375,281807800,390,1.9822,UP
+2024-08-28,Gemini Live (Real-Time Voice Mode) Launched,128.12,128.33,122.64,125.66,346899592,390,-1.9201,DOWN
+2024-09-24,Gemini 1.5 Pro-002 and Flash-002 Released,116.515,121.8,115.38,120.95,312005786,390,3.8064,UP
+2024-12-11,Gemini 2.0 Flash Experimental Released,137.405,140.17,135.21,139.27,156551778,390,1.3573,UP
+2024-12-19,Gemini 2.0 Flash Thinking (Reasoning Model) Released,131.72,134.03,129.55,130.672,176029967,390,-0.7956,DOWN
+2025-02-05,Gemini 2.0 Flash General Availability + 2.0 Pro Preview,121.752,125.0,120.76,124.955,238491426,390,2.6303,UP
+2025-03-25,Gemini 2.5 Pro Experimental Released,120.53,121.29,118.93,120.66,6793045,390,0.1079,UP
+2025-05-20,Google I/O 2025 — Gemini 2.5 + Project Mariner + Veo 2,134.29,134.58,132.62,134.38,145947731,390,0.067,UP
+2025-06-10,Gemini 2.5 Pro Deep Think + Audio Generation Released,142.67,144.29,141.525,143.95,133429685,390,0.8972,UP
+2025-10-01,Gemini Enterprise Launched for Workplace AI,185.21,188.14,183.9,187.17,152324018,390,1.0583,UP
+2025-11-18,Gemini 3 Pro Preview Released,183.33,184.65,179.65,181.3,144151147,390,-1.1073,DOWN
+2026-02-12,Gemini 3 Deep Think Released,193.03,193.6,186.51,186.91,107461471,390,-3.1705,DOWN
+2026-02-19,Gemini 3.1 Pro Released,187.03,188.43,185.66,187.89,132814035,390,0.4598,UP
+2026-03-03,Gemini 3.1 Flash-Lite Released,178.477,180.9,176.92,179.99,158696421,390,0.8475,UP
+2026-05-19,Google I/O 2026 — Gemini 3.5 Flash + Gemini Omni Flash,219.695,224.48,217.91,220.63,114901697,390,0.4256,UP

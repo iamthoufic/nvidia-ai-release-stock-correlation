@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDAMistralData symbol="NVDA" exchange="NASDAQ" company="Mistral AI" generated="2026-11-30T16:31:59.409242" total_events="22">
+  <AnnouncementDay era="Early / Open-Source">
+    <Date>2023-09-27</Date>
+    <Announcement>Mistral 7B Released Open-Source (Apache 2.0)</Announcement>
+    <Open>42.33</Open>
+    <High>42.872</High>
+    <Low>41.629</Low>
+    <Close>42.468</Close>
+    <Volume>418823370</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.326</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Early / Open-Source">
+    <Date>2023-12-11</Date>
+    <Announcement>Mistral Medium Released + $415M Series A Funding</Announcement>
+    <Open>47.125</Open>
+    <High>47.167</High>
+    <Low>45.588</Low>
+    <Close>46.638</Close>
+    <Volume>464541240</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.0334</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Early / Open-Source">
+    <Date>2023-12-27</Date>
+    <Announcement>Mixtral 8x7B Released — Mixture of Experts Open-Source</Announcement>
+    <Open>49.511</Open>
+    <High>49.68</High>
+    <Low>49.085</Low>
+    <Close>49.421</Close>
+    <Volume>216622240</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1818</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large / Le Chat">
+    <Date>2024-02-26</Date>
+    <Announcement>Mistral Large Released + Le Chat Chatbot Launched</Announcement>
+    <Open>80.0</Open>
+    <High>80.646</High>
+    <Low>78.505</Low>
+    <Close>79.091</Close>
+    <Volume>479388910</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.1361</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large / Le Chat">
+    <Date>2024-04-17</Date>
+    <Announcement>Mixtral 8x22B Released — 141B Parameter MoE</Announcement>
+    <Open>88.3</Open>
+    <High>88.775</High>
+    <Low>83.95</Low>
+    <Close>84.045</Close>
+    <Volume>473637340</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-4.8188</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large / Le Chat">
+    <Date>2024-05-29</Date>
+    <Announcement>Codestral Released — First Code Generation Model (22B)</Announcement>
+    <Open>113.055</Open>
+    <High>115.49</High>
+    <Low>111.018</Low>
+    <Close>114.756</Close>
+    <Volume>522392790</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.505</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large / Le Chat">
+    <Date>2024-06-11</Date>
+    <Announcement>Mistral AI Raises $645M Series B at $6B Valuation</Announcement>
+    <Open>122.03</Open>
+    <High>122.87</High>
+    <Low>118.74</Low>
+    <Close>120.91</Close>
+    <Volume>207027099</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.918</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large / Le Chat">
+    <Date>2024-07-16</Date>
+    <Announcement>Mathstral Released — Mathematical Reasoning Model</Announcement>
+    <Open>128.41</Open>
+    <High>129.04</High>
+    <Low>124.58</Low>
+    <Close>126.315</Close>
+    <Volume>192389940</Volume>
+    <MinuteBars>389</MinuteBars>
+    <PctChange>-1.6315</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large / Le Chat">
+    <Date>2024-07-18</Date>
+    <Announcement>Mistral Large 2 + Mistral NeMo Released (NVIDIA Collab)</Announcement>
+    <Open>121.825</Open>
+    <High>122.4</High>
+    <Low>116.56</Low>
+    <Close>121.11</Close>
+    <Volume>299918755</Volume>
+    <MinuteBars>388</MinuteBars>
+    <PctChange>-0.5869</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large / Le Chat">
+    <Date>2024-09-11</Date>
+    <Announcement>Pixtral 12B Released — First Multimodal Model</Announcement>
+    <Open>109.5</Open>
+    <High>117.18</High>
+    <Low>107.601</Low>
+    <Close>116.85</Close>
+    <Volume>403458917</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>6.7123</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large / Le Chat">
+    <Date>2024-10-16</Date>
+    <Announcement>Ministral 3B + Ministral 8B Released</Announcement>
+    <Open>133.955</Open>
+    <High>136.62</High>
+    <Low>131.58</Low>
+    <Close>135.71</Close>
+    <Volume>243485781</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.3101</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large / Le Chat">
+    <Date>2024-11-18</Date>
+    <Announcement>Pixtral Large (124B) + Mistral Large 2.1 Released</Announcement>
+    <Open>139.84</Open>
+    <High>141.55</High>
+    <Low>137.15</Low>
+    <Close>140.2</Close>
+    <Volume>187175374</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.2574</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Magistral / Reasoning">
+    <Date>2025-01-13</Date>
+    <Announcement>Codestral 25.01 Released — 256K Context Window</Announcement>
+    <Open>129.995</Open>
+    <High>133.49</High>
+    <Low>129.51</Low>
+    <Close>133.24</Close>
+    <Volume>180853009</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.4963</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Magistral / Reasoning">
+    <Date>2025-01-15</Date>
+    <Announcement>Mistral Small 3 Released — Open-Source 24B Model</Announcement>
+    <Open>133.63</Open>
+    <High>136.425</High>
+    <Low>131.29</Low>
+    <Close>136.2</Close>
+    <Volume>160035977</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.9232</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Magistral / Reasoning">
+    <Date>2025-05-21</Date>
+    <Announcement>Devstral Released — Open-Source SWE Agent Model</Announcement>
+    <Open>133.045</Open>
+    <High>137.4</High>
+    <Low>130.59</Low>
+    <Close>131.73</Close>
+    <Volume>245399416</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.9884</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Magistral / Reasoning">
+    <Date>2025-06-04</Date>
+    <Announcement>Magistral Released — Mistral's First Reasoning Model</Announcement>
+    <Open>142.22</Open>
+    <High>142.39</High>
+    <Low>139.545</Low>
+    <Close>141.83</Close>
+    <Volume>151250012</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2742</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Magistral / Reasoning">
+    <Date>2025-09-15</Date>
+    <Announcement>Mistral AI Raises €1.7B Series C at €11.7B Valuation</Announcement>
+    <Open>175.66</Open>
+    <High>178.85</High>
+    <Low>174.51</Low>
+    <Close>177.78</Close>
+    <Volume>136146076</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.2069</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large 3 / Vibe">
+    <Date>2025-12-02</Date>
+    <Announcement>Mistral Large 3 Released — 675B MoE Open-Weight Frontier</Announcement>
+    <Open>182.25</Open>
+    <High>185.66</High>
+    <Low>180.0</Low>
+    <Close>181.36</Close>
+    <Volume>158871261</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.4883</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large 3 / Vibe">
+    <Date>2025-12-10</Date>
+    <Announcement>Devstral 2 + Devstral Small 2 Released</Announcement>
+    <Open>184.99</Open>
+    <High>185.48</High>
+    <Low>182.035</Low>
+    <Close>183.78</Close>
+    <Volume>128625173</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.6541</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large 3 / Vibe">
+    <Date>2026-03-16</Date>
+    <Announcement>Mistral Small 4 Released — Unified Reasoning + Vision</Announcement>
+    <Open>182.97</Open>
+    <High>188.87</High>
+    <Low>181.41</Low>
+    <Close>183.13</Close>
+    <Volume>1149447420</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.0874</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large 3 / Vibe">
+    <Date>2026-03-23</Date>
+    <Announcement>Voxtral TTS Released — First Open-Weight Audio Model</Announcement>
+    <Open>177.25</Open>
+    <High>178.37</High>
+    <Low>174.76</Low>
+    <Close>175.51</Close>
+    <Volume>163884558</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.9817</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Mistral Large 3 / Vibe">
+    <Date>2026-05-01</Date>
+    <Announcement>Le Chat Rebranded to Mistral Vibe + Agent Platform</Announcement>
+    <Open>201.28</Open>
+    <High>203.0</High>
+    <Low>197.12</Low>
+    <Close>198.42</Close>
+    <Volume>111267784</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.4209</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+</NVDAMistralData>

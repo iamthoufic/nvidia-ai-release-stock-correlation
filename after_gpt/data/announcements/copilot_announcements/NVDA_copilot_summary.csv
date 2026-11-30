@@ -1,0 +1,21 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-02-14,Copilot GA / X,Copilot for Business Launched ($19/user/month),21.578,23.049,21.366,22.96,644986070,390,6.4047,UP
+2023-03-22,Copilot GA / X,GitHub Copilot X Announced — GPT-4 + Chat + Voice,26.425,27.589,26.237,26.46,630755850,390,0.1332,UP
+2023-07-20,Copilot GA / X,Copilot Chat Public Beta for Business Users,46.474,47.087,45.062,45.522,506284710,390,-2.0474,DOWN
+2023-11-08,Enterprise / Workspace,GitHub Universe — Copilot Chat GA + Enterprise Preview,46.1,46.867,45.968,46.583,329089590,390,1.0477,UP
+2023-12-01,Enterprise / Workspace,Copilot Chat Generally Available for All Users,46.525,47.2,46.187,46.76,346045040,390,0.5051,UP
+2024-02-27,Enterprise / Workspace,GitHub Copilot Enterprise GA ($39/user/month),79.2,79.48,77.162,78.7,370747510,390,-0.6313,DOWN
+2024-04-30,Enterprise / Workspace,GitHub Copilot Workspace Technical Preview Announced,87.142,88.813,86.3,86.37,318523680,390,-0.8859,DOWN
+2024-10-29,Agent Mode,"Multi-Model Support Launched (Claude, GPT-4o, Gemini)",140.25,142.255,138.9,141.2,133828742,390,0.6774,UP
+2024-12-19,Agent Mode,"GitHub Copilot Free Tier Launched — 2,000 Completions/month",131.72,134.03,129.55,130.672,176029967,390,-0.7956,DOWN
+2025-02-06,Agent Mode,Copilot Visual Code Generation from Images,127.42,128.75,124.83,128.685,222140451,390,0.9928,UP
+2025-04-04,Agent Mode,Agent Mode GA in VS Code — Autonomous Multi-File Editing,98.9,100.124,92.11,94.32,483321451,390,-4.6309,DOWN
+2025-05-19,Agent Mode,Copilot Chat Open-Sourced Under MIT License,132.41,135.87,132.41,135.49,174907570,390,2.3261,UP
+2025-05-28,Agent Mode,GitHub Copilot Coding Agent Announced at MS Build,136.05,137.25,134.79,134.812,216226729,390,-0.9103,DOWN
+2025-07-10,Agent Mode,"Agent Mode Expanded to JetBrains, Eclipse, Xcode",164.36,164.49,161.61,164.105,154137541,390,-0.1551,DOWN
+2025-09-15,Cloud Agent / Agentic,Copilot Cloud Agent Announced — Background PR Creation,175.66,178.85,174.51,177.78,136146076,390,1.2069,UP
+2025-10-22,Cloud Agent / Agentic,GitHub Universe 2025 — AGENTS.md + MCP Integration,181.13,183.44,176.77,180.29,149544860,390,-0.4638,DOWN
+2025-11-12,Cloud Agent / Agentic,Copilot Extensions Deprecated — MCP Replaces Them,195.695,195.89,191.13,193.85,136133405,390,-0.9428,DOWN
+2026-01-15,Cloud Agent / Agentic,Cloud Agent General Availability,186.49,189.7,186.33,187.14,168417775,390,0.3485,UP
+2026-04-24,Cloud Agent / Agentic,Copilot Max Plan Launched — Usage-Based Billing,199.96,210.95,199.81,208.19,192529958,390,4.1158,UP
+2026-05-29,Cloud Agent / Agentic,Copilot Free Tier Restructured — Student Plan Introduced,214.45,217.86,211.13,211.15,148401246,390,-1.5388,DOWN

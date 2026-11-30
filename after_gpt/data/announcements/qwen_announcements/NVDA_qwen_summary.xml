@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDAQwenData symbol="NVDA" exchange="NASDAQ" company="Alibaba/Qwen" generated="2026-11-30T16:31:59.828396" total_events="28">
+  <AnnouncementDay era="Qwen 1 / 1.5">
+    <Date>2023-04-11</Date>
+    <Announcement>Tongyi Qianwen (Qwen) Announced at Alibaba Cloud Summit</Announcement>
+    <Open>27.724</Open>
+    <High>27.79</High>
+    <Low>27.126</Low>
+    <Close>27.169</Close>
+    <Volume>287513710</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.0001</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 1 / 1.5">
+    <Date>2023-08-03</Date>
+    <Announcement>Qwen-7B Open-Source Weights Released (Apache 2.0)</Announcement>
+    <Open>43.8</Open>
+    <High>45.118</High>
+    <Low>43.8</Low>
+    <Close>44.514</Close>
+    <Volume>308994500</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.6301</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 1 / 1.5">
+    <Date>2023-09-25</Date>
+    <Announcement>Qwen Approved by Chinese Government for Public Release</Announcement>
+    <Open>41.591</Open>
+    <High>42.536</High>
+    <Low>41.177</Low>
+    <Close>42.229</Close>
+    <Volume>395880350</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.534</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 1 / 1.5">
+    <Date>2023-11-02</Date>
+    <Announcement>Qwen-1.8B Released — Low-Latency Edge Deployment</Announcement>
+    <Open>43.328</Open>
+    <High>43.884</High>
+    <Low>42.894</Low>
+    <Close>43.511</Close>
+    <Volume>378310280</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4224</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 1 / 1.5">
+    <Date>2023-12-14</Date>
+    <Announcement>Qwen-72B + Qwen-1.8B Weights Released for Download</Announcement>
+    <Open>48.475</Open>
+    <High>48.67</High>
+    <Low>47.422</Low>
+    <Close>48.35</Close>
+    <Volume>360727860</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2579</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 1 / 1.5">
+    <Date>2024-04-02</Date>
+    <Announcement>Qwen1.5-32B Released</Announcement>
+    <Open>88.47</Open>
+    <High>90.094</High>
+    <Low>87.62</Low>
+    <Close>89.447</Close>
+    <Volume>406624980</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.1043</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 1 / 1.5">
+    <Date>2024-04-25</Date>
+    <Announcement>Qwen1.5-110B Released — Largest Open-Source MoE at Time</Announcement>
+    <Open>78.868</Open>
+    <High>83.323</High>
+    <Low>78.223</Low>
+    <Close>82.601</Close>
+    <Volume>390458310</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>4.7332</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 2 / 2.5">
+    <Date>2024-06-06</Date>
+    <Announcement>Qwen2 Released — 5 Sizes, Beats Llama 3 70B</Announcement>
+    <Open>124.091</Open>
+    <High>125.587</High>
+    <Low>118.32</Low>
+    <Close>120.941</Close>
+    <Volume>635341290</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.5385</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 2 / 2.5">
+    <Date>2024-07-16</Date>
+    <Announcement>Qwen2-Audio Released — Voice Chat Mode</Announcement>
+    <Open>128.41</Open>
+    <High>129.04</High>
+    <Low>124.58</Low>
+    <Close>126.315</Close>
+    <Volume>192389940</Volume>
+    <MinuteBars>389</MinuteBars>
+    <PctChange>-1.6315</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 2 / 2.5">
+    <Date>2024-08-09</Date>
+    <Announcement>Qwen2-Audio-Instruct Released — Improved Audio-Language</Announcement>
+    <Open>105.57</Open>
+    <High>106.6</High>
+    <Low>103.44</Low>
+    <Close>104.71</Close>
+    <Volume>275528830</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.8146</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 2 / 2.5">
+    <Date>2024-09-05</Date>
+    <Announcement>Qwen2-VL Released — Vision-Language Multimodal Model</Announcement>
+    <Open>105.25</Open>
+    <High>109.639</High>
+    <Low>105.25</Low>
+    <Close>107.24</Close>
+    <Volume>280287514</Volume>
+    <MinuteBars>389</MinuteBars>
+    <PctChange>1.8907</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 2 / 2.5">
+    <Date>2024-09-19</Date>
+    <Announcement>Qwen2.5 Series Released — 7 Sizes, 100+ Languages</Announcement>
+    <Open>117.625</Open>
+    <High>119.66</High>
+    <Low>117.45</Low>
+    <Close>117.98</Close>
+    <Volume>254882513</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.3018</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 2 / 2.5">
+    <Date>2024-11-12</Date>
+    <Announcement>Qwen2.5-Coder-32B Released — Matches GPT-4o on Coding</Announcement>
+    <Open>146.735</Open>
+    <High>149.62</High>
+    <Low>146.01</Low>
+    <Close>148.4</Close>
+    <Volume>174276784</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.1347</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="QwQ / Qwen2.5-Max">
+    <Date>2025-01-28</Date>
+    <Announcement>Qwen2.5-Max Released — Outperforms DeepSeek V3</Announcement>
+    <Open>121.81</Open>
+    <High>129.0</High>
+    <Low>116.26</Low>
+    <Close>129.0</Close>
+    <Volume>18186127</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>5.9026</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="QwQ / Qwen2.5-Max">
+    <Date>2025-02-25</Date>
+    <Announcement>Qwen2.5-Max Open-Source Weights Released</Announcement>
+    <Open>129.96</Open>
+    <High>130.2</High>
+    <Low>124.44</Low>
+    <Close>126.63</Close>
+    <Volume>248344375</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.5623</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="QwQ / Qwen2.5-Max">
+    <Date>2025-03-05</Date>
+    <Announcement>QwQ-32B GA Released — Full Reasoning Model</Announcement>
+    <Open>117.52</Open>
+    <High>118.278</High>
+    <Low>114.51</Low>
+    <Close>117.29</Close>
+    <Volume>249075169</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1957</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="QwQ / Qwen2.5-Max">
+    <Date>2025-03-24</Date>
+    <Announcement>Qwen2.5-VL-32B Released — Visual Reasoning Upgrade</Announcement>
+    <Open>119.89</Open>
+    <High>122.22</High>
+    <Low>119.34</Low>
+    <Close>121.23</Close>
+    <Volume>180347533</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.1177</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="QwQ / Qwen2.5-Max">
+    <Date>2025-03-27</Date>
+    <Announcement>Qwen2.5-Omni Released — Multimodal Text + Audio + Video</Announcement>
+    <Open>111.345</Open>
+    <High>114.45</High>
+    <Low>110.67</Low>
+    <Close>111.43</Close>
+    <Volume>204128064</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.0763</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 3">
+    <Date>2025-04-29</Date>
+    <Announcement>Qwen3 Released — 235B MoE, Hybrid Thinking Mode</Announcement>
+    <Open>107.87</Open>
+    <High>110.2</High>
+    <Low>107.82</Low>
+    <Close>108.92</Close>
+    <Volume>151211128</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.9734</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 3">
+    <Date>2025-07-21</Date>
+    <Announcement>Qwen3-235B-A22B-Instruct-2507 Released — 256K Context</Announcement>
+    <Open>172.735</Open>
+    <High>173.38</High>
+    <Low>171.06</Low>
+    <Close>171.46</Close>
+    <Volume>103726063</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.7381</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 3">
+    <Date>2025-08-15</Date>
+    <Announcement>Qwen-Image-Edit Released — Semantic Image Editing</Announcement>
+    <Open>181.76</Open>
+    <High>181.9</High>
+    <Low>178.045</Low>
+    <Close>180.44</Close>
+    <Volume>136654326</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.7262</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 3.x / 3.7">
+    <Date>2026-01-26</Date>
+    <Announcement>Qwen3-Max-Thinking Released — Flagship Reasoning Model</Announcement>
+    <Open>187.07</Open>
+    <High>189.12</High>
+    <Low>185.99</Low>
+    <Close>186.39</Close>
+    <Volume>103183023</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.3635</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 3.x / 3.7">
+    <Date>2026-02-04</Date>
+    <Announcement>Qwen3.5 Released — Agentic Coding + MCP Support</Announcement>
+    <Open>179.44</Open>
+    <High>179.57</High>
+    <Low>171.91</Low>
+    <Close>174.2</Close>
+    <Volume>165275617</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.9202</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 3.x / 3.7">
+    <Date>2026-03-02</Date>
+    <Announcement>Alibaba Unifies Brand — All AI Products Renamed Qwen</Announcement>
+    <Open>174.8</Open>
+    <High>183.46</High>
+    <Low>174.64</Low>
+    <Close>182.35</Close>
+    <Volume>1374003406</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>4.3192</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 3.x / 3.7">
+    <Date>2026-04-02</Date>
+    <Announcement>Qwen3.6-Plus Released — Agentic Coding Benchmark Leader</Announcement>
+    <Open>172.18</Open>
+    <High>177.48</High>
+    <Low>171.37</Low>
+    <Close>177.4</Close>
+    <Volume>126563662</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.0317</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 3.x / 3.7">
+    <Date>2026-04-15</Date>
+    <Announcement>Qwen3.6-35B-A3B Released — Open-Weight MoE</Announcement>
+    <Open>196.56</Open>
+    <High>200.395</High>
+    <Low>195.75</Low>
+    <Close>198.85</Close>
+    <Volume>7304638</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.165</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 3.x / 3.7">
+    <Date>2026-04-22</Date>
+    <Announcement>Qwen3.6-27B Released</Announcement>
+    <Open>201.0</Open>
+    <High>202.5</High>
+    <Low>199.32</Low>
+    <Close>202.42</Close>
+    <Volume>91762360</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.7065</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Qwen 3.x / 3.7">
+    <Date>2026-05-18</Date>
+    <Announcement>Qwen3.7 Max + Plus Released — Latest Flagship Models</Announcement>
+    <Open>229.82</Open>
+    <High>230.0</High>
+    <Low>218.37</Low>
+    <Close>222.35</Close>
+    <Volume>130625763</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.2504</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+</NVDAQwenData>

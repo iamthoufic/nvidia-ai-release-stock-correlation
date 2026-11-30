@@ -1,0 +1,25 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-03-14,Claude 1-2,Claude 1 Public Launch (API + Claude Instant),23.496,24.219,23.46,24.062,437202720,390,2.4089,UP
+2023-05-11,Claude 1-2,Claude 100K Context Window Released,28.896,28.95,28.246,28.581,303912540,390,-1.0901,DOWN
+2023-07-11,Claude 1-2,Claude 2 Released — Public Access + 100K Tokens,42.481,42.733,42.067,42.401,268721270,390,-0.1883,DOWN
+2023-11-21,Claude 1-2,Claude 2.1 Released — 200K Context Window,50.126,50.517,49.222,49.989,446840500,390,-0.2723,DOWN
+2024-03-04,Claude 3,"Claude 3 Family Launched (Haiku, Sonnet, Opus)",84.338,87.695,83.806,85.251,647950650,389,1.0831,UP
+2024-05-30,Claude 3,Tool Use GA Across Claude 3 on API + Bedrock + Vertex,114.617,115.819,109.672,110.554,446571220,390,-3.5448,DOWN
+2024-06-20,Claude 3,Claude 3.5 Sonnet Released — Beats Opus at Lower Cost,139.85,140.76,129.53,130.72,471375217,390,-6.5284,DOWN
+2024-07-09,Claude 3,Claude.ai Artifacts Launched (Interactive Canvas),130.31,133.82,128.66,131.45,263442542,390,0.8748,UP
+2024-08-22,Claude 3,Prompt Caching Launched on Claude API,130.03,130.75,123.1,123.79,336529856,390,-4.7989,DOWN
+2024-10-22,Claude 3,Claude 3.5 Sonnet v2 + Computer Use Public Beta + Claude 3.5 Haiku Announced + Claude for Desktop Beta,142.27,144.42,141.78,143.57,204674595,390,0.9138,UP
+2024-11-13,Claude 3,Model Context Protocol (MCP) Introduced,149.05,149.33,145.91,146.42,154470055,390,-1.7645,DOWN
+2024-12-12,Claude 3,Claude 3.5 Haiku Generally Available,137.1,138.41,135.8,137.31,135591889,390,0.1532,UP
+2025-02-24,Claude 3.7-4,Claude 3.7 Sonnet Launched — Hybrid Reasoning Model + Claude Code Research Preview Launched,136.755,138.59,130.09,130.1,211395657,390,-4.8664,DOWN
+2025-03-12,Claude 3.7-4,Web Search Launched in Claude,114.12,116.76,112.88,115.74,296901734,390,1.4196,UP
+2025-04-09,Claude 3.7-4,Claude for Education Released,98.88,115.1,97.53,114.25,543552205,390,15.5441,UP
+2025-05-22,Claude 3.7-4,Claude Opus 4 + Claude Sonnet 4 Launched + Claude Code Generally Available,132.18,134.25,131.555,132.79,169858724,390,0.4614,UP
+2025-08-01,Claude 3.7-4,Claude Opus 4.1 Released,174.09,176.54,170.89,173.59,186605579,390,-0.2872,DOWN
+2025-10-15,Claude 3.7-4,Claude Haiku 4.5 Released,184.84,184.87,177.29,179.87,190593393,390,-2.6888,DOWN
+2025-10-20,Claude 3.7-4,Claude Code Web Version + Sandboxing Launched,183.07,185.2,181.73,182.57,115520938,390,-0.2731,DOWN
+2026-01-30,Claude 4.6+,Claude Cowork Research Preview Launched,191.215,194.49,189.47,191.285,133482742,390,0.0366,UP
+2026-02-05,Claude 4.6+,Claude Opus 4.6 Released — 1M Token Context Window,174.925,176.81,171.03,171.82,112645520,390,-1.775,DOWN
+2026-02-17,Claude 4.6+,Claude Sonnet 4.6 Released,181.72,187.15,179.18,184.98,143315333,390,1.794,UP
+2026-04-01,Claude 4.6+,Claude Opus 4.7 Released,176.0,177.37,174.76,175.8,139801515,390,-0.1136,DOWN
+2026-05-28,Claude 4.6+,Claude Opus 4.8 Released,211.275,215.519,211.222,214.3,110138338,390,1.4318,UP

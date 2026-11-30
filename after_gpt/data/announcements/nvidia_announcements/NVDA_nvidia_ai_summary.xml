@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDANvidiaAIData symbol="NVDA" exchange="NASDAQ" company="NVIDIA" generated="2026-11-30T16:32:00.320098" total_events="18">
+  <AnnouncementDay era="NeMo / First Models">
+    <Date>2023-03-21</Date>
+    <Announcement>GTC 2023 Keynote — H100 DGX + NeMo LLM Framework + AI Era</Announcement>
+    <Open>26.18</Open>
+    <High>26.392</High>
+    <Low>25.381</Low>
+    <Close>26.205</Close>
+    <Volume>516949530</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.0955</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="NeMo / First Models">
+    <Date>2023-08-08</Date>
+    <Announcement>Nemotron-3 8B Released — NVIDIA's First Chat LLM</Announcement>
+    <Open>45.038</Open>
+    <High>45.242</High>
+    <Low>44.056</Low>
+    <Close>44.659</Close>
+    <Volume>339075850</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.8404</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="NeMo / First Models">
+    <Date>2023-11-13</Date>
+    <Announcement>NVIDIA AI Foundation Models Launched — NeMo Guardrails GA</Announcement>
+    <Open>48.32</Open>
+    <High>49.116</High>
+    <Low>48.099</Low>
+    <Close>48.618</Close>
+    <Volume>371254710</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.6167</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Blackwell / NIM / Nemotron">
+    <Date>2024-03-18</Date>
+    <Announcement>GTC 2024 Keynote — Blackwell B200 GPU + Project GR00T + NVIDIA NIM Microservices Announced at GTC 2024</Announcement>
+    <Open>90.371</Open>
+    <High>92.405</High>
+    <Low>87.085</Low>
+    <Close>88.46</Close>
+    <Volume>612624290</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.1146</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Blackwell / NIM / Nemotron">
+    <Date>2024-04-09</Date>
+    <Announcement>Blackwell B200 Architecture Deep-Dive Released</Announcement>
+    <Open>87.43</Open>
+    <High>87.635</High>
+    <Low>83.022</Low>
+    <Close>85.364</Close>
+    <Volume>486969310</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.363</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Blackwell / NIM / Nemotron">
+    <Date>2024-06-17</Date>
+    <Announcement>Nemotron-4 340B Released — Open Synthetic Data Model</Announcement>
+    <Open>132.78</Open>
+    <High>133.73</High>
+    <Low>129.58</Low>
+    <Close>131.09</Close>
+    <Volume>260857195</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.2728</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Blackwell / NIM / Nemotron">
+    <Date>2024-07-30</Date>
+    <Announcement>Minitron / Nemotron-Mini-4B Released — Pruned Model</Announcement>
+    <Open>111.51</Open>
+    <High>111.99</High>
+    <Low>102.54</Low>
+    <Close>103.708</Close>
+    <Volume>427590805</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-6.997</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Blackwell / NIM / Nemotron">
+    <Date>2024-10-29</Date>
+    <Announcement>Llama-3.1-Nemotron-70B Released — Best Open Instruct Model</Announcement>
+    <Open>140.25</Open>
+    <High>142.255</High>
+    <Low>138.9</Low>
+    <Close>141.2</Close>
+    <Volume>133828742</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.6774</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Blackwell / NIM / Nemotron">
+    <Date>2024-11-18</Date>
+    <Announcement>Nemotron-2 Nano 8B Released — Reasoning Model</Announcement>
+    <Open>139.84</Open>
+    <High>141.55</High>
+    <Low>137.15</Low>
+    <Close>140.2</Close>
+    <Volume>187175374</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.2574</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cosmos / GR00T / Reasoning">
+    <Date>2025-01-06</Date>
+    <Announcement>CES 2025 — Cosmos World Foundation Model + Project DIGITS</Announcement>
+    <Open>148.592</Open>
+    <High>152.156</High>
+    <Low>147.82</Low>
+    <Close>149.51</Close>
+    <Volume>233391855</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.6175</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cosmos / GR00T / Reasoning">
+    <Date>2025-01-07</Date>
+    <Announcement>NVIDIA Cosmos Released — Physical AI Video World Models</Announcement>
+    <Open>153.048</Open>
+    <High>153.13</High>
+    <Low>140.01</Low>
+    <Close>140.12</Close>
+    <Volume>321208783</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-8.447</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cosmos / GR00T / Reasoning">
+    <Date>2025-03-18</Date>
+    <Announcement>GTC 2025 Keynote — Rubin GPU + DGX Spark + GR00T N1 + Isaac GR00T N1 Released — Humanoid Robot Foundation Model + Llama Nemotron Family Announced — Reasoning Agent Models</Announcement>
+    <Open>118.245</Open>
+    <High>119.02</High>
+    <Low>114.54</Low>
+    <Close>115.58</Close>
+    <Volume>267453746</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.2538</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cosmos / GR00T / Reasoning">
+    <Date>2025-05-19</Date>
+    <Announcement>Llama-Nemotron Reasoning Models GA — Super + Ultra Released</Announcement>
+    <Open>132.41</Open>
+    <High>135.87</High>
+    <Low>132.41</Low>
+    <Close>135.49</Close>
+    <Volume>174907570</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.3261</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cosmos / GR00T / Reasoning">
+    <Date>2025-06-10</Date>
+    <Announcement>Nemotron-H 47B Released — Hybrid Mamba-Transformer</Announcement>
+    <Open>142.67</Open>
+    <High>144.29</High>
+    <Low>141.525</Low>
+    <Close>143.95</Close>
+    <Volume>133429685</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.8972</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Nemotron 3 / Agentic">
+    <Date>2025-12-15</Date>
+    <Announcement>Nemotron 3 Family Announced — Nano/Super/Ultra (MoE)</Announcement>
+    <Open>177.09</Open>
+    <High>178.415</High>
+    <Low>175.031</Low>
+    <Close>176.23</Close>
+    <Volume>127824795</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.4856</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Nemotron 3 / Agentic">
+    <Date>2026-03-17</Date>
+    <Announcement>GTC 2026 — GR00T N1.7 + Nemotron 3 Ultra + Rubin Platform</Announcement>
+    <Open>185.05</Open>
+    <High>185.4</High>
+    <Low>181.68</Low>
+    <Close>181.96</Close>
+    <Volume>1148176132</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.6698</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Nemotron 3 / Agentic">
+    <Date>2026-04-01</Date>
+    <Announcement>Nemotron 3 Ultra GA — 550B MoE Frontier Model</Announcement>
+    <Open>176.0</Open>
+    <High>177.37</High>
+    <Low>174.76</Low>
+    <Close>175.8</Close>
+    <Volume>139801515</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1136</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Nemotron 3 / Agentic">
+    <Date>2026-05-19</Date>
+    <Announcement>NVIDIA at Computex 2026 — Next-Gen AI Platform Roadmap</Announcement>
+    <Open>219.695</Open>
+    <High>224.48</High>
+    <Low>217.91</Low>
+    <Close>220.63</Close>
+    <Volume>114901697</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4256</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+</NVDANvidiaAIData>

@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDAPerplexityData symbol="NVDA" exchange="NASDAQ" company="Perplexity AI" generated="2026-11-30T16:31:59.629471" total_events="29">
+  <AnnouncementDay era="Launch / Early Growth">
+    <Date>2022-12-07</Date>
+    <Announcement>Perplexity AI Answer Engine Publicly Launched</Announcement>
+    <Open>15.772</Open>
+    <High>16.186</High>
+    <Low>15.667</Low>
+    <Close>16.117</Close>
+    <Volume>353782110</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.1874</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Launch / Early Growth">
+    <Date>2023-03-28</Date>
+    <Announcement>Series A $25.6M Raised + Mobile App Announced</Announcement>
+    <Open>26.447</Open>
+    <High>26.513</High>
+    <Low>25.85</Low>
+    <Close>26.414</Close>
+    <Volume>340906320</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1248</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Launch / Early Growth">
+    <Date>2023-08-23</Date>
+    <Announcement>Series B $73.6M Raised — 10M Monthly Users Milestone</Announcement>
+    <Open>46.048</Open>
+    <High>47.2</High>
+    <Low>45.208</Low>
+    <Close>47.122</Close>
+    <Volume>578220420</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.3327</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Pro / Enterprise">
+    <Date>2024-01-04</Date>
+    <Announcement>Perplexity Pro Subscription Launched ($20/month)</Announcement>
+    <Open>47.767</Open>
+    <High>48.5</High>
+    <Low>47.508</Low>
+    <Close>47.994</Close>
+    <Volume>284044190</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4752</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Pro / Enterprise">
+    <Date>2024-04-23</Date>
+    <Announcement>Series B Extension — $62.7M at $1B Valuation</Announcement>
+    <Open>80.795</Open>
+    <High>82.769</High>
+    <Low>80.264</Low>
+    <Close>82.477</Close>
+    <Volume>412713790</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.0817</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Pro / Enterprise">
+    <Date>2024-05-14</Date>
+    <Announcement>Perplexity Pages Launched — AI-Generated Web Pages</Announcement>
+    <Open>89.599</Open>
+    <High>91.651</High>
+    <Low>88.945</Low>
+    <Close>91.375</Close>
+    <Volume>281807800</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.9822</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Pro / Enterprise">
+    <Date>2024-06-17</Date>
+    <Announcement>SoftBank Strategic Partnership + $1B Valuation Confirmed</Announcement>
+    <Open>132.78</Open>
+    <High>133.73</High>
+    <Low>129.58</Low>
+    <Close>131.09</Close>
+    <Volume>260857195</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.2728</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Pro / Enterprise">
+    <Date>2024-07-25</Date>
+    <Announcement>Series C $250M Raised at $3B Valuation</Announcement>
+    <Open>113.08</Open>
+    <High>116.63</High>
+    <Low>106.3</Low>
+    <Close>112.34</Close>
+    <Volume>432243389</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.6544</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Pro / Enterprise">
+    <Date>2024-10-15</Date>
+    <Announcement>Perplexity Finance Tools + Reasoning Mode in Pro Search</Announcement>
+    <Open>137.58</Open>
+    <High>138.57</High>
+    <Low>128.74</Low>
+    <Close>131.61</Close>
+    <Volume>346188340</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-4.3393</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Pro / Enterprise">
+    <Date>2024-11-19</Date>
+    <Announcement>Perplexity AI Shopping Assistant Launched</Announcement>
+    <Open>141.325</Open>
+    <High>147.13</High>
+    <Low>140.99</Low>
+    <Close>146.99</Close>
+    <Volume>196536934</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>4.0085</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Pro / Enterprise">
+    <Date>2024-12-16</Date>
+    <Announcement>Perplexity Spaces Launched — Collaborative Research</Announcement>
+    <Open>134.165</Open>
+    <High>134.4</High>
+    <Low>130.42</Low>
+    <Close>131.99</Close>
+    <Volume>205431319</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.6211</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Pro / Enterprise">
+    <Date>2024-12-19</Date>
+    <Announcement>Carbon Acquisition — Enhanced Enterprise Data Connectivity</Announcement>
+    <Open>131.72</Open>
+    <High>134.03</High>
+    <Low>129.55</Low>
+    <Close>130.672</Close>
+    <Volume>176029967</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.7956</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Sonar API / Agentic">
+    <Date>2025-01-22</Date>
+    <Announcement>Sonar API Launched — Real-Time Search for Developers</Announcement>
+    <Open>144.75</Open>
+    <High>147.79</High>
+    <Low>143.67</Low>
+    <Close>147.04</Close>
+    <Volume>209013263</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.582</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Sonar API / Agentic">
+    <Date>2025-01-23</Date>
+    <Announcement>Perplexity Assistant Launched — Rival to Google Assistant</Announcement>
+    <Open>145.02</Open>
+    <High>147.23</High>
+    <Low>143.72</Low>
+    <Close>147.2</Close>
+    <Volume>139269315</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.5032</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Sonar API / Agentic">
+    <Date>2025-01-28</Date>
+    <Announcement>DeepSeek R1 Integrated into Perplexity</Announcement>
+    <Open>121.81</Open>
+    <High>129.0</High>
+    <Low>116.26</Low>
+    <Close>129.0</Close>
+    <Volume>18186127</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>5.9026</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Sonar API / Agentic">
+    <Date>2025-01-30</Date>
+    <Announcement>Sonar Reasoning API Launched</Announcement>
+    <Open>123.08</Open>
+    <High>125.0</High>
+    <Low>118.1</Low>
+    <Close>124.91</Close>
+    <Volume>342427770</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.4868</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Sonar API / Agentic">
+    <Date>2025-03-11</Date>
+    <Announcement>Series D $500M Raised at $9B Valuation</Announcement>
+    <Open>107.005</Open>
+    <High>112.236</High>
+    <Low>104.77</Low>
+    <Close>108.64</Close>
+    <Volume>327408267</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.528</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Sonar API / Agentic">
+    <Date>2025-05-19</Date>
+    <Announcement>Perplexity Labs Launched — Spreadsheet &amp; Report Generation</Announcement>
+    <Open>132.41</Open>
+    <High>135.87</High>
+    <Low>132.41</Low>
+    <Close>135.49</Close>
+    <Volume>174907570</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.3261</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Sonar API / Agentic">
+    <Date>2025-07-02</Date>
+    <Announcement>Perplexity Max Launched ($200/month) + Comet Preview</Announcement>
+    <Open>153.03</Open>
+    <High>157.6</High>
+    <Low>152.98</Low>
+    <Close>157.24</Close>
+    <Volume>151077155</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.7511</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Comet / Computer">
+    <Date>2025-07-09</Date>
+    <Announcement>Comet Browser Released for Windows &amp; macOS</Announcement>
+    <Open>161.19</Open>
+    <High>164.42</High>
+    <Low>161.16</Low>
+    <Close>162.83</Close>
+    <Volume>164452492</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0174</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Comet / Computer">
+    <Date>2025-09-15</Date>
+    <Announcement>Series E Funding — $20B Valuation</Announcement>
+    <Open>175.66</Open>
+    <High>178.85</High>
+    <Low>174.51</Low>
+    <Close>177.78</Close>
+    <Volume>136146076</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.2069</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Comet / Computer">
+    <Date>2025-10-01</Date>
+    <Announcement>Comet Browser Free for All Users</Announcement>
+    <Open>185.21</Open>
+    <High>188.14</High>
+    <Low>183.9</Low>
+    <Close>187.17</Close>
+    <Volume>152324018</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0583</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Comet / Computer">
+    <Date>2025-11-20</Date>
+    <Announcement>Comet Browser Android Released</Announcement>
+    <Open>195.95</Open>
+    <High>196.0</High>
+    <Low>179.85</Low>
+    <Close>180.94</Close>
+    <Volume>260980523</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-7.6601</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Comet / Computer">
+    <Date>2025-12-01</Date>
+    <Announcement>Perplexity Computer (AI Agent) Announced</Announcement>
+    <Open>174.7</Open>
+    <High>180.3</High>
+    <Low>173.68</Low>
+    <Close>179.99</Close>
+    <Volume>133423689</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.0281</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Comet / Computer">
+    <Date>2026-01-15</Date>
+    <Announcement>Publisher Program Launched — $42.5M Payout Pool</Announcement>
+    <Open>186.49</Open>
+    <High>189.7</High>
+    <Low>186.33</Low>
+    <Close>187.14</Close>
+    <Volume>168417775</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.3485</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Comet / Computer">
+    <Date>2026-02-10</Date>
+    <Announcement>Advertising Abandoned — Subscription-Only Model</Announcement>
+    <Open>191.405</Open>
+    <High>192.48</High>
+    <Low>188.12</Low>
+    <Close>188.61</Close>
+    <Volume>114796800</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.4603</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Comet / Computer">
+    <Date>2026-03-18</Date>
+    <Announcement>Comet Browser iOS Released + Made Free Globally</Announcement>
+    <Open>182.49</Open>
+    <High>183.38</High>
+    <Low>180.33</Low>
+    <Close>180.35</Close>
+    <Volume>1142638535</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.1727</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Comet / Computer">
+    <Date>2026-04-01</Date>
+    <Announcement>Computer in Microsoft 365 Apps Launched</Announcement>
+    <Open>176.0</Open>
+    <High>177.37</High>
+    <Low>174.76</Low>
+    <Close>175.8</Close>
+    <Volume>139801515</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1136</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Comet / Computer">
+    <Date>2026-05-15</Date>
+    <Announcement>Personal Computer for Mac Launched</Announcement>
+    <Open>229.75</Open>
+    <High>231.5</High>
+    <Low>224.25</Low>
+    <Close>225.23</Close>
+    <Volume>147879973</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.9674</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+</NVDAPerplexityData>

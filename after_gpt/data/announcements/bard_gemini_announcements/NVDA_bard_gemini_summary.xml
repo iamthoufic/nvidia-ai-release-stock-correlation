@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDABardGeminiData symbol="NVDA" exchange="NASDAQ" company="Google" generated="2026-11-30T16:31:59.132143" total_events="25">
+  <AnnouncementDay era="Bard">
+    <Date>2023-02-08</Date>
+    <Announcement>Google Bard Announced &amp; Limited Preview</Announcement>
+    <Open>22.387</Open>
+    <High>22.878</High>
+    <Low>22.008</Low>
+    <Close>22.209</Close>
+    <Volume>525821910</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.7951</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bard">
+    <Date>2023-03-21</Date>
+    <Announcement>Google Bard Public Launch (Broader Access)</Announcement>
+    <Open>26.18</Open>
+    <High>26.392</High>
+    <Low>25.381</Low>
+    <Close>26.205</Close>
+    <Volume>516949530</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.0955</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bard">
+    <Date>2023-05-10</Date>
+    <Announcement>Google I/O 2023 — Bard Expansion + PaLM 2</Announcement>
+    <Open>29.005</Open>
+    <High>29.113</High>
+    <Low>28.461</Low>
+    <Close>28.885</Close>
+    <Volume>347908980</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.4137</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bard">
+    <Date>2023-07-13</Date>
+    <Announcement>Bard Expanded to 40+ Languages Worldwide</Announcement>
+    <Open>44.518</Open>
+    <High>46.155</High>
+    <Low>44.492</Low>
+    <Close>45.981</Close>
+    <Volume>442958900</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.2863</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bard">
+    <Date>2023-09-19</Date>
+    <Announcement>Bard Gets Google Services Integration (Maps, Flights, YouTube)</Announcement>
+    <Open>43.833</Open>
+    <High>43.966</High>
+    <Low>43.002</Low>
+    <Close>43.509</Close>
+    <Volume>354249050</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.7392</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bard">
+    <Date>2023-12-06</Date>
+    <Announcement>Gemini 1.0 Announced (Ultra, Pro, Nano) — Bard Upgraded</Announcement>
+    <Open>47.214</Open>
+    <High>47.387</High>
+    <Low>45.412</Low>
+    <Close>45.5</Close>
+    <Volume>347135690</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.6313</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Bard">
+    <Date>2023-12-13</Date>
+    <Announcement>Gemini Pro Available to Developers via API</Announcement>
+    <Open>47.629</Open>
+    <High>48.594</High>
+    <Low>47.608</Low>
+    <Close>48.09</Close>
+    <Volume>411570850</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.9679</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2024-02-08</Date>
+    <Announcement>Bard Renamed to Gemini + Android App Launch</Announcement>
+    <Open>70.074</Open>
+    <High>70.794</High>
+    <Low>69.455</Low>
+    <Close>69.64</Close>
+    <Volume>389571630</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.6193</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2024-02-15</Date>
+    <Announcement>Gemini 1.5 Pro Announced (1M Token Context Window)</Announcement>
+    <Open>73.869</Open>
+    <High>73.975</High>
+    <Low>72.4</Low>
+    <Close>72.657</Close>
+    <Volume>395469270</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.6407</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2024-02-21</Date>
+    <Announcement>Gemini Ultra 1.0 Released — Gemini Advanced Launched</Announcement>
+    <Open>68.0</Open>
+    <High>68.888</High>
+    <Low>66.248</Low>
+    <Close>67.495</Close>
+    <Volume>528008010</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.7426</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2024-05-14</Date>
+    <Announcement>Google I/O 2024 — Gemini 1.5 Pro Upgrades + Project Astra</Announcement>
+    <Open>89.599</Open>
+    <High>91.651</High>
+    <Low>88.945</Low>
+    <Close>91.375</Close>
+    <Volume>281807800</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.9822</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2024-08-28</Date>
+    <Announcement>Gemini Live (Real-Time Voice Mode) Launched</Announcement>
+    <Open>128.12</Open>
+    <High>128.33</High>
+    <Low>122.64</Low>
+    <Close>125.66</Close>
+    <Volume>346899592</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.9201</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2024-09-24</Date>
+    <Announcement>Gemini 1.5 Pro-002 and Flash-002 Released</Announcement>
+    <Open>116.515</Open>
+    <High>121.8</High>
+    <Low>115.38</Low>
+    <Close>120.95</Close>
+    <Volume>312005786</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.8064</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2024-12-11</Date>
+    <Announcement>Gemini 2.0 Flash Experimental Released</Announcement>
+    <Open>137.405</Open>
+    <High>140.17</High>
+    <Low>135.21</Low>
+    <Close>139.27</Close>
+    <Volume>156551778</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.3573</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2024-12-19</Date>
+    <Announcement>Gemini 2.0 Flash Thinking (Reasoning Model) Released</Announcement>
+    <Open>131.72</Open>
+    <High>134.03</High>
+    <Low>129.55</Low>
+    <Close>130.672</Close>
+    <Volume>176029967</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.7956</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2025-02-05</Date>
+    <Announcement>Gemini 2.0 Flash General Availability + 2.0 Pro Preview</Announcement>
+    <Open>121.752</Open>
+    <High>125.0</High>
+    <Low>120.76</Low>
+    <Close>124.955</Close>
+    <Volume>238491426</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.6303</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2025-03-25</Date>
+    <Announcement>Gemini 2.5 Pro Experimental Released</Announcement>
+    <Open>120.53</Open>
+    <High>121.29</High>
+    <Low>118.93</Low>
+    <Close>120.66</Close>
+    <Volume>6793045</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.1079</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2025-05-20</Date>
+    <Announcement>Google I/O 2025 — Gemini 2.5 + Project Mariner + Veo 2</Announcement>
+    <Open>134.29</Open>
+    <High>134.58</High>
+    <Low>132.62</Low>
+    <Close>134.38</Close>
+    <Volume>145947731</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.067</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2025-06-10</Date>
+    <Announcement>Gemini 2.5 Pro Deep Think + Audio Generation Released</Announcement>
+    <Open>142.67</Open>
+    <High>144.29</High>
+    <Low>141.525</Low>
+    <Close>143.95</Close>
+    <Volume>133429685</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.8972</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2025-10-01</Date>
+    <Announcement>Gemini Enterprise Launched for Workplace AI</Announcement>
+    <Open>185.21</Open>
+    <High>188.14</High>
+    <Low>183.9</Low>
+    <Close>187.17</Close>
+    <Volume>152324018</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0583</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2025-11-18</Date>
+    <Announcement>Gemini 3 Pro Preview Released</Announcement>
+    <Open>183.33</Open>
+    <High>184.65</High>
+    <Low>179.65</Low>
+    <Close>181.3</Close>
+    <Volume>144151147</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.1073</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2026-02-12</Date>
+    <Announcement>Gemini 3 Deep Think Released</Announcement>
+    <Open>193.03</Open>
+    <High>193.6</High>
+    <Low>186.51</Low>
+    <Close>186.91</Close>
+    <Volume>107461471</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.1705</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2026-02-19</Date>
+    <Announcement>Gemini 3.1 Pro Released</Announcement>
+    <Open>187.03</Open>
+    <High>188.43</High>
+    <Low>185.66</Low>
+    <Close>187.89</Close>
+    <Volume>132814035</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4598</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2026-03-03</Date>
+    <Announcement>Gemini 3.1 Flash-Lite Released</Announcement>
+    <Open>178.477</Open>
+    <High>180.9</High>
+    <Low>176.92</Low>
+    <Close>179.99</Close>
+    <Volume>158696421</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.8475</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Gemini">
+    <Date>2026-05-19</Date>
+    <Announcement>Google I/O 2026 — Gemini 3.5 Flash + Gemini Omni Flash</Announcement>
+    <Open>219.695</Open>
+    <High>224.48</High>
+    <Low>217.91</Low>
+    <Close>220.63</Close>
+    <Volume>114901697</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4256</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+</NVDABardGeminiData>

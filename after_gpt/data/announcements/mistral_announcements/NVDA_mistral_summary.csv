@@ -1,0 +1,23 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-09-27,Early / Open-Source,Mistral 7B Released Open-Source (Apache 2.0),42.33,42.872,41.629,42.468,418823370,390,0.326,UP
+2023-12-11,Early / Open-Source,Mistral Medium Released + $415M Series A Funding,47.125,47.167,45.588,46.638,464541240,390,-1.0334,DOWN
+2023-12-27,Early / Open-Source,Mixtral 8x7B Released — Mixture of Experts Open-Source,49.511,49.68,49.085,49.421,216622240,390,-0.1818,DOWN
+2024-02-26,Mistral Large / Le Chat,Mistral Large Released + Le Chat Chatbot Launched,80.0,80.646,78.505,79.091,479388910,390,-1.1361,DOWN
+2024-04-17,Mistral Large / Le Chat,Mixtral 8x22B Released — 141B Parameter MoE,88.3,88.775,83.95,84.045,473637340,390,-4.8188,DOWN
+2024-05-29,Mistral Large / Le Chat,Codestral Released — First Code Generation Model (22B),113.055,115.49,111.018,114.756,522392790,390,1.505,UP
+2024-06-11,Mistral Large / Le Chat,Mistral AI Raises $645M Series B at $6B Valuation,122.03,122.87,118.74,120.91,207027099,390,-0.918,DOWN
+2024-07-16,Mistral Large / Le Chat,Mathstral Released — Mathematical Reasoning Model,128.41,129.04,124.58,126.315,192389940,389,-1.6315,DOWN
+2024-07-18,Mistral Large / Le Chat,Mistral Large 2 + Mistral NeMo Released (NVIDIA Collab),121.825,122.4,116.56,121.11,299918755,388,-0.5869,DOWN
+2024-09-11,Mistral Large / Le Chat,Pixtral 12B Released — First Multimodal Model,109.5,117.18,107.601,116.85,403458917,390,6.7123,UP
+2024-10-16,Mistral Large / Le Chat,Ministral 3B + Ministral 8B Released,133.955,136.62,131.58,135.71,243485781,390,1.3101,UP
+2024-11-18,Mistral Large / Le Chat,Pixtral Large (124B) + Mistral Large 2.1 Released,139.84,141.55,137.15,140.2,187175374,390,0.2574,UP
+2025-01-13,Magistral / Reasoning,Codestral 25.01 Released — 256K Context Window,129.995,133.49,129.51,133.24,180853009,390,2.4963,UP
+2025-01-15,Magistral / Reasoning,Mistral Small 3 Released — Open-Source 24B Model,133.63,136.425,131.29,136.2,160035977,390,1.9232,UP
+2025-05-21,Magistral / Reasoning,Devstral Released — Open-Source SWE Agent Model,133.045,137.4,130.59,131.73,245399416,390,-0.9884,DOWN
+2025-06-04,Magistral / Reasoning,Magistral Released — Mistral's First Reasoning Model,142.22,142.39,139.545,141.83,151250012,390,-0.2742,DOWN
+2025-09-15,Magistral / Reasoning,Mistral AI Raises €1.7B Series C at €11.7B Valuation,175.66,178.85,174.51,177.78,136146076,390,1.2069,UP
+2025-12-02,Mistral Large 3 / Vibe,Mistral Large 3 Released — 675B MoE Open-Weight Frontier,182.25,185.66,180.0,181.36,158871261,390,-0.4883,DOWN
+2025-12-10,Mistral Large 3 / Vibe,Devstral 2 + Devstral Small 2 Released,184.99,185.48,182.035,183.78,128625173,390,-0.6541,DOWN
+2026-03-16,Mistral Large 3 / Vibe,Mistral Small 4 Released — Unified Reasoning + Vision,182.97,188.87,181.41,183.13,1149447420,390,0.0874,UP
+2026-03-23,Mistral Large 3 / Vibe,Voxtral TTS Released — First Open-Weight Audio Model,177.25,178.37,174.76,175.51,163884558,390,-0.9817,DOWN
+2026-05-01,Mistral Large 3 / Vibe,Le Chat Rebranded to Mistral Vibe + Agent Platform,201.28,203.0,197.12,198.42,111267784,390,-1.4209,DOWN

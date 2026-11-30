@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDABaiduData symbol="NVDA" exchange="NASDAQ" company="Baidu AI / ERNIE" generated="2026-11-30T16:32:00.445400" total_events="16">
+  <AnnouncementDay era="ERNIE Bot / 4.0">
+    <Date>2023-03-16</Date>
+    <Announcement>ERNIE Bot Launched — China's First ChatGPT Rival (Invited)</Announcement>
+    <Open>24.027</Open>
+    <High>25.588</High>
+    <Low>23.894</Low>
+    <Close>25.542</Close>
+    <Volume>541793390</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>6.3054</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE Bot / 4.0">
+    <Date>2023-06-07</Date>
+    <Announcement>ERNIE 3.5 Released — Multimodal + Plugin Support</Announcement>
+    <Open>38.915</Open>
+    <High>39.499</High>
+    <Low>37.356</Low>
+    <Close>37.483</Close>
+    <Volume>480049580</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.6798</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE Bot / 4.0">
+    <Date>2023-08-31</Date>
+    <Announcement>ERNIE Bot Public Launch — Chinese Regulatory Approval</Announcement>
+    <Open>49.38</Open>
+    <High>49.744</High>
+    <Low>48.958</Low>
+    <Close>49.365</Close>
+    <Volume>455209110</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.0304</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE Bot / 4.0">
+    <Date>2023-10-17</Date>
+    <Announcement>ERNIE 4.0 Launched at Baidu World 2023 — Major Upgrade</Announcement>
+    <Open>44.0</Open>
+    <High>44.754</High>
+    <Low>42.48</Low>
+    <Close>43.955</Close>
+    <Volume>801984130</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1023</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE Bot / 4.0">
+    <Date>2023-12-28</Date>
+    <Announcement>ERNIE Bot Surpasses 100M Users Announced</Announcement>
+    <Open>49.643</Open>
+    <High>49.884</High>
+    <Low>49.412</Low>
+    <Close>49.52</Close>
+    <Volume>233107400</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2478</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE Bot / 4.0">
+    <Date>2024-04-16</Date>
+    <Announcement>ERNIE Bot Daily API Calls Exceed 200M — 85K Enterprise Clients</Announcement>
+    <Open>86.49</Open>
+    <High>88.114</High>
+    <Low>86.068</Low>
+    <Close>87.414</Close>
+    <Volume>352587620</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0682</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE 4.0 Turbo / Scale">
+    <Date>2024-06-28</Date>
+    <Announcement>ERNIE 4.0 Turbo Released — 300M Users Milestone</Announcement>
+    <Open>124.575</Open>
+    <High>127.71</High>
+    <Low>122.75</Low>
+    <Close>123.44</Close>
+    <Volume>262097058</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.9111</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE 4.0 Turbo / Scale">
+    <Date>2024-08-28</Date>
+    <Announcement>Baidu Create 2024 — ERNIE 4.0 Turbo + Apollo Go Updates</Announcement>
+    <Open>128.12</Open>
+    <High>128.33</High>
+    <Low>122.64</Low>
+    <Close>125.66</Close>
+    <Volume>346899592</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.9201</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE 4.0 Turbo / Scale">
+    <Date>2024-11-12</Date>
+    <Announcement>ERNIE Bot Reaches 430M Users</Announcement>
+    <Open>146.735</Open>
+    <High>149.62</High>
+    <Low>146.01</Low>
+    <Close>148.4</Close>
+    <Volume>174276784</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.1347</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE 4.0 Turbo / Scale">
+    <Date>2024-11-14</Date>
+    <Announcement>Baidu World 2024 — Kunlunxin M100 AI Chip + New ERNIE</Announcement>
+    <Open>147.29</Open>
+    <High>149.0</High>
+    <Low>145.675</Low>
+    <Close>146.8</Close>
+    <Volume>172399212</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.3326</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE 4.0 Turbo / Scale">
+    <Date>2025-02-12</Date>
+    <Announcement>Baidu Announces ERNIE 5.0 + ERNIE Bot Deep Search Launch</Announcement>
+    <Open>130.01</Open>
+    <High>132.24</High>
+    <Low>129.08</Low>
+    <Close>131.08</Close>
+    <Volume>141342770</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.8229</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE 4.5 / X1 / Open-Source">
+    <Date>2025-04-01</Date>
+    <Announcement>ERNIE Bot Becomes Completely Free for All Users</Announcement>
+    <Open>108.532</Open>
+    <High>110.2</High>
+    <Low>106.47</Low>
+    <Close>110.19</Close>
+    <Volume>196451775</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.5272</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE 4.5 / X1 / Open-Source">
+    <Date>2025-04-25</Date>
+    <Announcement>Baidu Create 2025 — ERNIE 4.5 Turbo + X1 Turbo Released</Announcement>
+    <Open>106.86</Open>
+    <High>111.92</High>
+    <Low>105.73</Low>
+    <Close>110.96</Close>
+    <Volume>231168315</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.8368</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE 4.5 / X1 / Open-Source">
+    <Date>2025-06-30</Date>
+    <Announcement>ERNIE 4.5 Series Open-Sourced on Hugging Face</Announcement>
+    <Open>158.405</Open>
+    <High>158.66</High>
+    <Low>155.96</Low>
+    <Close>157.87</Close>
+    <Volume>144354449</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.3377</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE 4.5 / X1 / Open-Source">
+    <Date>2025-09-09</Date>
+    <Announcement>ERNIE X1.1 Released — Upgraded Reasoning Model</Announcement>
+    <Open>168.92</Open>
+    <High>170.98</High>
+    <Low>166.74</Low>
+    <Close>170.758</Close>
+    <Volume>136057642</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0884</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="ERNIE 5.0 / Agent">
+    <Date>2026-04-29</Date>
+    <Announcement>ERNIE 5.1 Released — Latest Stable ERNIE Model</Announcement>
+    <Open>212.715</Open>
+    <High>212.715</High>
+    <Low>207.576</Low>
+    <Close>209.315</Close>
+    <Volume>103762245</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.5984</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+</NVDABaiduData>

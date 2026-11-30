@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDACopilotData symbol="NVDA" exchange="NASDAQ" company="GitHub/Microsoft" generated="2026-11-30T16:31:59.501924" total_events="20">
+  <AnnouncementDay era="Copilot GA / X">
+    <Date>2023-02-14</Date>
+    <Announcement>Copilot for Business Launched ($19/user/month)</Announcement>
+    <Open>21.578</Open>
+    <High>23.049</High>
+    <Low>21.366</Low>
+    <Close>22.96</Close>
+    <Volume>644986070</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>6.4047</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Copilot GA / X">
+    <Date>2023-03-22</Date>
+    <Announcement>GitHub Copilot X Announced — GPT-4 + Chat + Voice</Announcement>
+    <Open>26.425</Open>
+    <High>27.589</High>
+    <Low>26.237</Low>
+    <Close>26.46</Close>
+    <Volume>630755850</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.1332</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Copilot GA / X">
+    <Date>2023-07-20</Date>
+    <Announcement>Copilot Chat Public Beta for Business Users</Announcement>
+    <Open>46.474</Open>
+    <High>47.087</High>
+    <Low>45.062</Low>
+    <Close>45.522</Close>
+    <Volume>506284710</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.0474</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Enterprise / Workspace">
+    <Date>2023-11-08</Date>
+    <Announcement>GitHub Universe — Copilot Chat GA + Enterprise Preview</Announcement>
+    <Open>46.1</Open>
+    <High>46.867</High>
+    <Low>45.968</Low>
+    <Close>46.583</Close>
+    <Volume>329089590</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0477</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Enterprise / Workspace">
+    <Date>2023-12-01</Date>
+    <Announcement>Copilot Chat Generally Available for All Users</Announcement>
+    <Open>46.525</Open>
+    <High>47.2</High>
+    <Low>46.187</Low>
+    <Close>46.76</Close>
+    <Volume>346045040</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.5051</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Enterprise / Workspace">
+    <Date>2024-02-27</Date>
+    <Announcement>GitHub Copilot Enterprise GA ($39/user/month)</Announcement>
+    <Open>79.2</Open>
+    <High>79.48</High>
+    <Low>77.162</Low>
+    <Close>78.7</Close>
+    <Volume>370747510</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.6313</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Enterprise / Workspace">
+    <Date>2024-04-30</Date>
+    <Announcement>GitHub Copilot Workspace Technical Preview Announced</Announcement>
+    <Open>87.142</Open>
+    <High>88.813</High>
+    <Low>86.3</Low>
+    <Close>86.37</Close>
+    <Volume>318523680</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.8859</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agent Mode">
+    <Date>2024-10-29</Date>
+    <Announcement>Multi-Model Support Launched (Claude, GPT-4o, Gemini)</Announcement>
+    <Open>140.25</Open>
+    <High>142.255</High>
+    <Low>138.9</Low>
+    <Close>141.2</Close>
+    <Volume>133828742</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.6774</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agent Mode">
+    <Date>2024-12-19</Date>
+    <Announcement>GitHub Copilot Free Tier Launched — 2,000 Completions/month</Announcement>
+    <Open>131.72</Open>
+    <High>134.03</High>
+    <Low>129.55</Low>
+    <Close>130.672</Close>
+    <Volume>176029967</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.7956</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agent Mode">
+    <Date>2025-02-06</Date>
+    <Announcement>Copilot Visual Code Generation from Images</Announcement>
+    <Open>127.42</Open>
+    <High>128.75</High>
+    <Low>124.83</Low>
+    <Close>128.685</Close>
+    <Volume>222140451</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.9928</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agent Mode">
+    <Date>2025-04-04</Date>
+    <Announcement>Agent Mode GA in VS Code — Autonomous Multi-File Editing</Announcement>
+    <Open>98.9</Open>
+    <High>100.124</High>
+    <Low>92.11</Low>
+    <Close>94.32</Close>
+    <Volume>483321451</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-4.6309</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agent Mode">
+    <Date>2025-05-19</Date>
+    <Announcement>Copilot Chat Open-Sourced Under MIT License</Announcement>
+    <Open>132.41</Open>
+    <High>135.87</High>
+    <Low>132.41</Low>
+    <Close>135.49</Close>
+    <Volume>174907570</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.3261</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agent Mode">
+    <Date>2025-05-28</Date>
+    <Announcement>GitHub Copilot Coding Agent Announced at MS Build</Announcement>
+    <Open>136.05</Open>
+    <High>137.25</High>
+    <Low>134.79</Low>
+    <Close>134.812</Close>
+    <Volume>216226729</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.9103</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Agent Mode">
+    <Date>2025-07-10</Date>
+    <Announcement>Agent Mode Expanded to JetBrains, Eclipse, Xcode</Announcement>
+    <Open>164.36</Open>
+    <High>164.49</High>
+    <Low>161.61</Low>
+    <Close>164.105</Close>
+    <Volume>154137541</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1551</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cloud Agent / Agentic">
+    <Date>2025-09-15</Date>
+    <Announcement>Copilot Cloud Agent Announced — Background PR Creation</Announcement>
+    <Open>175.66</Open>
+    <High>178.85</High>
+    <Low>174.51</Low>
+    <Close>177.78</Close>
+    <Volume>136146076</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.2069</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cloud Agent / Agentic">
+    <Date>2025-10-22</Date>
+    <Announcement>GitHub Universe 2025 — AGENTS.md + MCP Integration</Announcement>
+    <Open>181.13</Open>
+    <High>183.44</High>
+    <Low>176.77</Low>
+    <Close>180.29</Close>
+    <Volume>149544860</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.4638</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cloud Agent / Agentic">
+    <Date>2025-11-12</Date>
+    <Announcement>Copilot Extensions Deprecated — MCP Replaces Them</Announcement>
+    <Open>195.695</Open>
+    <High>195.89</High>
+    <Low>191.13</Low>
+    <Close>193.85</Close>
+    <Volume>136133405</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.9428</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cloud Agent / Agentic">
+    <Date>2026-01-15</Date>
+    <Announcement>Cloud Agent General Availability</Announcement>
+    <Open>186.49</Open>
+    <High>189.7</High>
+    <Low>186.33</Low>
+    <Close>187.14</Close>
+    <Volume>168417775</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.3485</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cloud Agent / Agentic">
+    <Date>2026-04-24</Date>
+    <Announcement>Copilot Max Plan Launched — Usage-Based Billing</Announcement>
+    <Open>199.96</Open>
+    <High>210.95</High>
+    <Low>199.81</Low>
+    <Close>208.19</Close>
+    <Volume>192529958</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>4.1158</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Cloud Agent / Agentic">
+    <Date>2026-05-29</Date>
+    <Announcement>Copilot Free Tier Restructured — Student Plan Introduced</Announcement>
+    <Open>214.45</Open>
+    <High>217.86</High>
+    <Low>211.13</Low>
+    <Close>211.15</Close>
+    <Volume>148401246</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.5388</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+</NVDACopilotData>

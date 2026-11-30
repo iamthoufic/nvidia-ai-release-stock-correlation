@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDATencentData symbol="NVDA" exchange="NASDAQ" company="Tencent / Hunyuan" generated="2026-11-30T16:32:00.522259" total_events="17">
+  <AnnouncementDay era="Hunyuan Launch / Yuanbao">
+    <Date>2023-09-07</Date>
+    <Announcement>Hunyuan LLM Officially Released at Global Digital Ecosystem Summit</Announcement>
+    <Open>45.525</Open>
+    <High>46.344</High>
+    <Low>45.152</Low>
+    <Close>46.224</Close>
+    <Volume>418762980</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.5354</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Hunyuan Launch / Yuanbao">
+    <Date>2023-12-22</Date>
+    <Announcement>Hunyuan First to Pass National Large Model Compliance Test</Announcement>
+    <Open>49.195</Open>
+    <High>49.383</High>
+    <Low>48.467</Low>
+    <Close>48.827</Close>
+    <Volume>239153800</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.748</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Hunyuan Launch / Yuanbao">
+    <Date>2024-05-14</Date>
+    <Announcement>Hunyuan Text-to-Image (DiT) Open-Sourced for Free Commercial Use</Announcement>
+    <Open>89.599</Open>
+    <High>91.651</High>
+    <Low>88.945</Low>
+    <Close>91.375</Close>
+    <Volume>281807800</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.9822</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Hunyuan Launch / Yuanbao">
+    <Date>2024-05-30</Date>
+    <Announcement>Tencent Yuanbao AI Chatbot Launched on App Stores</Announcement>
+    <Open>114.617</Open>
+    <High>115.819</High>
+    <Low>109.672</Low>
+    <Close>110.554</Close>
+    <Volume>446571220</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.5448</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Hunyuan Launch / Yuanbao">
+    <Date>2024-09-16</Date>
+    <Announcement>Tencent Global Digital Summit 2024 — AI Agents + MoE Upgrade</Announcement>
+    <Open>116.26</Open>
+    <High>118.18</High>
+    <Low>114.36</Low>
+    <Close>116.77</Close>
+    <Volume>219990052</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4388</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Reasoning / Agentic Models">
+    <Date>2024-11-05</Date>
+    <Announcement>Hunyuan-Large (MoE 389B) + Hunyuan3D-1.0 Open-Sourced</Announcement>
+    <Open>137.43</Open>
+    <High>140.37</High>
+    <Low>137.35</Low>
+    <Close>139.91</Close>
+    <Volume>140026643</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.8046</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Reasoning / Agentic Models">
+    <Date>2024-12-03</Date>
+    <Announcement>HunyuanVideo Released — Largest Open-Source Video Gen Model (13B)</Announcement>
+    <Open>138.315</Open>
+    <High>140.54</High>
+    <Low>137.95</Low>
+    <Close>140.25</Close>
+    <Volume>138929062</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.399</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Reasoning / Agentic Models">
+    <Date>2025-02-13</Date>
+    <Announcement>Yuanbao Adds DeepSeek-R1 + Hunyuan T1-Preview Reasoning</Announcement>
+    <Open>131.555</Open>
+    <High>136.5</High>
+    <Low>131.17</Low>
+    <Close>135.25</Close>
+    <Volume>177292374</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.8087</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Reasoning / Agentic Models">
+    <Date>2025-03-06</Date>
+    <Announcement>HunyuanVideo-I2V Released — Image-to-Video Model</Announcement>
+    <Open>113.5</Open>
+    <High>115.35</High>
+    <Low>110.22</Low>
+    <Close>110.58</Close>
+    <Volume>285571167</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.5727</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Reasoning / Agentic Models">
+    <Date>2025-04-01</Date>
+    <Announcement>Hunyuan Turbo Updated — Enhanced Reasoning Capabilities</Announcement>
+    <Open>108.532</Open>
+    <High>110.2</High>
+    <Low>106.47</Low>
+    <Close>110.19</Close>
+    <Volume>196451775</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.5272</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Reasoning / Agentic Models">
+    <Date>2025-05-09</Date>
+    <Announcement>HunyuanCustom Released — Customized Video Generation</Announcement>
+    <Open>117.345</Open>
+    <High>118.23</High>
+    <Low>115.21</Low>
+    <Close>116.621</Close>
+    <Volume>122986366</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.6172</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Hunyuan 2.0 / Summit">
+    <Date>2025-07-10</Date>
+    <Announcement>WAIC 2025 — HunyuanWorld-1.0 + Tairos Robotics Platform</Announcement>
+    <Open>164.36</Open>
+    <High>164.49</High>
+    <Low>161.61</Low>
+    <Close>164.105</Close>
+    <Volume>154137541</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1551</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Hunyuan 2.0 / Summit">
+    <Date>2025-07-15</Date>
+    <Announcement>Hunyuan TurboS Flagship Version Launched — Full Reasoning</Announcement>
+    <Open>171.14</Open>
+    <High>172.4</High>
+    <Low>169.198</Low>
+    <Close>170.55</Close>
+    <Volume>211034070</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.3447</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Hunyuan 2.0 / Summit">
+    <Date>2025-09-16</Date>
+    <Announcement>Tencent Global Digital Summit 2025 — Agentic AI + Hunyuan Updates</Announcement>
+    <Open>177.0</Open>
+    <High>177.12</High>
+    <Low>174.38</Low>
+    <Close>174.83</Close>
+    <Volume>86639868</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.226</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Hunyuan 2.0 / Summit">
+    <Date>2025-12-08</Date>
+    <Announcement>Hunyuan 2.0 Released — 406B MoE, 256K Context, Think + Instruct</Announcement>
+    <Open>182.63</Open>
+    <High>187.99</High>
+    <Low>182.4</Low>
+    <Close>185.58</Close>
+    <Volume>165040805</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.6153</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Hy3 / WeChat AI">
+    <Date>2026-04-16</Date>
+    <Announcement>Hunyuan 3D World Model 2.0 Released</Announcement>
+    <Open>197.43</Open>
+    <High>199.85</High>
+    <Low>195.81</Low>
+    <Close>198.24</Close>
+    <Volume>116743919</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.4103</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Hy3 / WeChat AI">
+    <Date>2026-04-23</Date>
+    <Announcement>Hunyuan Hy3 Preview Released + Open-Sourced — 295B MoE</Announcement>
+    <Open>202.4</Open>
+    <High>203.829</High>
+    <Low>197.221</Low>
+    <Close>199.71</Close>
+    <Volume>97553024</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.329</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+</NVDATencentData>

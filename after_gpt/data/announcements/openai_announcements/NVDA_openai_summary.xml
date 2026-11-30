@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDAAnnouncementData symbol="NVDA" exchange="NASDAQ" generated="2026-11-30T16:31:59.024511" total_events="20">
+  <AnnouncementDay>
+    <Date>2022-11-30</Date>
+    <Announcement>ChatGPT Launch (GPT-3.5)</Announcement>
+    <Open>15.697</Open>
+    <High>16.93</High>
+    <Low>15.597</Low>
+    <Close>16.926</Close>
+    <Volume>474180910</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>7.8295</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2023-02-01</Date>
+    <Announcement>ChatGPT Plus Launched ($20/month)</Announcement>
+    <Open>19.691</Open>
+    <High>21.192</High>
+    <Low>19.611</Low>
+    <Close>20.949</Close>
+    <Volume>614775950</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>6.3887</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2023-03-14</Date>
+    <Announcement>GPT-4 Released (Multimodal)</Announcement>
+    <Open>23.496</Open>
+    <High>24.219</High>
+    <Low>23.46</Low>
+    <Close>24.062</Close>
+    <Volume>437202720</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.4089</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2023-03-23</Date>
+    <Announcement>ChatGPT Plugins Launched</Announcement>
+    <Open>27.116</Open>
+    <High>27.499</High>
+    <Low>26.69</Low>
+    <Close>27.182</Close>
+    <Volume>537986890</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.2452</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2023-11-06</Date>
+    <Announcement>GPT-4 Turbo + GPT Store Announced</Announcement>
+    <Open>45.284</Open>
+    <High>45.935</High>
+    <Low>44.899</Low>
+    <Close>45.756</Close>
+    <Volume>384440970</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0405</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2024-01-10</Date>
+    <Announcement>GPT Store Opened to Public</Announcement>
+    <Open>53.616</Open>
+    <High>54.6</High>
+    <Low>53.489</Low>
+    <Close>54.35</Close>
+    <Volume>507567820</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.369</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2024-05-13</Date>
+    <Announcement>GPT-4o Released (Omni Model)</Announcement>
+    <Open>90.47</Open>
+    <High>90.996</High>
+    <Low>88.529</Low>
+    <Close>90.399</Close>
+    <Volume>275749650</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.0785</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2024-07-30</Date>
+    <Announcement>Advanced Voice Mode Rolled Out</Announcement>
+    <Open>111.51</Open>
+    <High>111.99</High>
+    <Low>102.54</Low>
+    <Close>103.708</Close>
+    <Volume>427590805</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-6.997</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2024-09-12</Date>
+    <Announcement>OpenAI o1-preview Released</Announcement>
+    <Open>115.93</Open>
+    <High>120.79</High>
+    <Low>115.42</Low>
+    <Close>119.18</Close>
+    <Volume>341822460</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>2.8037</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2024-10-03</Date>
+    <Announcement>Canvas Launched</Announcement>
+    <Open>120.92</Open>
+    <High>124.36</High>
+    <Low>120.34</Low>
+    <Close>122.84</Close>
+    <Volume>256180597</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.5878</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2024-10-31</Date>
+    <Announcement>ChatGPT Search Launched</Announcement>
+    <Open>137.61</Open>
+    <High>137.61</High>
+    <Low>132.113</Low>
+    <Close>132.695</Close>
+    <Volume>226215675</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.5717</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2024-12-05</Date>
+    <Announcement>o1 Full Release + ChatGPT Pro ($200/month)</Announcement>
+    <Open>145.12</Open>
+    <High>146.54</High>
+    <Low>143.95</Low>
+    <Close>145.01</Close>
+    <Volume>148782310</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.0758</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2024-12-09</Date>
+    <Announcement>Sora Video Generation Launched</Announcement>
+    <Open>138.988</Open>
+    <High>139.95</High>
+    <Low>137.13</Low>
+    <Close>138.805</Close>
+    <Volume>159124430</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.1313</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2024-12-20</Date>
+    <Announcement>o3 Model Announced</Announcement>
+    <Open>129.81</Open>
+    <High>135.28</High>
+    <Low>128.22</Low>
+    <Close>134.96</Close>
+    <Volume>211304933</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.9673</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2025-01-31</Date>
+    <Announcement>o3-mini Released (Free Tier Access)</Announcement>
+    <Open>123.81</Open>
+    <High>127.85</High>
+    <Low>119.19</Low>
+    <Close>120.0</Close>
+    <Volume>341366804</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-3.0773</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2025-02-27</Date>
+    <Announcement>GPT-4.5 Released</Announcement>
+    <Open>135.0</Open>
+    <High>135.0</High>
+    <Low>120.01</Low>
+    <Close>120.01</Close>
+    <Volume>397508814</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-11.1037</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2025-04-16</Date>
+    <Announcement>o3 + o4-mini Released</Announcement>
+    <Open>104.55</Open>
+    <High>106.79</High>
+    <Low>100.45</Low>
+    <Close>104.5</Close>
+    <Volume>356256484</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.0478</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2025-06-10</Date>
+    <Announcement>o3-pro Released</Announcement>
+    <Open>142.67</Open>
+    <High>144.29</High>
+    <Low>141.525</Low>
+    <Close>143.95</Close>
+    <Volume>133429685</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.8972</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2025-08-07</Date>
+    <Announcement>GPT-5 Released</Announcement>
+    <Open>181.305</Open>
+    <High>183.88</High>
+    <Low>178.795</Low>
+    <Close>180.87</Close>
+    <Volume>139744196</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2399</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay>
+    <Date>2026-04-23</Date>
+    <Announcement>GPT-5.5 Released</Announcement>
+    <Open>202.4</Open>
+    <High>203.829</High>
+    <Low>197.221</Low>
+    <Close>199.71</Close>
+    <Volume>97553024</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.329</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+</NVDAAnnouncementData>

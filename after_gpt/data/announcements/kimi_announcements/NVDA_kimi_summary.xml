@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDAKimiData symbol="NVDA" exchange="NASDAQ" company="Moonshot AI / Kimi" generated="2026-11-30T16:31:59.927829" total_events="20">
+  <AnnouncementDay era="Kimi 1 / Long Context">
+    <Date>2023-10-09</Date>
+    <Announcement>Kimi Chat Launched — World's First 200K Chinese Char Context</Announcement>
+    <Open>44.842</Open>
+    <High>45.605</High>
+    <Low>44.368</Low>
+    <Close>45.273</Close>
+    <Volume>391618840</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.9612</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Kimi 1 / Long Context">
+    <Date>2023-11-16</Date>
+    <Announcement>Kimi Chat Public Release — 128K Token Context Window</Announcement>
+    <Open>48.82</Open>
+    <High>49.525</High>
+    <Low>48.33</Low>
+    <Close>49.488</Close>
+    <Volume>316650420</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.3675</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Kimi 1 / Long Context">
+    <Date>2024-03-18</Date>
+    <Announcement>Kimi 2 Million Character Context Window Beta Launched</Announcement>
+    <Open>90.371</Open>
+    <High>92.405</High>
+    <Low>87.085</Low>
+    <Close>88.46</Close>
+    <Volume>612624290</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.1146</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Kimi 1 / Long Context">
+    <Date>2024-07-01</Date>
+    <Announcement>Kimi Context Caching Feature Public Beta on Open Platform</Announcement>
+    <Open>123.455</Open>
+    <High>124.84</High>
+    <Low>118.83</Low>
+    <Close>124.18</Close>
+    <Volume>266110164</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.5873</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Kimi 1 / Long Context">
+    <Date>2024-10-11</Date>
+    <Announcement>Kimi Explore Edition Launched — Autonomous AI Search</Announcement>
+    <Open>134.02</Open>
+    <High>135.78</High>
+    <Low>133.66</Low>
+    <Close>134.75</Close>
+    <Volume>156790413</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.5447</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Kimi 1 / Long Context">
+    <Date>2024-11-15</Date>
+    <Announcement>Moonshot AI Raises $300M — Valuation Hits $3.3B (Tencent)</Announcement>
+    <Open>144.79</Open>
+    <High>145.24</High>
+    <Low>140.08</Low>
+    <Close>141.97</Close>
+    <Volume>222288981</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.9474</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Kimi 1 / Long Context">
+    <Date>2024-11-20</Date>
+    <Announcement>Kimi AI Video Generation Internal Beta Begins</Announcement>
+    <Open>146.36</Open>
+    <High>147.38</High>
+    <Low>142.73</Low>
+    <Close>145.93</Close>
+    <Volume>235809863</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2938</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K1.5 / Kimi-VL">
+    <Date>2025-02-18</Date>
+    <Announcement>Kimi Latest Model Announced — Continuous Upgrade Pipeline</Announcement>
+    <Open>141.25</Open>
+    <High>143.44</High>
+    <Low>137.925</Low>
+    <Close>139.41</Close>
+    <Volume>190113983</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.3027</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K1.5 / Kimi-VL">
+    <Date>2025-04-15</Date>
+    <Announcement>Kimi-VL Released — First Open-Source Multimodal Model (16B MoE)</Announcement>
+    <Open>110.97</Open>
+    <High>113.615</High>
+    <Low>110.5</Low>
+    <Close>112.1</Close>
+    <Volume>196237110</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0183</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K1.5 / Kimi-VL">
+    <Date>2025-06-10</Date>
+    <Announcement>Kimi-Dev-72B Released — Open-Source Coding Model</Announcement>
+    <Open>142.67</Open>
+    <High>144.29</High>
+    <Low>141.525</Low>
+    <Close>143.95</Close>
+    <Volume>133429685</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.8972</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K1.5 / Kimi-VL">
+    <Date>2025-06-25</Date>
+    <Announcement>Kimi-VL-Thinking Released — Reasoning Vision Model</Announcement>
+    <Open>149.31</Open>
+    <High>154.45</High>
+    <Low>149.28</Low>
+    <Close>154.31</Close>
+    <Volume>247690550</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>3.3487</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K2 / K2 Thinking">
+    <Date>2025-07-11</Date>
+    <Announcement>Kimi K2 Released + Open-Sourced — 1T Parameter MoE</Announcement>
+    <Open>163.715</Open>
+    <High>167.89</High>
+    <Low>163.52</Low>
+    <Close>164.88</Close>
+    <Volume>176783442</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.7116</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K2 / K2 Thinking">
+    <Date>2025-09-05</Date>
+    <Announcement>Kimi K2-Instruct-0905 Updated — 256K Context, 69.2% SWEbench</Announcement>
+    <Open>168.03</Open>
+    <High>169.03</High>
+    <Low>164.07</Low>
+    <Close>167.04</Close>
+    <Volume>207591168</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.5892</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K2 / K2 Thinking">
+    <Date>2025-09-26</Date>
+    <Announcement>Kimi OK Computer (Agent Mode) Alpha Launched</Announcement>
+    <Open>177.0</Open>
+    <High>178.64</High>
+    <Low>174.93</Low>
+    <Close>178.19</Close>
+    <Volume>196339708</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.6723</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K2 / K2 Thinking">
+    <Date>2025-10-15</Date>
+    <Announcement>Kimi Linear Released — 48B MoE with Delta Attention</Announcement>
+    <Open>184.84</Open>
+    <High>184.87</High>
+    <Low>177.29</Low>
+    <Close>179.87</Close>
+    <Volume>190593393</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-2.6888</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K2 / K2 Thinking">
+    <Date>2025-11-06</Date>
+    <Announcement>Kimi K2 Thinking Released — Chain-of-Thought Reasoning</Announcement>
+    <Open>196.355</Open>
+    <High>197.62</High>
+    <Low>186.38</Low>
+    <Close>188.17</Close>
+    <Volume>142766485</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-4.1685</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K2 / K2 Thinking">
+    <Date>2025-12-31</Date>
+    <Announcement>Moonshot AI Completes $500M Series C — 10B+ Yuan Cash Reserve</Announcement>
+    <Open>189.75</Open>
+    <High>190.56</High>
+    <Low>186.49</Low>
+    <Close>186.49</Close>
+    <Volume>116965124</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.718</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K2.5 / K2.6">
+    <Date>2026-01-27</Date>
+    <Announcement>Kimi K2.5 Released — 1T MoE, Native Multimodal + Agent Swarm</Announcement>
+    <Open>187.24</Open>
+    <High>190.0</High>
+    <Low>185.7</Low>
+    <Close>188.54</Close>
+    <Volume>182741652</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.6943</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K2.5 / K2.6">
+    <Date>2026-02-17</Date>
+    <Announcement>Moonshot AI Raises $700M — Valuation Exceeds $10B</Announcement>
+    <Open>181.72</Open>
+    <High>187.15</High>
+    <Low>179.18</Low>
+    <Close>184.98</Close>
+    <Volume>143315333</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.794</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="K2.5 / K2.6">
+    <Date>2026-04-20</Date>
+    <Announcement>Kimi K2.6 Released — Enhanced Coding + Multi-Agent</Announcement>
+    <Open>199.98</Open>
+    <High>202.16</High>
+    <Low>197.84</Low>
+    <Close>202.11</Close>
+    <Volume>106857512</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0651</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+</NVDAKimiData>

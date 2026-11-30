@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NVDAMetaData symbol="NVDA" exchange="NASDAQ" company="Meta AI / Llama" generated="2026-11-30T16:32:00.012988" total_events="17">
+  <AnnouncementDay era="Llama 1 / 2">
+    <Date>2023-02-24</Date>
+    <Announcement>Llama 1 Released — First Meta Open-Source LLM</Announcement>
+    <Open>23.225</Open>
+    <High>23.474</High>
+    <Low>22.947</Low>
+    <Close>23.285</Close>
+    <Volume>561639270</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.2583</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 1 / 2">
+    <Date>2023-07-18</Date>
+    <Announcement>Llama 2 Released — Open Commercial License, 70B Model + Llama 2 x Microsoft Azure Partnership Announced</Announcement>
+    <Open>46.701</Open>
+    <High>47.896</High>
+    <Low>45.734</Low>
+    <Close>47.5</Close>
+    <Volume>538967310</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.7109</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 1 / 2">
+    <Date>2023-09-27</Date>
+    <Announcement>Meta AI Assistant Launched on WhatsApp/Instagram/FB/Messenger</Announcement>
+    <Open>42.33</Open>
+    <High>42.872</High>
+    <Low>41.629</Low>
+    <Close>42.468</Close>
+    <Volume>418823370</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.326</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 1 / 2">
+    <Date>2023-11-06</Date>
+    <Announcement>Meta Connect — AI Features + Ray-Ban Meta Glasses Launched</Announcement>
+    <Open>45.284</Open>
+    <High>45.935</High>
+    <Low>44.899</Low>
+    <Close>45.756</Close>
+    <Volume>384440970</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.0405</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 1 / 2">
+    <Date>2024-01-18</Date>
+    <Announcement>Meta FAIR + GenAI Teams Merged Into Unified AI Division</Announcement>
+    <Open>57.26</Open>
+    <High>57.6</High>
+    <Low>56.107</Low>
+    <Close>57.098</Close>
+    <Volume>463476700</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.2825</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 3 / 3.x">
+    <Date>2024-04-18</Date>
+    <Announcement>Llama 3 Released — 8B &amp; 70B, Open Standard for Its Time + Meta AI Assistant Upgraded with Llama 3 + Image Generation</Announcement>
+    <Open>84.977</Open>
+    <High>86.19</High>
+    <Low>82.402</Low>
+    <Close>84.658</Close>
+    <Volume>429759100</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.3754</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 3 / 3.x">
+    <Date>2024-07-23</Date>
+    <Announcement>Llama 3.1 Released — 405B Competes with GPT-4 Open-Weight</Announcement>
+    <Open>122.965</Open>
+    <High>124.69</High>
+    <Low>122.1</Low>
+    <Close>122.43</Close>
+    <Volume>152219135</Volume>
+    <MinuteBars>388</MinuteBars>
+    <PctChange>-0.4351</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 3 / 3.x">
+    <Date>2024-09-25</Date>
+    <Announcement>Llama 3.2 Released — First Multimodal + Edge Models + Meta Connect 2024 — Ray-Ban Meta Glasses AI + Orion AR Preview</Announcement>
+    <Open>122.25</Open>
+    <High>124.93</High>
+    <Low>122.2</Low>
+    <Close>123.56</Close>
+    <Volume>269937031</Volume>
+    <MinuteBars>388</MinuteBars>
+    <PctChange>1.0716</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 3 / 3.x">
+    <Date>2024-12-06</Date>
+    <Announcement>Llama 3.3 Released — 70B Matches 3.1-405B at Lower Cost</Announcement>
+    <Open>144.63</Open>
+    <High>145.7</High>
+    <Low>141.31</Low>
+    <Close>142.4</Close>
+    <Volume>161847470</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.5419</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 3 / 3.x">
+    <Date>2025-03-11</Date>
+    <Announcement>Llama 1 Billion Downloads Milestone Announced</Announcement>
+    <Open>107.005</Open>
+    <High>112.236</High>
+    <Low>104.77</Low>
+    <Close>108.64</Close>
+    <Volume>327408267</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.528</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 4 / Meta AI App">
+    <Date>2025-04-29</Date>
+    <Announcement>LlamaCon 2025 — Llama API Launched + Meta AI Standalone App</Announcement>
+    <Open>107.87</Open>
+    <High>110.2</High>
+    <Low>107.82</Low>
+    <Close>108.92</Close>
+    <Volume>151211128</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.9734</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 4 / Meta AI App">
+    <Date>2025-05-14</Date>
+    <Announcement>Meta AI Reaches 1 Billion Monthly Active Users</Announcement>
+    <Open>133.17</Open>
+    <High>135.435</High>
+    <Low>131.68</Low>
+    <Close>135.347</Close>
+    <Volume>247241234</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>1.6348</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 4 / Meta AI App">
+    <Date>2025-05-20</Date>
+    <Announcement>Llama for Startups Program Launched</Announcement>
+    <Open>134.29</Open>
+    <High>134.58</High>
+    <Low>132.62</Low>
+    <Close>134.38</Close>
+    <Volume>145947731</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>0.067</PctChange>
+    <Direction>UP</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 4 / Meta AI App">
+    <Date>2025-06-30</Date>
+    <Announcement>Meta Superintelligence Labs (MSL) Founded</Announcement>
+    <Open>158.405</Open>
+    <High>158.66</High>
+    <Low>155.96</Low>
+    <Close>157.87</Close>
+    <Volume>144354449</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-0.3377</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Llama 4 / Meta AI App">
+    <Date>2025-09-17</Date>
+    <Announcement>Meta Connect 2025 — Ray-Ban Meta Display + Oakley AI Glasses</Announcement>
+    <Open>172.58</Open>
+    <High>173.2</High>
+    <Low>168.41</Low>
+    <Close>170.21</Close>
+    <Volume>192885875</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.3733</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Muse Spark / MSL">
+    <Date>2026-04-08</Date>
+    <Announcement>Muse Spark Released — First Model from Meta Superintelligence Labs</Announcement>
+    <Open>184.45</Open>
+    <High>185.25</High>
+    <Low>180.31</Low>
+    <Close>182.1</Close>
+    <Volume>126534650</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.2741</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+  <AnnouncementDay era="Muse Spark / MSL">
+    <Date>2026-04-29</Date>
+    <Announcement>LlamaCon 2026 Held — AI Infrastructure + Model Roadmap</Announcement>
+    <Open>212.715</Open>
+    <High>212.715</High>
+    <Low>207.576</Low>
+    <Close>209.315</Close>
+    <Volume>103762245</Volume>
+    <MinuteBars>390</MinuteBars>
+    <PctChange>-1.5984</PctChange>
+    <Direction>DOWN</Direction>
+  </AnnouncementDay>
+</NVDAMetaData>

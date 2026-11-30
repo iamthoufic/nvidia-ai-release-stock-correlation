@@ -1,0 +1,18 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-09-07,Hunyuan Launch / Yuanbao,Hunyuan LLM Officially Released at Global Digital Ecosystem Summit,45.525,46.344,45.152,46.224,418762980,390,1.5354,UP
+2023-12-22,Hunyuan Launch / Yuanbao,Hunyuan First to Pass National Large Model Compliance Test,49.195,49.383,48.467,48.827,239153800,390,-0.748,DOWN
+2024-05-14,Hunyuan Launch / Yuanbao,Hunyuan Text-to-Image (DiT) Open-Sourced for Free Commercial Use,89.599,91.651,88.945,91.375,281807800,390,1.9822,UP
+2024-05-30,Hunyuan Launch / Yuanbao,Tencent Yuanbao AI Chatbot Launched on App Stores,114.617,115.819,109.672,110.554,446571220,390,-3.5448,DOWN
+2024-09-16,Hunyuan Launch / Yuanbao,Tencent Global Digital Summit 2024 — AI Agents + MoE Upgrade,116.26,118.18,114.36,116.77,219990052,390,0.4388,UP
+2024-11-05,Reasoning / Agentic Models,Hunyuan-Large (MoE 389B) + Hunyuan3D-1.0 Open-Sourced,137.43,140.37,137.35,139.91,140026643,390,1.8046,UP
+2024-12-03,Reasoning / Agentic Models,HunyuanVideo Released — Largest Open-Source Video Gen Model (13B),138.315,140.54,137.95,140.25,138929062,390,1.399,UP
+2025-02-13,Reasoning / Agentic Models,Yuanbao Adds DeepSeek-R1 + Hunyuan T1-Preview Reasoning,131.555,136.5,131.17,135.25,177292374,390,2.8087,UP
+2025-03-06,Reasoning / Agentic Models,HunyuanVideo-I2V Released — Image-to-Video Model,113.5,115.35,110.22,110.58,285571167,390,-2.5727,DOWN
+2025-04-01,Reasoning / Agentic Models,Hunyuan Turbo Updated — Enhanced Reasoning Capabilities,108.532,110.2,106.47,110.19,196451775,390,1.5272,UP
+2025-05-09,Reasoning / Agentic Models,HunyuanCustom Released — Customized Video Generation,117.345,118.23,115.21,116.621,122986366,390,-0.6172,DOWN
+2025-07-10,Hunyuan 2.0 / Summit,WAIC 2025 — HunyuanWorld-1.0 + Tairos Robotics Platform,164.36,164.49,161.61,164.105,154137541,390,-0.1551,DOWN
+2025-07-15,Hunyuan 2.0 / Summit,Hunyuan TurboS Flagship Version Launched — Full Reasoning,171.14,172.4,169.198,170.55,211034070,390,-0.3447,DOWN
+2025-09-16,Hunyuan 2.0 / Summit,Tencent Global Digital Summit 2025 — Agentic AI + Hunyuan Updates,177.0,177.12,174.38,174.83,86639868,390,-1.226,DOWN
+2025-12-08,Hunyuan 2.0 / Summit,"Hunyuan 2.0 Released — 406B MoE, 256K Context, Think + Instruct",182.63,187.99,182.4,185.58,165040805,390,1.6153,UP
+2026-04-16,Hy3 / WeChat AI,Hunyuan 3D World Model 2.0 Released,197.43,199.85,195.81,198.24,116743919,390,0.4103,UP
+2026-04-23,Hy3 / WeChat AI,Hunyuan Hy3 Preview Released + Open-Sourced — 295B MoE,202.4,203.829,197.221,199.71,97553024,390,-1.329,DOWN

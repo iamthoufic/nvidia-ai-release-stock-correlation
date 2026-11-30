@@ -1,0 +1,19 @@
+Date,Era,Announcement,Open,High,Low,Close,Volume,Minute_Bars,Pct_Change_%,Direction
+2023-03-21,NeMo / First Models,GTC 2023 Keynote — H100 DGX + NeMo LLM Framework + AI Era,26.18,26.392,25.381,26.205,516949530,390,0.0955,UP
+2023-08-08,NeMo / First Models,Nemotron-3 8B Released — NVIDIA's First Chat LLM,45.038,45.242,44.056,44.659,339075850,390,-0.8404,DOWN
+2023-11-13,NeMo / First Models,NVIDIA AI Foundation Models Launched — NeMo Guardrails GA,48.32,49.116,48.099,48.618,371254710,390,0.6167,UP
+2024-03-18,Blackwell / NIM / Nemotron,GTC 2024 Keynote — Blackwell B200 GPU + Project GR00T + NVIDIA NIM Microservices Announced at GTC 2024,90.371,92.405,87.085,88.46,612624290,390,-2.1146,DOWN
+2024-04-09,Blackwell / NIM / Nemotron,Blackwell B200 Architecture Deep-Dive Released,87.43,87.635,83.022,85.364,486969310,390,-2.363,DOWN
+2024-06-17,Blackwell / NIM / Nemotron,Nemotron-4 340B Released — Open Synthetic Data Model,132.78,133.73,129.58,131.09,260857195,390,-1.2728,DOWN
+2024-07-30,Blackwell / NIM / Nemotron,Minitron / Nemotron-Mini-4B Released — Pruned Model,111.51,111.99,102.54,103.708,427590805,390,-6.997,DOWN
+2024-10-29,Blackwell / NIM / Nemotron,Llama-3.1-Nemotron-70B Released — Best Open Instruct Model,140.25,142.255,138.9,141.2,133828742,390,0.6774,UP
+2024-11-18,Blackwell / NIM / Nemotron,Nemotron-2 Nano 8B Released — Reasoning Model,139.84,141.55,137.15,140.2,187175374,390,0.2574,UP
+2025-01-06,Cosmos / GR00T / Reasoning,CES 2025 — Cosmos World Foundation Model + Project DIGITS,148.592,152.156,147.82,149.51,233391855,390,0.6175,UP
+2025-01-07,Cosmos / GR00T / Reasoning,NVIDIA Cosmos Released — Physical AI Video World Models,153.048,153.13,140.01,140.12,321208783,390,-8.447,DOWN
+2025-03-18,Cosmos / GR00T / Reasoning,GTC 2025 Keynote — Rubin GPU + DGX Spark + GR00T N1 + Isaac GR00T N1 Released — Humanoid Robot Foundation Model + Llama Nemotron Family Announced — Reasoning Agent Models,118.245,119.02,114.54,115.58,267453746,390,-2.2538,DOWN
+2025-05-19,Cosmos / GR00T / Reasoning,Llama-Nemotron Reasoning Models GA — Super + Ultra Released,132.41,135.87,132.41,135.49,174907570,390,2.3261,UP
+2025-06-10,Cosmos / GR00T / Reasoning,Nemotron-H 47B Released — Hybrid Mamba-Transformer,142.67,144.29,141.525,143.95,133429685,390,0.8972,UP
+2025-12-15,Nemotron 3 / Agentic,Nemotron 3 Family Announced — Nano/Super/Ultra (MoE),177.09,178.415,175.031,176.23,127824795,390,-0.4856,DOWN
+2026-03-17,Nemotron 3 / Agentic,GTC 2026 — GR00T N1.7 + Nemotron 3 Ultra + Rubin Platform,185.05,185.4,181.68,181.96,1148176132,390,-1.6698,DOWN
+2026-04-01,Nemotron 3 / Agentic,Nemotron 3 Ultra GA — 550B MoE Frontier Model,176.0,177.37,174.76,175.8,139801515,390,-0.1136,DOWN
+2026-05-19,Nemotron 3 / Agentic,NVIDIA at Computex 2026 — Next-Gen AI Platform Roadmap,219.695,224.48,217.91,220.63,114901697,390,0.4256,UP
