@@ -13,6 +13,8 @@ The project has two parts:
 
 ### Presentation deck — *AI Ripple Effect*
 
+**▶ Live deck: https://iamthoufic.github.io/nvidia-ai-release-stock-correlation/**
+
 An interactive four-page deck lives in [`docs/`](docs/) and is served with GitHub Pages:
 
 | Page | File |
