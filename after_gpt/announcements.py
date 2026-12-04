@@ -477,7 +477,7 @@ DEEPSEEK_ANNOUNCEMENTS = [
     # ── 2025 — R1 Global Disruption Era ───────────────
     ("2025-01-10", "DeepSeek Chatbot App Launched (iOS + Android)"),
     ("2025-01-20", "DeepSeek-R1 Released — Reasoning Model Rivals OpenAI o1"),
-    ("2025-01-27", "DeepSeek #1 on US App Store — NVDA Stock Drops 18%"),
+    ("2025-01-27", "DeepSeek #1 on US App Store — NVDA Stock Drops 17%"),
     ("2025-03-24", "DeepSeek-V3-0324 Released — Improved Reasoning + Coding"),
     ("2025-04-30", "DeepSeek-Prover-V2 Released — Mathematical Proof Model"),
     ("2025-05-28", "DeepSeek-R1-0528 Released — Major R1 Upgrade, MIT License"),

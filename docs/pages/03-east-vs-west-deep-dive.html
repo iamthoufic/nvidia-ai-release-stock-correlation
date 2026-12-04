@@ -458,7 +458,7 @@ hr.div{border:none;border-top:1px solid var(--border);margin:16px 0}
   </div>
   <div class="page-badge">
     <span class="dot-live"></span>
-    NASDAQ · NVDA · 14 Companies · East/West Split
+    <span id="badge-count">NASDAQ · NVDA · 17 Companies · East/West Split</span>
   </div>
 </header>
 
@@ -603,11 +603,11 @@ hr.div{border:none;border-top:1px solid var(--border);margin:16px 0}
 <!-- ZONE C: DEEPSEEK SHOCK CALLOUT -->
 <div class="ds-callout">
   <div class="ds-callout-label">⚡ DeepSeek Shock · Jan 27, 2025</div>
-  <div class="ds-callout-title">NVDA −17% Intraday · $590B Market Cap Wiped</div>
+  <div class="ds-callout-title" id="ds-title">NVDA −16.97% vs. Previous Close · ~$590B Market Value Lost</div>
   <div class="ds-callout-body">
-    DeepSeek hit #1 on the US App Store. The market instantly realized that Chinese AI could train frontier-level models at a fraction of Western GPU costs — directly threatening NVDA's core demand narrative. It was the largest single-day market cap loss in US stock market history, and it permanently split the AI investment story into a before/after.
+    DeepSeek hit #1 on the US App Store. The market instantly realized that Chinese AI could train frontier-level models at a fraction of Western GPU costs — directly threatening NVDA's core demand narrative. <span id="ds-body">NVDA closed 16.97% below the previous close — at the time the largest one-day loss of market value for any US company. Most of that happened overnight: from the open to the close the stock fell 5.03%, which is the open→close move this study measures.</span>
     <br><br>
-    <strong style="color:#fff">The regime change hypothesis:</strong> Before DeepSeek, East announcements averaged modest, often bearish moves. After Jan 27, 2025, Eastern AI news became a volatility catalyst in its own right — as investors started treating every Chinese efficiency gain as a potential demand shock.
+    <strong style="color:#fff">The regime change hypothesis:</strong> after Jan 27, 2025, investors might treat every Chinese efficiency gain as a potential threat to GPU demand, so Eastern AI news would start moving NVDA differently. The rolling chart and the significance tests below check whether the data supports that.
   </div>
   <span class="ds-badge">🔴 Regime Anchor — See rolling 90-day trend below</span>
 </div>
@@ -688,10 +688,8 @@ hr.div{border:none;border-top:1px solid var(--border);margin:16px 0}
   <div class="insight">
     <div class="insight-ico">🤖</div>
     <div>
-      <div class="insight-title">Regime Change Confirmed</div>
-      <div class="insight-body">
-        After Jan 27, 2025, the rolling 90-day average for Eastern AI events shows a statistically meaningful divergence from its pre-DeepSeek baseline — crossing above zero and staying elevated, while Western events remained relatively stable. The hypothesis is supported: DeepSeek created a new market regime where East AI efficiency gains directly move NVDA.
-      </div>
+      <div class="insight-title" id="regime-title">Regime Change Not Statistically Supported</div>
+      <div class="insight-body"><span id="regime-body">Comparing announcement-day moves before and after Jan 27, 2025 shows no significant change for either region (East: Welch t-test p = 0.76, Mann-Whitney p = 0.59; West: p = 0.71 / 0.63; Levene variance test p = 0.40 / 0.37). The rolling averages wander, but the shifts are within normal noise for this many events.</span></div>
     </div>
   </div>
 </div>
@@ -750,146 +748,15 @@ hr.div{border:none;border-top:1px solid var(--border);margin:16px 0}
 
 </div><!-- /page -->
 
+<script src="../data/deck-data.js"></script>
 <script>
 /* ══════════════════════════════════════════
    ALL EVENT DATA (East + West)
 ══════════════════════════════════════════ */
-const EVENTS = [
-  // ── DeepSeek ─────────────────────────────
-  {co:'DeepSeek',region:'east',date:'2023-11-02',ann:'DeepSeek Coder First Open-Source Code Model',close:43.51,pct:0.42},
-  {co:'DeepSeek',region:'east',date:'2023-11-29',ann:'DeepSeek-LLM 7B & 67B Released',close:48.14,pct:-0.50},
-  {co:'DeepSeek',region:'east',date:'2024-01-11',ann:'DeepSeek-MoE Released — Mixture of Experts',close:54.84,pct:-0.31},
-  {co:'DeepSeek',region:'east',date:'2024-03-14',ann:'DeepSeek-VL Vision-Language Model',close:88.04,pct:-1.72},
-  {co:'DeepSeek',region:'east',date:'2024-05-07',ann:'DeepSeek-V2 Strong MoE, Low Cost',close:90.54,pct:-0.60},
-  {co:'DeepSeek',region:'east',date:'2024-06-17',ann:'DeepSeek-Coder-V2 236B Beats GPT-4',close:131.09,pct:-1.27},
-  {co:'DeepSeek',region:'east',date:'2024-07-16',ann:'DeepSeek-V2.5 Update Released',close:126.32,pct:-1.63},
-  {co:'DeepSeek',region:'east',date:'2024-09-05',ann:'DeepSeek-V2.5-0905 API Pricing Cut',close:107.24,pct:1.89},
-  {co:'DeepSeek',region:'east',date:'2024-12-26',ann:'DeepSeek-V3 671B MoE MIT License',close:139.89,pct:0.26},
-  {co:'DeepSeek',region:'east',date:'2025-01-10',ann:'DeepSeek Chatbot App Launched iOS/Android',close:135.86,pct:-1.10},
-  {co:'DeepSeek',region:'east',date:'2025-01-27',ann:'DeepSeek #1 US App Store — NVDA −17% intraday',close:118.51,pct:-5.03},
-  {co:'DeepSeek',region:'east',date:'2025-03-24',ann:'DeepSeek-V3-0324 Improved Reasoning',close:121.23,pct:1.12},
-  {co:'DeepSeek',region:'east',date:'2025-04-30',ann:'DeepSeek-Prover-V2 Mathematical Proof Model',close:108.78,pct:4.12},
-  {co:'DeepSeek',region:'east',date:'2025-05-28',ann:'DeepSeek-R1-0528 Major Upgrade MIT License',close:134.81,pct:-0.91},
-  {co:'DeepSeek',region:'east',date:'2025-08-01',ann:'DeepSeek-V3.1 DeepThink Toggle Mode',close:173.59,pct:-0.29},
-  {co:'DeepSeek',region:'east',date:'2026-04-24',ann:'DeepSeek-V4 Pro & Flash Released Open-Source',close:208.19,pct:4.12},
-  // ── Qwen ─────────────────────────────────
-  {co:'Qwen',region:'east',date:'2023-04-11',ann:'Tongyi Qianwen Announced at Alibaba Cloud Summit',close:27.17,pct:-2.00},
-  {co:'Qwen',region:'east',date:'2023-08-03',ann:'Qwen-7B Open-Source Weights Released',close:44.51,pct:1.63},
-  {co:'Qwen',region:'east',date:'2023-09-25',ann:'Qwen Approved by Chinese Government',close:42.23,pct:1.53},
-  {co:'Qwen',region:'east',date:'2023-11-02',ann:'Qwen-1.8B Edge Deployment Released',close:43.51,pct:0.42},
-  {co:'Qwen',region:'east',date:'2023-12-14',ann:'Qwen-72B & Qwen-1.8B Weights Released',close:48.35,pct:-0.26},
-  {co:'Qwen',region:'east',date:'2024-04-02',ann:'Qwen1.5-32B Released',close:89.45,pct:1.10},
-  {co:'Qwen',region:'east',date:'2024-04-25',ann:'Qwen1.5-110B Largest Open-Source MoE',close:82.60,pct:4.73},
-  {co:'Qwen',region:'east',date:'2024-06-06',ann:'Qwen2 Released — 5 Sizes, Beats Llama 3 70B',close:120.94,pct:-2.54},
-  {co:'Qwen',region:'east',date:'2024-07-16',ann:'Qwen2-Audio Released — Voice Chat Mode',close:126.32,pct:-1.63},
-  {co:'Qwen',region:'east',date:'2024-08-09',ann:'Qwen2-Audio-Instruct Released',close:104.71,pct:-0.81},
-  {co:'Qwen',region:'east',date:'2024-09-05',ann:'Qwen2-VL Vision-Language Multimodal Model',close:107.24,pct:1.89},
-  {co:'Qwen',region:'east',date:'2024-09-19',ann:'Qwen2.5 Series — 7 Sizes, 100+ Languages',close:117.98,pct:0.30},
-  {co:'Qwen',region:'east',date:'2024-11-12',ann:'Qwen2.5-Coder-32B Matches GPT-4o',close:148.40,pct:1.13},
-  {co:'Qwen',region:'east',date:'2025-01-28',ann:'Qwen2.5-Max Released — Outperforms DeepSeek V3',close:129.00,pct:5.90},
-  {co:'Qwen',region:'east',date:'2025-02-25',ann:'Qwen2.5-Max Open-Source Weights Released',close:126.63,pct:-2.56},
-  {co:'Qwen',region:'east',date:'2025-03-05',ann:'QwQ-32B GA — Full Reasoning Model',close:117.29,pct:-0.20},
-  {co:'Qwen',region:'east',date:'2025-04-29',ann:'Qwen3 Released — 235B MoE Hybrid Thinking',close:108.92,pct:0.97},
-  {co:'Qwen',region:'east',date:'2026-03-02',ann:'Alibaba Unifies Brand — All AI Renamed Qwen',close:182.35,pct:4.32},
-  {co:'Qwen',region:'east',date:'2026-04-02',ann:'Qwen3.6-Plus Agentic Coding Benchmark Leader',close:177.40,pct:3.03},
-  {co:'Qwen',region:'east',date:'2026-05-18',ann:'Qwen3.7 Max + Plus Released',close:222.35,pct:-3.25},
-  // ── Tencent ───────────────────────────────
-  {co:'Tencent',region:'east',date:'2023-09-07',ann:'Hunyuan LLM Released at Global Digital Summit',close:46.22,pct:1.54},
-  {co:'Tencent',region:'east',date:'2023-12-22',ann:'Hunyuan Passes National LLM Compliance Test',close:48.83,pct:-0.75},
-  {co:'Tencent',region:'east',date:'2024-05-14',ann:'Hunyuan Text-to-Image Open-Sourced',close:91.38,pct:1.98},
-  {co:'Tencent',region:'east',date:'2024-05-30',ann:'Tencent Yuanbao AI Chatbot Launched',close:110.55,pct:-3.54},
-  {co:'Tencent',region:'east',date:'2024-09-16',ann:'Tencent Global Summit 2024 — AI Agents MoE',close:116.77,pct:0.44},
-  {co:'Tencent',region:'east',date:'2024-11-05',ann:'Hunyuan-Large MoE 389B Open-Sourced',close:139.91,pct:1.80},
-  {co:'Tencent',region:'east',date:'2024-12-03',ann:'HunyuanVideo — Largest Open-Source Video Gen',close:140.25,pct:1.40},
-  {co:'Tencent',region:'east',date:'2025-02-13',ann:'Yuanbao Adds DeepSeek-R1 + Hunyuan T1',close:135.25,pct:2.81},
-  {co:'Tencent',region:'east',date:'2025-03-06',ann:'HunyuanVideo-I2V Released',close:110.58,pct:-2.57},
-  {co:'Tencent',region:'east',date:'2025-04-01',ann:'Hunyuan Turbo — Enhanced Reasoning',close:110.19,pct:1.53},
-  {co:'Tencent',region:'east',date:'2025-12-08',ann:'Hunyuan 2.0 Released — 406B MoE 256K Context',close:185.58,pct:1.62},
-  {co:'Tencent',region:'east',date:'2026-04-23',ann:'Hunyuan Hy3 Preview 295B MoE Open-Sourced',close:199.71,pct:-1.33},
-  // ── Kimi ──────────────────────────────────
-  {co:'Kimi',region:'east',date:'2023-10-09',ann:'Kimi Chat — 200K Chinese Char Context',close:45.27,pct:0.96},
-  {co:'Kimi',region:'east',date:'2023-11-16',ann:'Kimi Chat Public Release — 128K Token Context',close:49.49,pct:1.37},
-  {co:'Kimi',region:'east',date:'2024-03-18',ann:'Kimi 2M Character Context Beta Launched',close:88.46,pct:-2.11},
-  {co:'Kimi',region:'east',date:'2024-07-01',ann:'Kimi Context Caching Feature Public Beta',close:124.18,pct:0.59},
-  {co:'Kimi',region:'east',date:'2024-10-11',ann:'Kimi Explore Edition — Autonomous AI Search',close:134.75,pct:0.54},
-  {co:'Kimi',region:'east',date:'2024-11-15',ann:'Moonshot AI Raises $300M (Tencent)',close:141.97,pct:-1.95},
-  {co:'Kimi',region:'east',date:'2025-04-15',ann:'Kimi-VL Open-Source Multimodal 16B MoE',close:112.10,pct:1.02},
-  {co:'Kimi',region:'east',date:'2025-07-11',ann:'Kimi K2 Released + Open-Sourced — 1T MoE',close:164.88,pct:0.71},
-  {co:'Kimi',region:'east',date:'2025-11-06',ann:'Kimi K2 Thinking — Chain-of-Thought Reasoning',close:188.17,pct:-4.17},
-  {co:'Kimi',region:'east',date:'2026-04-20',ann:'Kimi K2.6 Released — Enhanced Coding + Agent',close:202.11,pct:1.07},
-  // ── Sarvam ────────────────────────────────
-  {co:'Sarvam',region:'east',date:'2023-12-07',ann:'Sarvam AI $41M Series A Raised',close:46.60,pct:1.97},
-  {co:'Sarvam',region:'east',date:'2024-08-13',ann:'Sarvam Full-Stack GenAI Platform — 10 Indian Languages',close:116.17,pct:3.33},
-  {co:'Sarvam',region:'east',date:'2024-10-24',ann:'Sarvam-1 Released — 2B Indic LLM',close:140.40,pct:-0.30},
-  {co:'Sarvam',region:'east',date:'2025-05-23',ann:'Sarvam-M Released — 24B Hybrid Reasoning',close:131.31,pct:1.02},
-  {co:'Sarvam',region:'east',date:'2026-02-18',ann:'Sarvam-30B + Sarvam-105B Released',close:187.89,pct:-0.46},
-  // ── ByteDance ─────────────────────────────
-  {co:'ByteDance',region:'east',date:'2024-05-15',ann:'Doubao Large Model — 99% Price Cut',close:94.66,pct:2.36},
-  {co:'ByteDance',region:'east',date:'2024-09-24',ann:'Doubao Video Generation Model Preview',close:120.95,pct:3.81},
-  {co:'ByteDance',region:'east',date:'2025-01-22',ann:'Doubao 1.5 Pro Vision-Pro Released',close:147.04,pct:1.58},
-  {co:'ByteDance',region:'east',date:'2025-05-13',ann:'Seed1.5-VL SOTA on Multimodal Benchmarks',close:129.84,pct:3.90},
-  {co:'ByteDance',region:'east',date:'2025-12-24',ann:'Doubao DAU Surpasses 100M — China #1 AI App',close:188.62,pct:0.33},
-  // ── OpenAI ────────────────────────────────
-  {co:'OpenAI',region:'west',date:'2022-11-30',ann:'ChatGPT Launch GPT-3.5',close:16.92,pct:7.83},
-  {co:'OpenAI',region:'west',date:'2023-02-01',ann:'ChatGPT Plus Launched — $20/month',close:19.77,pct:6.39},
-  {co:'OpenAI',region:'west',date:'2023-03-14',ann:'GPT-4 Released — Multimodal Frontier',close:25.88,pct:2.41},
-  {co:'OpenAI',region:'west',date:'2023-11-06',ann:'GPT-4 Turbo + GPT Store Announced',close:45.70,pct:1.04},
-  {co:'OpenAI',region:'west',date:'2024-05-13',ann:'GPT-4o Released — Omni Model',close:89.90,pct:-0.08},
-  {co:'OpenAI',region:'west',date:'2024-07-30',ann:'Advanced Voice Mode Rolled Out',close:103.71,pct:-7.00},
-  {co:'OpenAI',region:'west',date:'2024-09-12',ann:'OpenAI o1-preview Released',close:116.00,pct:2.80},
-  {co:'OpenAI',region:'west',date:'2024-10-03',ann:'Canvas Launched',close:122.43,pct:1.59},
-  {co:'OpenAI',region:'west',date:'2024-10-31',ann:'ChatGPT Search Launched',close:136.04,pct:-3.57},
-  {co:'OpenAI',region:'west',date:'2024-12-20',ann:'o3 Model Announced',close:131.00,pct:3.97},
-  {co:'OpenAI',region:'west',date:'2025-01-31',ann:'o3-mini Released — Free Tier Access',close:121.48,pct:-3.08},
-  {co:'OpenAI',region:'west',date:'2025-02-27',ann:'GPT-4.5 Released',close:115.72,pct:-11.10},
-  {co:'OpenAI',region:'west',date:'2025-04-16',ann:'o3 & o4-mini Released',close:104.75,pct:-0.05},
-  {co:'OpenAI',region:'west',date:'2025-08-07',ann:'GPT-5 Released',close:172.00,pct:-0.24},
-  {co:'OpenAI',region:'west',date:'2026-04-23',ann:'GPT-5.5 Released',close:208.19,pct:-1.33},
-  // ── MS Copilot ────────────────────────────
-  {co:'MS Copilot',region:'west',date:'2023-02-07',ann:'Bing Chat Launched — GPT-4 Powered',close:22.29,pct:3.69},
-  {co:'MS Copilot',region:'west',date:'2023-03-16',ann:'Bing Chat Opens to Public — No Waitlist',close:26.58,pct:6.31},
-  {co:'MS Copilot',region:'west',date:'2023-09-21',ann:'Microsoft Copilot Unified Brand Announced',close:43.57,pct:-1.39},
-  {co:'MS Copilot',region:'west',date:'2023-11-01',ann:'Microsoft 365 Copilot GA for Enterprise',close:46.20,pct:3.49},
-  {co:'MS Copilot',region:'west',date:'2024-05-20',ann:'Copilot PC Announced — On-Device AI',close:91.55,pct:1.16},
-  {co:'MS Copilot',region:'west',date:'2024-10-01',ann:'Copilot Wave 2 — Pages & Agents in M365',close:122.39,pct:-3.74},
-  {co:'MS Copilot',region:'west',date:'2024-11-19',ann:'Ignite 2024 — Copilot Actions',close:144.76,pct:4.01},
-  {co:'MS Copilot',region:'west',date:'2025-01-15',ann:'Microsoft 365 Copilot App Launched',close:150.00,pct:1.92},
-  {co:'MS Copilot',region:'west',date:'2025-05-19',ann:'Build 2025 — Copilot Studio MCP',close:135.49,pct:2.33},
-  {co:'MS Copilot',region:'west',date:'2026-04-24',ann:'Copilot Max Plan Launched — Usage-Based',close:208.19,pct:4.12},
-  // ── Meta ──────────────────────────────────
-  {co:'Meta',region:'west',date:'2023-02-24',ann:'Llama 1 Released — First Meta Open-Source LLM',close:23.29,pct:0.26},
-  {co:'Meta',region:'west',date:'2023-07-18',ann:'Llama 2 Released — Open Commercial License',close:47.50,pct:1.71},
-  {co:'Meta',region:'west',date:'2024-04-18',ann:'Llama 3 Released — 8B & 70B Open Standard',close:84.66,pct:-0.38},
-  {co:'Meta',region:'west',date:'2024-07-23',ann:'Llama 3.1 Released — 405B vs GPT-4',close:122.43,pct:-0.44},
-  {co:'Meta',region:'west',date:'2024-09-25',ann:'Llama 3.2 Released — Multimodal & Edge',close:123.56,pct:1.07},
-  {co:'Meta',region:'west',date:'2024-12-06',ann:'Llama 3.3 Released — 70B Matches 3.1-405B',close:142.40,pct:-1.54},
-  {co:'Meta',region:'west',date:'2025-04-29',ann:'LlamaCon 2025 — Llama API Launched',close:108.92,pct:0.97},
-  {co:'Meta',region:'west',date:'2025-05-14',ann:'Meta AI Reaches 1 Billion MAU',close:135.35,pct:1.63},
-  {co:'Meta',region:'west',date:'2026-04-29',ann:'LlamaCon 2026 — AI Infrastructure Roadmap',close:209.32,pct:-1.60},
-  // ── Mistral ───────────────────────────────
-  {co:'Mistral',region:'west',date:'2023-09-27',ann:'Mistral 7B Open-Source Apache 2.0',close:42.47,pct:0.33},
-  {co:'Mistral',region:'west',date:'2023-12-27',ann:'Mixtral 8x7B MoE Open-Source',close:49.22,pct:-0.18},
-  {co:'Mistral',region:'west',date:'2024-04-17',ann:'Mixtral 8x22B 141B MoE',close:86.39,pct:-4.82},
-  {co:'Mistral',region:'west',date:'2024-09-11',ann:'Pixtral 12B — First Multimodal Model',close:116.49,pct:6.71},
-  {co:'Mistral',region:'west',date:'2025-01-15',ann:'Mistral Small 3 Open-Source 24B',close:150.00,pct:1.92},
-  // ── Grok xAI ─────────────────────────────
-  {co:'Grok',region:'west',date:'2023-11-03',ann:'Grok 1 Launched Beta for X Premium+',close:45.00,pct:2.24},
-  {co:'Grok',region:'west',date:'2024-04-12',ann:'Grok 1.5 Vision Multimodal Announced',close:88.23,pct:-1.64},
-  {co:'Grok',region:'west',date:'2024-08-14',ann:'Grok 2 + Grok 2 Mini Released',close:117.97,pct:-0.44},
-  {co:'Grok',region:'west',date:'2025-02-18',ann:'Grok 3 Released — Think Mode + DeepSearch',close:139.41,pct:-1.30},
-  {co:'Grok',region:'west',date:'2025-07-09',ann:'Grok 4 + Grok 4 Heavy — Multi-Agent',close:162.83,pct:1.02},
-  {co:'Grok',region:'west',date:'2026-02-17',ann:'Grok 4.2 Released as Public Beta',close:184.98,pct:1.79},
-  // ── Perplexity ────────────────────────────
-  {co:'Perplexity',region:'west',date:'2022-12-07',ann:'Perplexity AI Answer Engine Launched',close:16.12,pct:2.19},
-  {co:'Perplexity',region:'west',date:'2024-04-23',ann:'Series B Extension — $1B Valuation',close:82.48,pct:2.08},
-  {co:'Perplexity',region:'west',date:'2025-01-28',ann:'DeepSeek R1 Integrated into Perplexity',close:129.00,pct:5.90},
-  {co:'Perplexity',region:'west',date:'2025-11-20',ann:'Comet Browser Android Released',close:180.94,pct:-7.66},
-  // ── NVIDIA AI ─────────────────────────────
-  {co:'NVIDIA AI',region:'west',date:'2024-07-30',ann:'Minitron Nemotron-Mini-4B Released',close:103.71,pct:-7.00},
-  {co:'NVIDIA AI',region:'west',date:'2025-01-07',ann:'NVIDIA Cosmos Released — Physical AI Video',close:140.12,pct:-8.45},
-  {co:'NVIDIA AI',region:'west',date:'2025-03-18',ann:'GTC 2025 — Rubin GPU + GR00T N1',close:115.58,pct:-2.25},
-  {co:'NVIDIA AI',region:'west',date:'2025-05-19',ann:'Llama-Nemotron Reasoning Models GA',close:135.49,pct:2.33},
-];
+// DATA — generated by after_gpt/06_build_deck_data.py (docs/data/deck-data.js)
+const EVENTS = DECK.events.map(e => ({
+  co: e.company, region: e.region, date: e.date, ann: e.ann, close: e.close, pct: e.pct,
+}));
 
 const DEEPSEEK_DATE = '2025-01-27';
 
@@ -936,7 +803,7 @@ function populateKPIs() {
   const wCos = [...new Set(w.map(x=>x.co))];
   const EMOJIS = {DeepSeek:'🔵',Qwen:'🟡',Tencent:'🔴',Kimi:'🌙',Sarvam:'🇮🇳',ByteDance:'🎵',
     OpenAI:'🤖',Perplexity:'🔍','MS Copilot':'🪟',Meta:'📘',Mistral:'🌬️',Grok:'🐦',
-    'NVIDIA AI':'🟢','GitHub Copilot':'🐙'};
+    'NVIDIA AI':'🟢','GitHub Copilot':'🐙',Anthropic:'✳️',Gemini:'✨',Baidu:'🐾'};
   document.getElementById('east-cos').innerHTML = eCos.map(c=>`<span class="co-tag east">${EMOJIS[c]||'◉'} ${c}</span>`).join('');
   document.getElementById('west-cos').innerHTML = wCos.map(c=>`<span class="co-tag west">${EMOJIS[c]||'◉'} ${c}</span>`).join('');
 }
@@ -1157,7 +1024,7 @@ function initRegimeChart() {
 ══════════════════════════════════════════ */
 const EMOJIS = {DeepSeek:'🔵',Qwen:'🟡',Tencent:'🔴',Kimi:'🌙',Sarvam:'🇮🇳',ByteDance:'🎵',
     OpenAI:'🤖',Perplexity:'🔍','MS Copilot':'🪟',Meta:'📘',Mistral:'🌬️',Grok:'🐦',
-    'NVIDIA AI':'🟢','GitHub Copilot':'🐙'};
+    'NVIDIA AI':'🟢','GitHub Copilot':'🐙',Anthropic:'✳️',Gemini:'✨',Baidu:'🐾'};
 
 function renderLeaderboard(region, elId) {
   const ev = EVENTS.filter(e=>e.region===region);
@@ -1240,6 +1107,32 @@ function hideTip() { tt.classList.remove('show'); }
 /* ══════════════════════════════════════════
    INIT
 ══════════════════════════════════════════ */
+
+const fmtPct  = v => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(2) + '%';
+const fmtUsd  = v => '$' + v.toFixed(2);
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+(function fillText() {
+  const ds = DECK.stats.deepseek, r = DECK.regime;
+  setText('badge-count', `NASDAQ · NVDA · ${DECK.stats.companies} Companies · East/West Split`);
+  setText('ds-title', `NVDA ${fmtPct(ds.close_to_close_pct)} vs. Previous Close · ~$590B Market Value Lost`);
+  setText('ds-body', `NVDA closed ${Math.abs(ds.close_to_close_pct).toFixed(2)}% below the previous close — at the time ` +
+    `the largest one-day loss of market value for any US company. Most of that happened overnight: from the open ` +
+    `to the close the stock fell ${Math.abs(ds.open_to_close_pct).toFixed(2)}%, which is the open→close move this study measures.`);
+  const sig = x => x.welch_p < 0.05 || x.mannwhitney_p < 0.05 || x.levene_p < 0.05;
+  const anySig = sig(r.east) || sig(r.west);
+  setText('regime-title', anySig ? 'Regime Change: Statistically Significant' : 'Regime Change Not Statistically Supported');
+  const p = v => v.toFixed(2);
+  setText('regime-body',
+    `Before vs. after Jan 27, 2025 — East: avg ${fmtPct(r.east.mean_pre)} → ${fmtPct(r.east.mean_post)} ` +
+    `(n = ${r.east.n_pre} → ${r.east.n_post}), West: ${fmtPct(r.west.mean_pre)} → ${fmtPct(r.west.mean_post)} ` +
+    `(n = ${r.west.n_pre} → ${r.west.n_post}). Welch t-test p = ${p(r.east.welch_p)} (East) / ${p(r.west.welch_p)} (West), ` +
+    `Mann-Whitney p = ${p(r.east.mannwhitney_p)} / ${p(r.west.mannwhitney_p)}, Levene variance test ` +
+    `p = ${p(r.east.levene_p)} / ${p(r.west.levene_p)}. ` +
+    (anySig ? 'At least one test is below 0.05.'
+            : 'None is below 0.05, so the data does not show that DeepSeek changed how NVDA reacts to East or West AI news; the rolling averages move, but within normal noise.'));
+})();
 populateKPIs();
 initScatter('all');
 // removed broken inline regime chart; standalone module used
@@ -1250,10 +1143,13 @@ renderTopEvents('west','westTopList');
 </script>
 <script>
 
-const eastRolling = [{"x": "2023-04", "y": 6.31, "n": 1}, {"x": "2023-05", "y": 2.1549, "n": 2}, {"x": "2023-06", "y": 1.2366, "n": 3}, {"x": "2023-07", "y": -0.7334, "n": 3}, {"x": "2023-08", "y": -0.1, "n": 2}, {"x": "2023-09", "y": 0.81, "n": 3}, {"x": "2023-10", "y": 1.2749, "n": 4}, {"x": "2023-11", "y": 1.2599, "n": 5}, {"x": "2023-12", "y": 1.1729, "n": 4}, {"x": "2024-01", "y": 0.1541, "n": 4}, {"x": "2024-02", "y": -0.5353, "n": 3}, {"x": "2024-03", "y": -0.5353, "n": 3}, {"x": "2024-04", "y": -0.6, "n": 2}, {"x": "2024-05", "y": 1.2594, "n": 4}, {"x": "2024-06", "y": 0.5792, "n": 6}, {"x": "2024-07", "y": 0.2295, "n": 8}, {"x": "2024-08", "y": -0.8047, "n": 7}, {"x": "2024-09", "y": -1.1569, "n": 5}, {"x": "2024-10", "y": -0.0025, "n": 6}, {"x": "2024-11", "y": 0.3861, "n": 6}, {"x": "2024-12", "y": 0.6963, "n": 8}, {"x": "2025-01", "y": 0.7231, "n": 6}, {"x": "2025-02", "y": -1.0599, "n": 7}, {"x": "2025-03", "y": -1.3589, "n": 7}, {"x": "2025-04", "y": -1.0078, "n": 11}, {"x": "2025-05", "y": 0.2066, "n": 11}, {"x": "2025-06", "y": 0.2509, "n": 10}, {"x": "2025-07", "y": 0.2512, "n": 5}, {"x": "2025-08", "y": -0.0925, "n": 6}, {"x": "2025-09", "y": -0.2273, "n": 6}, {"x": "2025-10", "y": -0.2113, "n": 8}, {"x": "2025-11", "y": -0.0904, "n": 5}, {"x": "2025-12", "y": -0.813, "n": 2}, {"x": "2026-01", "y": 1.6153, "n": 1}, {"x": "2026-02", "y": -0.8871, "n": 4}, {"x": "2026-03", "y": -1.2937, "n": 5}, {"x": "2026-04", "y": -0.4274, "n": 6}, {"x": "2026-05", "y": 0.3759, "n": 9}, {"x": "2026-06", "y": -0.0073, "n": 9}];
-const westRolling = [{"x": "2022-12", "y": 7.8295, "n": 1}, {"x": "2023-01", "y": 5.0148, "n": 2}, {"x": "2023-02", "y": 5.0148, "n": 2}, {"x": "2023-03", "y": 3.0252, "n": 6}, {"x": "2023-04", "y": 2.1913, "n": 11}, {"x": "2023-05", "y": 2.1004, "n": 12}, {"x": "2023-06", "y": 0.8721, "n": 9}, {"x": "2023-07", "y": -0.702, "n": 2}, {"x": "2023-08", "y": 0.4938, "n": 7}, {"x": "2023-09", "y": 0.9721, "n": 5}, {"x": "2023-10", "y": 0.2548, "n": 10}, {"x": "2023-11", "y": -0.4625, "n": 5}, {"x": "2023-12", "y": 0.4077, "n": 11}, {"x": "2024-01", "y": 0.5278, "n": 10}, {"x": "2024-02", "y": 0.1719, "n": 12}, {"x": "2024-03", "y": -0.4405, "n": 12}, {"x": "2024-04", "y": -0.4962, "n": 10}, {"x": "2024-05", "y": -0.8133, "n": 10}, {"x": "2024-06", "y": 0.2994, "n": 9}, {"x": "2024-07", "y": -0.5086, "n": 11}, {"x": "2024-08", "y": -1.0128, "n": 10}, {"x": "2024-09", "y": -3.918, "n": 10}, {"x": "2024-10", "y": -1.3763, "n": 14}, {"x": "2024-11", "y": -1.0555, "n": 16}, {"x": "2024-12", "y": 0.7399, "n": 12}, {"x": "2025-01", "y": 0.5036, "n": 12}, {"x": "2025-02", "y": 0.9691, "n": 13}, {"x": "2025-03", "y": 0.0715, "n": 18}, {"x": "2025-04", "y": -0.0348, "n": 12}, {"x": "2025-05", "y": -0.11, "n": 14}, {"x": "2025-06", "y": 0.96, "n": 14}, {"x": "2025-07", "y": 0.7788, "n": 16}, {"x": "2025-08", "y": 0.4707, "n": 13}, {"x": "2025-09", "y": 0.1827, "n": 7}, {"x": "2025-10", "y": -0.0882, "n": 7}, {"x": "2025-11", "y": -0.1264, "n": 7}, {"x": "2025-12", "y": 0.0147, "n": 10}, {"x": "2026-01", "y": 0.1046, "n": 6}, {"x": "2026-02", "y": 0.1414, "n": 10}, {"x": "2026-03", "y": -0.166, "n": 9}, {"x": "2026-04", "y": 0.0429, "n": 12}, {"x": "2026-05", "y": 0.0826, "n": 12}, {"x": "2026-06", "y": 0.1928, "n": 11}];
-const scatterEast = [{"x": "2023-03-16", "y": 6.31, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2023-04-11", "y": -2.0001, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2023-05-20", "y": -0.6, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2023-06-12", "y": 0.4, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2023-08-03", "y": 1.6301, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2023-08-31", "y": 0.4, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2023-09-07", "y": 1.5354, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2023-09-25", "y": 1.534, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2023-10-15", "y": 1.2, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2023-11-02", "y": 0.4224, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2023-12-14", "y": -0.2579, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2023-12-22", "y": -0.748, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2024-01-15", "y": -0.6, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2024-03-15", "y": -0.6, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2024-04-02", "y": 1.1043, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-04-10", "y": -0.2, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2024-04-25", "y": 4.7332, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-05-14", "y": 1.9822, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2024-05-30", "y": -3.5448, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2024-06-01", "y": 0.9, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2024-06-06", "y": -2.5385, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-06-20", "y": -0.6, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2024-07-04", "y": -0.2, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2024-07-16", "y": -1.6315, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-08-09", "y": -0.8146, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-09-05", "y": 1.8907, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-09-16", "y": 0.4388, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2024-09-19", "y": 0.3018, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-10-10", "y": 0.9, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2024-10-15", "y": -0.4, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2024-11-05", "y": 1.8046, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2024-11-12", "y": 1.1347, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-11-20", "y": -0.5, "company": "DeepSeek", "region": "East"}, {"x": "2024-12-03", "y": 1.399, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-01-20", "y": -0.3, "company": "DeepSeek", "region": "East"}, {"x": "2025-01-27", "y": -16.86, "company": "DeepSeek", "region": "East"}, {"x": "2025-01-28", "y": 5.9026, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-02-01", "y": 0.1, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2025-02-13", "y": 2.8087, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-02-25", "y": -2.5623, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-03-05", "y": -0.1957, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-03-06", "y": -2.5727, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-03-15", "y": 1.4, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2025-03-24", "y": 1.1177, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-03-27", "y": 0.0763, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-04-01", "y": 1.5272, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-04-15", "y": -0.4, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2025-04-29", "y": 0.9734, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-05-07", "y": 1.2, "company": "DeepSeek", "region": "East"}, {"x": "2025-05-09", "y": -0.6172, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-06-15", "y": 0.1, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2025-07-10", "y": -0.1551, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-07-15", "y": -0.3447, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-07-21", "y": -0.7381, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-08-10", "y": 0.5, "company": "DeepSeek", "region": "East"}, {"x": "2025-08-15", "y": -0.7262, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-09-01", "y": 1.4, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2025-09-10", "y": -0.4, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2025-09-16", "y": -1.226, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-12-08", "y": 1.6153, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2026-01-10", "y": -1.6, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2026-01-10", "y": -3.2, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2026-01-26", "y": -0.3635, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-02-04", "y": -2.9202, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-03-02", "y": 4.3192, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-03-10", "y": 1.2, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2026-04-02", "y": 3.0317, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-04-15", "y": -3.2, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2026-04-15", "y": 1.165, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-04-16", "y": 0.4103, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2026-04-22", "y": 0.7065, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-04-23", "y": -1.329, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2026-05-01", "y": 1.2, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2026-05-18", "y": -3.2504, "company": "Alibaba / Qwen", "region": "East"}];
-const scatterWest = [{"x": "2022-11-30", "y": 7.8295, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2022-12-21", "y": 2.2, "company": "Perplexity AI", "region": "West"}, {"x": "2023-02-01", "y": 6.3887, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2023-02-07", "y": 3.6947, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-02-08", "y": -0.7951, "company": "Google / Gemini", "region": "West"}, {"x": "2023-02-14", "y": 6.4047, "company": "GitHub Copilot", "region": "West"}, {"x": "2023-02-24", "y": 0.2583, "company": "Meta / Llama", "region": "West"}, {"x": "2023-03-14", "y": 2.4089, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2023-03-16", "y": 6.3054, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-03-17", "y": -1.0353, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-03-21", "y": 0.0955, "company": "Google / Gemini", "region": "West"}, {"x": "2023-03-22", "y": 0.1332, "company": "GitHub Copilot", "region": "West"}, {"x": "2023-03-23", "y": 0.2452, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2023-04-01", "y": 1.1, "company": "Perplexity AI", "region": "West"}, {"x": "2023-05-10", "y": -0.4137, "company": "Google / Gemini", "region": "West"}, {"x": "2023-05-23", "y": -0.9903, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-07-11", "y": 0.2, "company": "Anthropic / Claude", "region": "West"}, {"x": "2023-07-13", "y": 3.2863, "company": "Google / Gemini", "region": "West"}, {"x": "2023-07-18", "y": 1.7109, "company": "Meta / Llama", "region": "West"}, {"x": "2023-07-18", "y": 1.7109, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-07-20", "y": -2.0474, "company": "GitHub Copilot", "region": "West"}, {"x": "2023-09-19", "y": -0.7392, "company": "Google / Gemini", "region": "West"}, {"x": "2023-09-21", "y": -1.3876, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-09-26", "y": -0.2119, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-09-27", "y": 0.326, "company": "Meta / Llama", "region": "West"}, {"x": "2023-09-27", "y": -0.3, "company": "Mistral AI", "region": "West"}, {"x": "2023-11-01", "y": 3.4879, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-11-03", "y": 2.2353, "company": "xAI / Grok", "region": "West"}, {"x": "2023-11-06", "y": 1.0405, "company": "Meta / Llama", "region": "West"}, {"x": "2023-11-06", "y": 1.0405, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2023-11-08", "y": 1.0477, "company": "GitHub Copilot", "region": "West"}, {"x": "2023-11-15", "y": -2.0547, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-12-01", "y": 0.5051, "company": "GitHub Copilot", "region": "West"}, {"x": "2023-12-06", "y": -3.6313, "company": "Google / Gemini", "region": "West"}, {"x": "2023-12-13", "y": 0.9679, "company": "Google / Gemini", "region": "West"}, {"x": "2023-12-26", "y": 0.6392, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-01-10", "y": 1.369, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-01-18", "y": -0.2825, "company": "Meta / Llama", "region": "West"}, {"x": "2024-01-25", "y": -0.8142, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-02-08", "y": -0.6193, "company": "Google / Gemini", "region": "West"}, {"x": "2024-02-10", "y": -0.0, "company": "Perplexity AI", "region": "West"}, {"x": "2024-02-15", "y": -1.6407, "company": "Google / Gemini", "region": "West"}, {"x": "2024-02-21", "y": -0.7426, "company": "Google / Gemini", "region": "West"}, {"x": "2024-02-26", "y": 0.1, "company": "Mistral AI", "region": "West"}, {"x": "2024-02-27", "y": -0.6313, "company": "GitHub Copilot", "region": "West"}, {"x": "2024-03-04", "y": -1.7, "company": "Anthropic / Claude", "region": "West"}, {"x": "2024-04-12", "y": -1.6377, "company": "xAI / Grok", "region": "West"}, {"x": "2024-04-18", "y": -0.3754, "company": "Meta / Llama", "region": "West"}, {"x": "2024-04-30", "y": -0.8859, "company": "GitHub Copilot", "region": "West"}, {"x": "2024-05-13", "y": -0.0785, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-05-14", "y": 1.9822, "company": "Google / Gemini", "region": "West"}, {"x": "2024-05-15", "y": 2.3618, "company": "xAI / Grok", "region": "West"}, {"x": "2024-05-20", "y": 1.1563, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-05-21", "y": 1.8718, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-06-14", "y": -7.0, "company": "Mistral AI", "region": "West"}, {"x": "2024-06-18", "y": 3.5409, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-06-20", "y": -6.53, "company": "Anthropic / Claude", "region": "West"}, {"x": "2024-07-23", "y": -0.4351, "company": "Meta / Llama", "region": "West"}, {"x": "2024-07-30", "y": -6.997, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-08-14", "y": -0.4389, "company": "xAI / Grok", "region": "West"}, {"x": "2024-08-17", "y": -4.9, "company": "Mistral AI", "region": "West"}, {"x": "2024-08-21", "y": -9.7, "company": "Perplexity AI", "region": "West"}, {"x": "2024-08-22", "y": -4.8, "company": "Anthropic / Claude", "region": "West"}, {"x": "2024-08-28", "y": -1.9201, "company": "Google / Gemini", "region": "West"}, {"x": "2024-09-11", "y": 6.71, "company": "Mistral AI", "region": "West"}, {"x": "2024-09-12", "y": 2.8037, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-09-16", "y": 0.4388, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-09-19", "y": 0.3018, "company": "xAI / Grok", "region": "West"}, {"x": "2024-09-24", "y": -5.21, "company": "Anthropic / Claude", "region": "West"}, {"x": "2024-09-24", "y": 3.8064, "company": "Google / Gemini", "region": "West"}, {"x": "2024-09-25", "y": 1.0716, "company": "Meta / Llama", "region": "West"}, {"x": "2024-10-01", "y": -3.7449, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-10-03", "y": 1.5878, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-10-29", "y": 0.6774, "company": "GitHub Copilot", "region": "West"}, {"x": "2024-10-31", "y": -3.5717, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-11-19", "y": 4.0085, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-12-05", "y": -0.0758, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-12-06", "y": -1.5419, "company": "Meta / Llama", "region": "West"}, {"x": "2024-12-09", "y": -0.1313, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-12-11", "y": 1.3573, "company": "xAI / Grok", "region": "West"}, {"x": "2024-12-11", "y": 1.3573, "company": "Google / Gemini", "region": "West"}, {"x": "2024-12-19", "y": -0.7956, "company": "GitHub Copilot", "region": "West"}, {"x": "2024-12-19", "y": -0.7956, "company": "Google / Gemini", "region": "West"}, {"x": "2024-12-20", "y": 3.9673, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-01-14", "y": 0.5, "company": "Mistral AI", "region": "West"}, {"x": "2025-01-15", "y": 1.9232, "company": "Microsoft Copilot", "region": "West"}, {"x": "2025-01-28", "y": 5.9026, "company": "Perplexity AI", "region": "West"}, {"x": "2025-01-31", "y": -3.0773, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-02-04", "y": 1.4879, "company": "xAI / Grok", "region": "West"}, {"x": "2025-02-05", "y": 2.6303, "company": "Google / Gemini", "region": "West"}, {"x": "2025-02-06", "y": 0.9928, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-02-18", "y": -1.3027, "company": "xAI / Grok", "region": "West"}, {"x": "2025-02-20", "y": -0.0071, "company": "xAI / Grok", "region": "West"}, {"x": "2025-02-27", "y": -11.1037, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-03-11", "y": 1.528, "company": "Meta / Llama", "region": "West"}, {"x": "2025-03-25", "y": 0.1079, "company": "Google / Gemini", "region": "West"}, {"x": "2025-04-04", "y": -4.6309, "company": "Microsoft Copilot", "region": "West"}, {"x": "2025-04-04", "y": -4.6309, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-04-09", "y": 15.54, "company": "Anthropic / Claude", "region": "West"}, {"x": "2025-04-16", "y": -0.0478, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-04-29", "y": 0.9734, "company": "Meta / Llama", "region": "West"}, {"x": "2025-05-14", "y": 1.6348, "company": "Meta / Llama", "region": "West"}, {"x": "2025-05-19", "y": 2.3261, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-05-19", "y": 2.3261, "company": "Microsoft Copilot", "region": "West"}, {"x": "2025-05-20", "y": 0.067, "company": "Google / Gemini", "region": "West"}, {"x": "2025-05-20", "y": 0.067, "company": "Meta / Llama", "region": "West"}, {"x": "2025-05-28", "y": -0.9103, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-05-28", "y": -0.9103, "company": "xAI / Grok", "region": "West"}, {"x": "2025-06-10", "y": 0.8972, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-06-10", "y": 0.8972, "company": "Google / Gemini", "region": "West"}, {"x": "2025-06-15", "y": -0.8, "company": "Mistral AI", "region": "West"}, {"x": "2025-06-30", "y": -0.3377, "company": "Meta / Llama", "region": "West"}, {"x": "2025-07-09", "y": 1.0174, "company": "xAI / Grok", "region": "West"}, {"x": "2025-07-10", "y": -0.1551, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-08-07", "y": -0.2399, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-09-01", "y": 0.3, "company": "Anthropic / Claude", "region": "West"}, {"x": "2025-09-15", "y": 1.2069, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-09-17", "y": -1.3733, "company": "Microsoft Copilot", "region": "West"}, {"x": "2025-09-17", "y": -1.3733, "company": "Meta / Llama", "region": "West"}, {"x": "2025-10-01", "y": 1.0583, "company": "Google / Gemini", "region": "West"}, {"x": "2025-10-22", "y": -0.4638, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-11-12", "y": -0.9428, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-11-17", "y": 0.3712, "company": "xAI / Grok", "region": "West"}, {"x": "2025-11-18", "y": -1.1073, "company": "Google / Gemini", "region": "West"}, {"x": "2025-11-19", "y": 1.0714, "company": "xAI / Grok", "region": "West"}, {"x": "2025-11-24", "y": 1.6992, "company": "Microsoft Copilot", "region": "West"}, {"x": "2026-01-15", "y": 0.3485, "company": "Microsoft Copilot", "region": "West"}, {"x": "2026-01-15", "y": 0.3485, "company": "GitHub Copilot", "region": "West"}, {"x": "2026-01-20", "y": 0.3, "company": "Anthropic / Claude", "region": "West"}, {"x": "2026-01-25", "y": -0.8, "company": "Mistral AI", "region": "West"}, {"x": "2026-01-28", "y": 0.1255, "company": "xAI / Grok", "region": "West"}, {"x": "2026-02-12", "y": -3.1705, "company": "Google / Gemini", "region": "West"}, {"x": "2026-02-17", "y": 1.794, "company": "xAI / Grok", "region": "West"}, {"x": "2026-02-19", "y": 0.4598, "company": "Google / Gemini", "region": "West"}, {"x": "2026-02-20", "y": -0.9, "company": "Perplexity AI", "region": "West"}, {"x": "2026-03-03", "y": 0.8475, "company": "Google / Gemini", "region": "West"}, {"x": "2026-03-03", "y": 0.8475, "company": "xAI / Grok", "region": "West"}, {"x": "2026-03-24", "y": 0.3136, "company": "Microsoft Copilot", "region": "West"}, {"x": "2026-04-08", "y": -1.2741, "company": "Meta / Llama", "region": "West"}, {"x": "2026-04-17", "y": 0.8855, "company": "xAI / Grok", "region": "West"}, {"x": "2026-04-23", "y": -1.329, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2026-04-24", "y": 4.1158, "company": "GitHub Copilot", "region": "West"}, {"x": "2026-04-29", "y": -1.5984, "company": "Meta / Llama", "region": "West"}, {"x": "2026-05-19", "y": 0.4256, "company": "Google / Gemini", "region": "West"}, {"x": "2026-05-19", "y": 0.4256, "company": "Microsoft Copilot", "region": "West"}, {"x": "2026-05-29", "y": -1.5388, "company": "GitHub Copilot", "region": "West"}];
+// Rolling 90-day averages (month ends) and the raw events, from docs/data/deck-data.js
+const eastRolling = DECK.rolling.east;
+const westRolling = DECK.rolling.west;
+const toScatter = region => DECK.events.filter(e => e.region === region)
+  .map(e => ({ x: e.date, y: e.pct, company: e.full, region }));
+const scatterEast = toScatter('east');
+const scatterWest = toScatter('west');
 
 const DS_DATE = new Date('2025-01-27');
 const toDate = s => new Date(s.length === 7 ? s + '-01' : s);
@@ -1278,12 +1174,12 @@ function setStatCell(id, val) {
   el.className = 'stat-val ' + (val === null ? 'neutral' : val >= 0 ? 'pos' : 'neg');
 }
 
-const eastStats = computeStats(eastRolling, DS_DATE);
-const westStats = computeStats(westRolling, DS_DATE);
-setStatCell('stat-pre-east', eastStats.pre);
-setStatCell('stat-post-east', eastStats.post);
-setStatCell('stat-pre-west', westStats.pre);
-setStatCell('stat-post-west', westStats.post);
+// Mean announcement-day move before / after DeepSeek — the same event means the
+// significance tests use (DECK.regime), not an average of the rolling points.
+setStatCell('stat-pre-east', DECK.regime.east.mean_pre);
+setStatCell('stat-post-east', DECK.regime.east.mean_post);
+setStatCell('stat-pre-west', DECK.regime.west.mean_pre);
+setStatCell('stat-post-west', DECK.regime.west.mean_post);
 
 // Chart.js vertical line plugin
 const deepSeekPlugin = {

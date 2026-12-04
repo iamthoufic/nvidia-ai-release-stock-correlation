@@ -607,7 +607,7 @@
           Break every AI announcement into what kind of news it actually was, then test which categories create the sharpest, cleanest, and most durable NVDA reactions.
         </p>
       </div>
-      <div class="page-badge"><span class="dot-live"></span> NASDAQ NVDA · 14 Companies · Type-Based Event Map</div>
+      <div class="page-badge"><span class="dot-live"></span> <span id="badge-count">NASDAQ NVDA · 17 Companies · Type-Based Event Map</span></div>
     </header>
 
     <div class="stat-bar">
@@ -852,126 +852,14 @@
     </footer>
   </div>
 
-  <script>
-    const EVENTS = [
-      {company:"OpenAI",region:"west",date:"2022-11-30",ann:"ChatGPT Launch GPT-3.5",pct:7.83,type:"product"},
-      {company:"OpenAI",region:"west",date:"2023-02-01",ann:"ChatGPT Plus Launched $20/month",pct:6.39,type:"product"},
-      {company:"OpenAI",region:"west",date:"2023-03-14",ann:"GPT-4 Released Multimodal",pct:2.41,type:"model"},
-      {company:"OpenAI",region:"west",date:"2023-03-23",ann:"ChatGPT Plugins Launched",pct:0.25,type:"product"},
-      {company:"OpenAI",region:"west",date:"2023-11-06",ann:"GPT-4 Turbo GPT Store Announced",pct:1.04,type:"model"},
-      {company:"OpenAI",region:"west",date:"2024-01-10",ann:"GPT Store Opened to Public",pct:1.37,type:"product"},
-      {company:"OpenAI",region:"west",date:"2024-05-13",ann:"GPT-4o Released Omni Model",pct:-0.08,type:"model"},
-      {company:"OpenAI",region:"west",date:"2024-07-30",ann:"Advanced Voice Mode Rolled Out",pct:-7.00,type:"product"},
-      {company:"OpenAI",region:"west",date:"2024-09-12",ann:"OpenAI o1-preview Released",pct:2.80,type:"model"},
-      {company:"OpenAI",region:"west",date:"2024-10-03",ann:"Canvas Launched",pct:1.59,type:"product"},
-      {company:"OpenAI",region:"west",date:"2024-10-31",ann:"ChatGPT Search Launched",pct:-3.57,type:"product"},
-      {company:"OpenAI",region:"west",date:"2024-12-05",ann:"o1 Full Release ChatGPT Pro $200/month",pct:-0.08,type:"product"},
-      {company:"OpenAI",region:"west",date:"2024-12-09",ann:"Sora Video Generation Launched",pct:-0.13,type:"product"},
-      {company:"OpenAI",region:"west",date:"2024-12-20",ann:"o3 Model Announced",pct:3.97,type:"model"},
-      {company:"OpenAI",region:"west",date:"2025-01-31",ann:"o3-mini Released Free Tier Access",pct:-3.08,type:"model"},
-      {company:"OpenAI",region:"west",date:"2025-02-27",ann:"GPT-4.5 Released",pct:-11.10,type:"model"},
-      {company:"OpenAI",region:"west",date:"2025-04-16",ann:"o3 o4-mini Released",pct:-0.05,type:"model"},
-      {company:"OpenAI",region:"west",date:"2025-06-10",ann:"o3-pro Released",pct:0.90,type:"model"},
-      {company:"OpenAI",region:"west",date:"2025-08-07",ann:"GPT-5 Released",pct:-0.24,type:"model"},
-      {company:"OpenAI",region:"west",date:"2026-04-23",ann:"GPT-5.5 Released",pct:-1.33,type:"model"},
-
-      {company:"MS Copilot",region:"west",date:"2023-02-07",ann:"Bing Chat Launched GPT-4 Powered",pct:3.69,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2023-03-16",ann:"Bing Chat Opens to Public No Waitlist",pct:6.31,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2023-03-17",ann:"Microsoft 365 Copilot First Announced",pct:-1.04,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2023-05-23",ann:"Build 2023 Copilot in Windows 11",pct:-0.99,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2023-07-18",ann:"M365 Copilot Priced $30/user/month",pct:1.71,type:"funding"},
-      {company:"MS Copilot",region:"west",date:"2023-09-21",ann:"Microsoft Copilot Unified Brand Announced",pct:-1.39,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2023-11-01",ann:"Microsoft 365 Copilot GA for Enterprise",pct:3.49,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2023-11-15",ann:"Bing Chat Rebranded to Microsoft Copilot",pct:-2.05,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2024-05-20",ann:"Copilot+ PC Announced On-Device AI",pct:1.16,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2024-05-21",ann:"Build 2024 Copilot Studio GA",pct:1.87,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2024-06-18",ann:"Copilot PCs Go on Sale",pct:3.54,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2024-10-01",ann:"Copilot Wave 2 Pages Agents in M365",pct:-3.74,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2024-11-19",ann:"Ignite 2024 Copilot Actions",pct:4.01,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2025-01-15",ann:"Microsoft 365 Copilot App Launched",pct:1.92,type:"product"},
-      {company:"MS Copilot",region:"west",date:"2025-05-19",ann:"Build 2025 Copilot Studio MCP",pct:2.33,type:"partnership"},
-      {company:"MS Copilot",region:"west",date:"2026-04-24",ann:"Copilot Max Plan Launched Usage-Based",pct:4.12,type:"product"},
-
-      {company:"GitHub Copilot",region:"west",date:"2023-02-14",ann:"Copilot for Business Launched",pct:6.40,type:"product"},
-      {company:"GitHub Copilot",region:"west",date:"2023-03-22",ann:"GitHub Copilot X GPT-4 Chat Voice",pct:0.13,type:"product"},
-      {company:"GitHub Copilot",region:"west",date:"2023-07-20",ann:"Copilot Chat Public Beta for Business",pct:-2.05,type:"product"},
-      {company:"GitHub Copilot",region:"west",date:"2024-02-27",ann:"GitHub Copilot Enterprise GA",pct:-0.63,type:"product"},
-      {company:"GitHub Copilot",region:"west",date:"2024-10-29",ann:"Multi-Model Support Claude GPT-4o Gemini",pct:0.68,type:"partnership"},
-      {company:"GitHub Copilot",region:"west",date:"2025-04-04",ann:"Agent Mode GA in VS Code",pct:-4.63,type:"product"},
-      {company:"GitHub Copilot",region:"west",date:"2025-05-19",ann:"Copilot Chat Open-Sourced MIT License",pct:2.33,type:"open"},
-      {company:"GitHub Copilot",region:"west",date:"2026-04-24",ann:"Copilot Max Plan Usage-Based Billing",pct:4.12,type:"product"},
-
-      {company:"Meta",region:"west",date:"2023-02-24",ann:"Llama 1 Released First Meta Open-Source LLM",pct:0.26,type:"open"},
-      {company:"Meta",region:"west",date:"2023-07-18",ann:"Llama 2 Released Open Commercial License",pct:1.71,type:"open"},
-      {company:"Meta",region:"west",date:"2024-04-18",ann:"Llama 3 Released 8B 70B Open Standard",pct:-0.38,type:"open"},
-      {company:"Meta",region:"west",date:"2024-07-23",ann:"Llama 3.1 Released 405B vs GPT-4",pct:-0.44,type:"open"},
-      {company:"Meta",region:"west",date:"2024-09-25",ann:"Llama 3.2 Multimodal Edge Models",pct:1.07,type:"open"},
-      {company:"Meta",region:"west",date:"2025-04-29",ann:"LlamaCon 2025 Llama API Launched",pct:0.97,type:"product"},
-      {company:"Meta",region:"west",date:"2025-05-14",ann:"Meta AI Reaches 1B Monthly Active Users",pct:1.63,type:"milestone"},
-
-      {company:"Mistral",region:"west",date:"2023-09-27",ann:"Mistral 7B Open-Source Apache 2.0",pct:0.33,type:"open"},
-      {company:"Mistral",region:"west",date:"2023-12-27",ann:"Mixtral 8x7B MoE Open-Source",pct:-0.18,type:"open"},
-      {company:"Mistral",region:"west",date:"2024-02-26",ann:"Mistral Raises 600M Valued at 6B",pct:1.10,type:"funding"},
-      {company:"Mistral",region:"west",date:"2024-04-17",ann:"Mixtral 8x22B 141B MoE",pct:-4.82,type:"open"},
-      {company:"Mistral",region:"west",date:"2024-09-11",ann:"Pixtral 12B First Multimodal",pct:6.71,type:"model"},
-      {company:"Mistral",region:"west",date:"2025-01-15",ann:"Mistral Small 3 Open-Source 24B",pct:1.92,type:"open"},
-      {company:"Mistral",region:"west",date:"2025-03-17",ann:"Mistral Saba Arabic South Asian Languages",pct:0.50,type:"model"},
-
-      {company:"Perplexity",region:"west",date:"2022-12-07",ann:"Perplexity AI Answer Engine Launched",pct:2.19,type:"product"},
-      {company:"Perplexity",region:"west",date:"2023-08-23",ann:"Series B 73.6M 10M Monthly Users",pct:2.33,type:"funding"},
-      {company:"Perplexity",region:"west",date:"2024-04-23",ann:"Series B Extension 1B Valuation",pct:2.08,type:"funding"},
-      {company:"Perplexity",region:"west",date:"2024-11-19",ann:"AI Shopping Assistant Launched",pct:4.01,type:"product"},
-      {company:"Perplexity",region:"west",date:"2025-01-28",ann:"DeepSeek R1 Integrated into Perplexity",pct:5.90,type:"partnership"},
-      {company:"Perplexity",region:"west",date:"2025-03-11",ann:"Series D 500M Raised at 9B Valuation",pct:1.53,type:"funding"},
-      {company:"Perplexity",region:"west",date:"2025-07-02",ann:"Perplexity Max Launched Comet Preview",pct:2.75,type:"product"},
-      {company:"Perplexity",region:"west",date:"2025-11-20",ann:"Comet Browser Android Released",pct:-7.66,type:"product"},
-
-      {company:"NVIDIA AI",region:"west",date:"2024-07-30",ann:"Minitron Nemotron-Mini-4B Released",pct:-7.00,type:"model"},
-      {company:"NVIDIA AI",region:"west",date:"2025-01-06",ann:"CES 2025 Cosmos World Foundation Model",pct:0.62,type:"model"},
-      {company:"NVIDIA AI",region:"west",date:"2025-01-07",ann:"NVIDIA Cosmos Released Physical AI Video",pct:-8.45,type:"model"},
-      {company:"NVIDIA AI",region:"west",date:"2025-03-18",ann:"GTC 2025 Rubin GPU GR00T N1 Isaac",pct:-2.25,type:"partnership"},
-      {company:"NVIDIA AI",region:"west",date:"2025-05-19",ann:"Llama-Nemotron Reasoning Models GA",pct:2.33,type:"partnership"},
-
-      {company:"Grok xAI",region:"west",date:"2023-11-03",ann:"Grok 1 Launched Beta X Premium",pct:2.24,type:"product"},
-      {company:"Grok xAI",region:"west",date:"2024-03-17",ann:"Grok-1 Open-Sourced 314B MoE Apache 2.0",pct:0.20,type:"open"},
-      {company:"Grok xAI",region:"west",date:"2024-08-14",ann:"Grok 2 Grok 2 Mini Released",pct:-0.44,type:"model"},
-      {company:"Grok xAI",region:"west",date:"2025-02-18",ann:"Grok 3 Released Think Mode DeepSearch",pct:-1.30,type:"model"},
-      {company:"Grok xAI",region:"west",date:"2025-06-04",ann:"Grok Free for All X Users",pct:1.20,type:"product"},
-      {company:"Grok xAI",region:"west",date:"2025-07-09",ann:"Grok 4 Heavy Multi-Agent",pct:1.02,type:"model"},
-      {company:"Grok xAI",region:"west",date:"2026-06-11",ann:"Grok-4 Beats Frontier Models on Math Code",pct:1.85,type:"milestone"},
-
-      {company:"DeepSeek",region:"east",date:"2024-12-26",ann:"DeepSeek-V3 Released 671B MoE MIT License",pct:0.26,type:"open"},
-      {company:"DeepSeek",region:"east",date:"2025-01-10",ann:"DeepSeek Chatbot App Launched iOS Android",pct:-1.10,type:"product"},
-      {company:"DeepSeek",region:"east",date:"2025-01-27",ann:"DeepSeek #1 on US App Store",pct:-5.03,type:"milestone"},
-      {company:"DeepSeek",region:"east",date:"2025-03-24",ann:"DeepSeek-V3-0324 Improved Reasoning",pct:1.12,type:"model"},
-      {company:"DeepSeek",region:"east",date:"2025-04-30",ann:"DeepSeek-Prover-V2 Mathematical Proof",pct:4.12,type:"model"},
-      {company:"DeepSeek",region:"east",date:"2026-04-24",ann:"DeepSeek-V4 Pro V4 Flash Released",pct:4.12,type:"open"},
-
-      {company:"Qwen",region:"east",date:"2024-04-25",ann:"Qwen1.5-110B Largest Open-Source MoE",pct:4.73,type:"open"},
-      {company:"Qwen",region:"east",date:"2024-06-06",ann:"Qwen2 5 Sizes Beats Llama 3 70B",pct:-2.54,type:"open"},
-      {company:"Qwen",region:"east",date:"2025-01-28",ann:"Qwen2.5-Max Outperforms DeepSeek V3",pct:5.90,type:"model"},
-      {company:"Qwen",region:"east",date:"2025-04-29",ann:"Qwen3 Released 235B MoE Hybrid Thinking",pct:0.97,type:"open"},
-      {company:"Qwen",region:"east",date:"2026-03-02",ann:"Alibaba Unifies Brand All AI Renamed Qwen",pct:4.32,type:"product"},
-      {company:"Qwen",region:"east",date:"2026-05-18",ann:"Qwen3.7 Max Plus Released",pct:-3.25,type:"open"},
-
-      {company:"Tencent",region:"east",date:"2024-05-30",ann:"Tencent Yuanbao AI Chatbot Launched",pct:-3.54,type:"product"},
-      {company:"Tencent",region:"east",date:"2024-11-05",ann:"Hunyuan-Large MoE 389B Open-Sourced",pct:1.80,type:"open"},
-      {company:"Tencent",region:"east",date:"2025-02-13",ann:"Yuanbao Adds DeepSeek-R1 Hunyuan T1",pct:2.81,type:"partnership"},
-
-      {company:"Kimi",region:"east",date:"2025-04-15",ann:"Kimi-VL Open-Source Multimodal 16B",pct:1.02,type:"open"},
-      {company:"Kimi",region:"east",date:"2025-07-11",ann:"Kimi K2 Open-Sourced 1T Parameter MoE",pct:0.71,type:"open"},
-      {company:"Kimi",region:"east",date:"2025-11-06",ann:"Kimi K2 Thinking Chain-of-Thought",pct:-4.17,type:"model"},
-
-      {company:"Sarvam",region:"east",date:"2024-08-13",ann:"Sarvam Full-Stack GenAI 10 Indian Languages",pct:3.33,type:"product"},
-      {company:"Sarvam",region:"east",date:"2025-05-23",ann:"Sarvam-M Released 24B Hybrid Reasoning",pct:1.02,type:"model"},
-
-      {company:"ByteDance",region:"east",date:"2024-05-15",ann:"Doubao Large Model 99 Price Cut",pct:2.36,type:"product"},
-      {company:"ByteDance",region:"east",date:"2024-09-24",ann:"Doubao Video Generation Model Preview",pct:3.81,type:"product"},
-      {company:"ByteDance",region:"east",date:"2025-05-13",ann:"Seed1.5-VL Released SOTA Benchmarks",pct:3.90,type:"model"},
-
-      {company:"Moonshot/Kimi",region:"east",date:"2024-07-03",ann:"Kimi Raises 300M at 3.3B Valuation",pct:1.50,type:"funding"},
-      {company:"Sarvam",region:"east",date:"2024-07-15",ann:"Sarvam AI Raises 41M Series A",pct:0.90,type:"funding"}
-    ];
+  <script src="../data/deck-data.js"></script>
+<script>
+    // DATA — generated by after_gpt/06_build_deck_data.py (docs/data/deck-data.js)
+    const EVENTS = DECK.events.map(e => ({
+      company: e.company, region: e.region, date: e.date, ann: e.ann, pct: e.pct, type: e.type,
+    }));
+    document.getElementById("badge-count").textContent =
+      `NASDAQ NVDA · ${DECK.stats.companies} Companies · Type-Based Event Map`;
 
     const TYPE_META = {
       model:{label:"Model Release", icon:"🧪", color:"#f59e0b"},

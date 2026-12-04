@@ -422,7 +422,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
   <div class="drawer-body">
     <div class="drawer-kpis" id="dr-kpis"></div>
     <div class="spark-wrap">
-      <div class="spark-label">📈 Simulated Intraday Minute-Bar Sparkline</div>
+      <div class="spark-label" id="spark-label">📈 NVDA intraday price · real 5-minute bars</div>
       <canvas id="sparkCanvas" height="110"></canvas>
     </div>
     <hr class="div">
@@ -438,11 +438,11 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
   <div>
     <div class="page-label">Page 02 / 04 — Command Center</div>
     <h1 class="page-title">The <span>AI Ripple</span> Effect</h1>
-    <p class="page-subtitle">Every AI announcement from every company mapped to its NVDA stock reaction — 280 events across 14 companies, 2022 to 2026.</p>
+    <p class="page-subtitle">Every AI announcement from every company mapped to its NVDA stock reaction — <span id="sub-count">339 events across 17 companies</span>, 2022 to 2026.</p>
   </div>
   <div class="page-badge">
     <span class="dot-live"></span>
-    NASDAQ : NVDA · 14 Companies · 280 Events
+    <span id="badge-count">NASDAQ : NVDA · 17 Companies · 339 Events</span>
   </div>
 </header>
 
@@ -450,7 +450,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
 <div class="stat-bar" id="kpiBar">
   <div class="stat-item c-grey">
     <div class="stat-label">Total Events</div>
-    <div class="stat-value sv-white" id="kpi-total">280</div>
+    <div class="stat-value sv-white" id="kpi-total">339</div>
     <div class="stat-sub">tracked announcements</div>
   </div>
   <div class="stat-item c-west">
@@ -465,23 +465,23 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
   </div>
   <div class="stat-item c-green">
     <div class="stat-label">Biggest Single Spike 🚀</div>
-    <div class="stat-value sv-green">+15.54%</div>
-    <div class="stat-sub">Anthropic · Apr 9 2025</div>
+    <div class="stat-value sv-green" id="kpi-spike">+15.54%</div>
+    <div class="stat-sub" id="kpi-spike-sub">Anthropic · Apr 9, 2025</div>
   </div>
   <div class="stat-item c-east">
     <div class="stat-label">Biggest Single Crash 💥</div>
-    <div class="stat-value sv-red">−11.10%</div>
-    <div class="stat-sub">GPT-4.5 · Feb 27 2025</div>
+    <div class="stat-value sv-red" id="kpi-crash">−11.10%</div>
+    <div class="stat-sub" id="kpi-crash-sub">OpenAI · Feb 27, 2025</div>
   </div>
   <div class="stat-item c-green">
     <div class="stat-label">Most Bullish Company</div>
-    <div class="stat-value sv-green" style="font-size:14px">Copilot</div>
-    <div class="stat-sub">avg +0.71% / event</div>
+    <div class="stat-value sv-green" style="font-size:14px" id="kpi-bull">MS Copilot</div>
+    <div class="stat-sub" id="kpi-bull-sub">avg +0.71% / event</div>
   </div>
   <div class="stat-item c-red">
     <div class="stat-label">Most Bearish Company</div>
-    <div class="stat-value sv-red" style="font-size:14px">NVIDIA AI</div>
-    <div class="stat-sub">avg −1.15% / event</div>
+    <div class="stat-value sv-red" style="font-size:14px" id="kpi-bear">NVIDIA AI</div>
+    <div class="stat-sub" id="kpi-bear-sub">avg −1.15% / event</div>
   </div>
 </div>
 
@@ -497,8 +497,11 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
   <div class="toggle-group">
     <button class="tog on" onclick="setFilter('all',this)">All Events</button>
     <button class="tog"    onclick="setFilter('model',this)">Model Releases</button>
-    <button class="tog"    onclick="setFilter('funding',this)">Funding</button>
     <button class="tog"    onclick="setFilter('open',this)">Open-Source</button>
+    <button class="tog"    onclick="setFilter('product',this)">Products</button>
+    <button class="tog"    onclick="setFilter('funding',this)">Funding</button>
+    <button class="tog"    onclick="setFilter('partnership',this)">Partnerships</button>
+    <button class="tog"    onclick="setFilter('milestone',this)">Milestones</button>
   </div>
 </div>
 
@@ -573,7 +576,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
   <div class="callout-icon">💡</div>
   <div>
     <div class="callout-title">Key Insight</div>
-    <div class="callout-body" id="insightText">West AI announcements average a positive NVDA reaction (+0.42% per event), while East announcements are net neutral to slightly bearish. However the biggest single-day panic moves came from East companies — DeepSeek's App Store #1 ranking triggered a −5% NVDA move as investors feared reduced GPU demand.</div>
+    <div class="callout-body" id="insightText"></div>
   </div>
 </div>
 
@@ -589,103 +592,17 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
 </div><!-- /page -->
 
 <!-- ══════════════════════════════════════════════════════════════ -->
+<script src="../data/deck-data.js"></script>
+<script src="../data/intraday.js"></script>
 <script>
-/* ── ALL DATA ────────────────────────────────────────────────────── */
-const EVENTS = [
-  {company:"OpenAI",region:"west",date:"2022-11-30",ann:"ChatGPT Launch GPT-3.5",pct:7.83,type:"model",era:"ChatGPT GPT-3.5"},
-  {company:"OpenAI",region:"west",date:"2023-02-01",ann:"ChatGPT Plus Launched $20/month",pct:6.39,type:"funding",era:"ChatGPT GPT-3.5"},
-  {company:"OpenAI",region:"west",date:"2023-03-14",ann:"GPT-4 Released Multimodal",pct:2.41,type:"model",era:"GPT-4"},
-  {company:"OpenAI",region:"west",date:"2023-03-23",ann:"ChatGPT Plugins Launched",pct:0.25,type:"open",era:"GPT-4"},
-  {company:"OpenAI",region:"west",date:"2023-11-06",ann:"GPT-4 Turbo & GPT Store Announced",pct:1.04,type:"model",era:"GPT-4"},
-  {company:"OpenAI",region:"west",date:"2024-01-10",ann:"GPT Store Opened to Public",pct:1.37,type:"model",era:"GPT-4"},
-  {company:"OpenAI",region:"west",date:"2024-05-13",ann:"GPT-4o Released Omni Model",pct:-0.08,type:"model",era:"GPT-4o"},
-  {company:"OpenAI",region:"west",date:"2024-07-30",ann:"Advanced Voice Mode Rolled Out",pct:-7.00,type:"model",era:"GPT-4o"},
-  {company:"OpenAI",region:"west",date:"2024-09-12",ann:"OpenAI o1-preview Released",pct:2.80,type:"model",era:"o1"},
-  {company:"OpenAI",region:"west",date:"2024-10-03",ann:"Canvas Launched",pct:1.59,type:"model",era:"o1"},
-  {company:"OpenAI",region:"west",date:"2024-10-31",ann:"ChatGPT Search Launched",pct:-3.57,type:"model",era:"o1"},
-  {company:"OpenAI",region:"west",date:"2024-12-05",ann:"o1 Full Release ChatGPT Pro $200/month",pct:-0.08,type:"model",era:"o1"},
-  {company:"OpenAI",region:"west",date:"2024-12-09",ann:"Sora Video Generation Launched",pct:-0.13,type:"model",era:"o1"},
-  {company:"OpenAI",region:"west",date:"2024-12-20",ann:"o3 Model Announced",pct:3.97,type:"model",era:"o3"},
-  {company:"OpenAI",region:"west",date:"2025-01-31",ann:"o3-mini Released Free Tier Access",pct:-3.08,type:"model",era:"o3"},
-  {company:"OpenAI",region:"west",date:"2025-02-27",ann:"GPT-4.5 Released",pct:-11.10,type:"model",era:"o3"},
-  {company:"OpenAI",region:"west",date:"2025-04-16",ann:"o3 & o4-mini Released",pct:-0.05,type:"model",era:"o3"},
-  {company:"OpenAI",region:"west",date:"2025-06-10",ann:"o3-pro Released",pct:0.90,type:"model",era:"o3"},
-  {company:"OpenAI",region:"west",date:"2025-08-07",ann:"GPT-5 Released",pct:-0.24,type:"model",era:"GPT-5"},
-  {company:"OpenAI",region:"west",date:"2026-04-23",ann:"GPT-5.5 Released",pct:-1.33,type:"model",era:"GPT-5"},
-  {company:"MS Copilot",region:"west",date:"2023-02-07",ann:"Bing Chat Launched GPT-4 Powered",pct:3.69,type:"model",era:"Bing Chat"},
-  {company:"MS Copilot",region:"west",date:"2023-03-16",ann:"Bing Chat Opens to Public — No Waitlist",pct:6.31,type:"model",era:"Bing Chat"},
-  {company:"MS Copilot",region:"west",date:"2023-03-17",ann:"Microsoft 365 Copilot First Announced",pct:-1.04,type:"model",era:"Bing Chat"},
-  {company:"MS Copilot",region:"west",date:"2023-05-23",ann:"Build 2023 Copilot in Windows 11",pct:-0.99,type:"model",era:"Bing Chat"},
-  {company:"MS Copilot",region:"west",date:"2023-07-18",ann:"M365 Copilot Priced $30/user/month",pct:1.71,type:"funding",era:"Bing Chat"},
-  {company:"MS Copilot",region:"west",date:"2023-09-21",ann:"Microsoft Copilot Unified Brand Announced",pct:-1.39,type:"model",era:"M365 Copilot"},
-  {company:"MS Copilot",region:"west",date:"2023-11-01",ann:"Microsoft 365 Copilot GA for Enterprise",pct:3.49,type:"model",era:"M365 Copilot"},
-  {company:"MS Copilot",region:"west",date:"2023-11-15",ann:"Bing Chat Rebranded to Microsoft Copilot",pct:-2.05,type:"model",era:"M365 Copilot"},
-  {company:"MS Copilot",region:"west",date:"2024-05-20",ann:"Copilot PC Announced On-Device AI",pct:1.16,type:"model",era:"Copilot PC"},
-  {company:"MS Copilot",region:"west",date:"2024-05-21",ann:"Build 2024 Copilot Studio GA",pct:1.87,type:"model",era:"Copilot PC"},
-  {company:"MS Copilot",region:"west",date:"2024-06-18",ann:"Copilot PCs Go on Sale — First AI PC",pct:3.54,type:"model",era:"Copilot PC"},
-  {company:"MS Copilot",region:"west",date:"2024-10-01",ann:"Copilot Wave 2 Pages Agents in M365",pct:-3.74,type:"model",era:"Copilot PC"},
-  {company:"MS Copilot",region:"west",date:"2024-11-19",ann:"Ignite 2024 Copilot Actions",pct:4.01,type:"model",era:"Copilot PC"},
-  {company:"MS Copilot",region:"west",date:"2025-01-15",ann:"Microsoft 365 Copilot App Launched",pct:1.92,type:"model",era:"Agentic"},
-  {company:"MS Copilot",region:"west",date:"2025-05-19",ann:"Build 2025 Copilot Studio MCP",pct:2.33,type:"model",era:"Agentic"},
-  {company:"MS Copilot",region:"west",date:"2026-04-24",ann:"Copilot Max Plan Launched Usage-Based",pct:4.12,type:"model",era:"Cloud Agent"},
-  {company:"GitHub Copilot",region:"west",date:"2023-02-14",ann:"Copilot for Business Launched $19/user",pct:6.40,type:"model",era:"Copilot GA X"},
-  {company:"GitHub Copilot",region:"west",date:"2023-03-22",ann:"GitHub Copilot X — GPT-4 Chat & Voice",pct:0.13,type:"model",era:"Copilot GA X"},
-  {company:"GitHub Copilot",region:"west",date:"2023-07-20",ann:"Copilot Chat Public Beta for Business",pct:-2.05,type:"model",era:"Copilot GA X"},
-  {company:"GitHub Copilot",region:"west",date:"2024-02-27",ann:"GitHub Copilot Enterprise GA $39/user",pct:-0.63,type:"model",era:"Enterprise"},
-  {company:"GitHub Copilot",region:"west",date:"2024-10-29",ann:"Multi-Model Support: Claude GPT-4o Gemini",pct:0.68,type:"model",era:"Agent Mode"},
-  {company:"GitHub Copilot",region:"west",date:"2025-04-04",ann:"Agent Mode GA in VS Code",pct:-4.63,type:"model",era:"Agent Mode"},
-  {company:"GitHub Copilot",region:"west",date:"2025-05-19",ann:"Copilot Chat Open-Sourced MIT License",pct:2.33,type:"open",era:"Agent Mode"},
-  {company:"GitHub Copilot",region:"west",date:"2026-04-24",ann:"Copilot Max Plan Usage-Based Billing",pct:4.12,type:"model",era:"Cloud Agent"},
-  {company:"Meta",region:"west",date:"2023-02-24",ann:"Llama 1 Released — First Meta Open-Source LLM",pct:0.26,type:"open",era:"Llama 1-2"},
-  {company:"Meta",region:"west",date:"2023-07-18",ann:"Llama 2 Released Open Commercial License",pct:1.71,type:"open",era:"Llama 1-2"},
-  {company:"Meta",region:"west",date:"2024-04-18",ann:"Llama 3 Released 8B 70B Open Standard",pct:-0.38,type:"open",era:"Llama 3"},
-  {company:"Meta",region:"west",date:"2024-07-23",ann:"Llama 3.1 Released 405B vs GPT-4",pct:-0.44,type:"open",era:"Llama 3"},
-  {company:"Meta",region:"west",date:"2024-09-25",ann:"Llama 3.2 Multimodal Edge Models",pct:1.07,type:"open",era:"Llama 3"},
-  {company:"Meta",region:"west",date:"2025-04-29",ann:"LlamaCon 2025 Llama API Launched",pct:0.97,type:"model",era:"Llama 4"},
-  {company:"Meta",region:"west",date:"2025-05-14",ann:"Meta AI Reaches 1B Monthly Active Users",pct:1.63,type:"model",era:"Llama 4"},
-  {company:"Mistral",region:"west",date:"2023-09-27",ann:"Mistral 7B — Open-Source Apache 2.0",pct:0.33,type:"open",era:"Early OS"},
-  {company:"Mistral",region:"west",date:"2023-12-27",ann:"Mixtral 8x7B MoE Open-Source",pct:-0.18,type:"open",era:"Early OS"},
-  {company:"Mistral",region:"west",date:"2024-04-17",ann:"Mixtral 8x22B — 141B MoE",pct:-4.82,type:"open",era:"Mistral Large"},
-  {company:"Mistral",region:"west",date:"2024-09-11",ann:"Pixtral 12B — First Multimodal",pct:6.71,type:"model",era:"Mistral Large"},
-  {company:"Mistral",region:"west",date:"2025-01-15",ann:"Mistral Small 3 Open-Source 24B",pct:1.92,type:"open",era:"Magistral"},
-  {company:"Perplexity",region:"west",date:"2022-12-07",ann:"Perplexity AI Answer Engine Launched",pct:2.19,type:"model",era:"Launch"},
-  {company:"Perplexity",region:"west",date:"2024-04-23",ann:"Series B Extension — $1B Valuation",pct:2.08,type:"funding",era:"Pro Enterprise"},
-  {company:"Perplexity",region:"west",date:"2024-11-19",ann:"AI Shopping Assistant Launched",pct:4.01,type:"model",era:"Pro Enterprise"},
-  {company:"Perplexity",region:"west",date:"2025-01-28",ann:"DeepSeek R1 Integrated into Perplexity",pct:5.90,type:"model",era:"Sonar API"},
-  {company:"Perplexity",region:"west",date:"2025-11-20",ann:"Comet Browser Android Released",pct:-7.66,type:"model",era:"Comet"},
-  {company:"NVIDIA AI",region:"west",date:"2024-07-30",ann:"Minitron Nemotron-Mini-4B Released",pct:-7.00,type:"model",era:"Blackwell NIM"},
-  {company:"NVIDIA AI",region:"west",date:"2025-01-06",ann:"CES 2025 Cosmos World Foundation Model",pct:0.62,type:"model",era:"Cosmos GR00T"},
-  {company:"NVIDIA AI",region:"west",date:"2025-01-07",ann:"NVIDIA Cosmos Released Physical AI Video",pct:-8.45,type:"model",era:"Cosmos GR00T"},
-  {company:"NVIDIA AI",region:"west",date:"2025-03-18",ann:"GTC 2025 Rubin GPU GR00T N1 Isaac",pct:-2.25,type:"model",era:"Cosmos GR00T"},
-  {company:"NVIDIA AI",region:"west",date:"2025-05-19",ann:"Llama-Nemotron Reasoning Models GA",pct:2.33,type:"model",era:"Cosmos GR00T"},
-  {company:"Grok / xAI",region:"west",date:"2023-11-03",ann:"Grok 1 Launched Beta X Premium",pct:2.24,type:"model",era:"Grok 1"},
-  {company:"Grok / xAI",region:"west",date:"2024-08-14",ann:"Grok 2 & Grok 2 Mini Released",pct:-0.44,type:"model",era:"Grok 2"},
-  {company:"Grok / xAI",region:"west",date:"2025-02-18",ann:"Grok 3 Released — Think Mode DeepSearch",pct:-1.30,type:"model",era:"Grok 3"},
-  {company:"Grok / xAI",region:"west",date:"2025-07-09",ann:"Grok 4 & Grok 4 Heavy Multi-Agent",pct:1.02,type:"model",era:"Grok 4"},
-  {company:"DeepSeek",region:"east",date:"2024-12-26",ann:"DeepSeek-V3 Released 671B MoE MIT License",pct:0.26,type:"open",era:"V3 R1"},
-  {company:"DeepSeek",region:"east",date:"2025-01-10",ann:"DeepSeek Chatbot App Launched iOS Android",pct:-1.10,type:"model",era:"V3 R1"},
-  {company:"DeepSeek",region:"east",date:"2025-01-27",ann:"DeepSeek #1 on US App Store — NVDA −17%",pct:-5.03,type:"model",era:"V3 R1"},
-  {company:"DeepSeek",region:"east",date:"2025-03-24",ann:"DeepSeek-V3-0324 Improved Reasoning",pct:1.12,type:"model",era:"R1 Upgrades"},
-  {company:"DeepSeek",region:"east",date:"2025-04-30",ann:"DeepSeek-Prover-V2 Mathematical Proof",pct:4.12,type:"model",era:"R1 Upgrades"},
-  {company:"DeepSeek",region:"east",date:"2026-04-24",ann:"DeepSeek-V4 Pro & V4 Flash Released",pct:4.12,type:"open",era:"V4"},
-  {company:"Qwen",region:"east",date:"2024-04-25",ann:"Qwen1.5-110B — Largest Open-Source MoE",pct:4.73,type:"open",era:"Qwen 1.5"},
-  {company:"Qwen",region:"east",date:"2024-06-06",ann:"Qwen2 — 5 Sizes, Beats Llama 3 70B",pct:-2.54,type:"open",era:"Qwen 2"},
-  {company:"Qwen",region:"east",date:"2025-01-28",ann:"Qwen2.5-Max Outperforms DeepSeek V3",pct:5.90,type:"model",era:"QwQ"},
-  {company:"Qwen",region:"east",date:"2025-04-29",ann:"Qwen3 Released 235B MoE Hybrid Thinking",pct:0.97,type:"open",era:"Qwen 3"},
-  {company:"Qwen",region:"east",date:"2026-03-02",ann:"Alibaba Unifies Brand — All AI Renamed Qwen",pct:4.32,type:"model",era:"Qwen 3.x"},
-  {company:"Qwen",region:"east",date:"2026-05-18",ann:"Qwen3.7 Max & Plus Released",pct:-3.25,type:"open",era:"Qwen 3.7"},
-  {company:"Tencent",region:"east",date:"2024-05-30",ann:"Tencent Yuanbao AI Chatbot Launched",pct:-3.54,type:"model",era:"Hunyuan"},
-  {company:"Tencent",region:"east",date:"2024-11-05",ann:"Hunyuan-Large MoE 389B Open-Sourced",pct:1.80,type:"open",era:"Reasoning"},
-  {company:"Tencent",region:"east",date:"2025-02-13",ann:"Yuanbao Adds DeepSeek-R1 Hunyuan T1",pct:2.81,type:"model",era:"Reasoning"},
-  {company:"Kimi",region:"east",date:"2025-04-15",ann:"Kimi-VL Open-Source Multimodal 16B",pct:1.02,type:"open",era:"K1.5"},
-  {company:"Kimi",region:"east",date:"2025-07-11",ann:"Kimi K2 Open-Sourced 1T Parameter MoE",pct:0.71,type:"open",era:"K2"},
-  {company:"Kimi",region:"east",date:"2025-11-06",ann:"Kimi K2 Thinking — Chain-of-Thought",pct:-4.17,type:"model",era:"K2"},
-  {company:"Sarvam",region:"east",date:"2024-08-13",ann:"Sarvam Full-Stack GenAI 10 Indian Languages",pct:3.33,type:"model",era:"Platform"},
-  {company:"Sarvam",region:"east",date:"2025-05-23",ann:"Sarvam-M Released 24B Hybrid Reasoning",pct:1.02,type:"model",era:"IndiaAI"},
-  {company:"ByteDance",region:"east",date:"2024-05-15",ann:"Doubao Large Model 99% Price Cut",pct:2.36,type:"model",era:"Price War"},
-  {company:"ByteDance",region:"east",date:"2024-09-24",ann:"Doubao Video Generation Model Preview",pct:3.81,type:"model",era:"Price War"},
-  {company:"ByteDance",region:"east",date:"2025-05-13",ann:"Seed1.5-VL Released — SOTA Benchmarks",pct:3.90,type:"model",era:"Seed"},
-];
+/* ── DATA — generated by after_gpt/06_build_deck_data.py (docs/data/deck-data.js) ── */
+const S = DECK.stats;
+const EVENTS = DECK.events.map(e => ({
+  company: e.company, region: e.region, date: e.date, ann: e.ann,
+  pct: e.pct, type: e.type, era: e.era,
+}));
+const TYPE_LABEL = {model:'🤖 Model', open:'📖 Open-Source', product:'🚀 Product', funding:'💰 Funding',
+                    partnership:'🤝 Partnership', milestone:'📊 Milestone'};
 
 const COMPANY_CFG = {
   "OpenAI":         {emoji:"🤖", color:"rgba(6,182,212,0.15)",  border:"rgba(6,182,212,0.25)"},
@@ -695,7 +612,10 @@ const COMPANY_CFG = {
   "Mistral":        {emoji:"🌀", color:"rgba(245,158,11,0.12)", border:"rgba(245,158,11,0.22)"},
   "Perplexity":     {emoji:"🔍", color:"rgba(6,182,212,0.10)",  border:"rgba(6,182,212,0.18)"},
   "NVIDIA AI":      {emoji:"💚", color:"rgba(34,197,94,0.10)",  border:"rgba(34,197,94,0.20)"},
-  "Grok / xAI":     {emoji:"𝕏",  color:"rgba(255,255,255,0.06)",border:"rgba(255,255,255,0.12)"},
+  "Grok":           {emoji:"𝕏",  color:"rgba(255,255,255,0.06)",border:"rgba(255,255,255,0.12)"},
+  "Anthropic":      {emoji:"✳️", color:"rgba(204,120,92,0.15)", border:"rgba(204,120,92,0.25)"},
+  "Gemini":         {emoji:"✨", color:"rgba(66,133,244,0.15)", border:"rgba(66,133,244,0.25)"},
+  "Baidu":          {emoji:"🐾", color:"rgba(239,68,68,0.10)",  border:"rgba(239,68,68,0.18)"},
   "DeepSeek":       {emoji:"🐳", color:"rgba(239,68,68,0.12)",  border:"rgba(239,68,68,0.22)"},
   "Qwen":           {emoji:"🟠", color:"rgba(239,68,68,0.10)",  border:"rgba(239,68,68,0.18)"},
   "Tencent":        {emoji:"🐧", color:"rgba(239,68,68,0.10)",  border:"rgba(239,68,68,0.18)"},
@@ -711,9 +631,7 @@ let curFilter = 'all';
 function getFiltered() {
   return EVENTS.filter(e => {
     if (curRegion !== 'all' && e.region !== curRegion) return false;
-    if (curFilter === 'model'   && e.type !== 'model')   return false;
-    if (curFilter === 'funding' && e.type !== 'funding') return false;
-    if (curFilter === 'open'    && e.type !== 'open')    return false;
+    if (curFilter !== 'all' && e.type !== curFilter) return false;
     return true;
   });
 }
@@ -889,7 +807,7 @@ function openDrawer(ev) {
     </div>
     <div class="dkpi">
       <div class="dkpi-label">Event Type</div>
-      <div class="dkpi-val" style="font-size:13px;color:var(--text-muted)">${ev.type==='model'?'🤖 Model':ev.type==='funding'?'💰 Funding':'📖 Open-Source'}</div>
+      <div class="dkpi-val" style="font-size:13px;color:var(--text-muted)">${TYPE_LABEL[ev.type]||ev.type}</div>
     </div>
     <div class="dkpi">
       <div class="dkpi-label">Era</div>
@@ -899,10 +817,10 @@ function openDrawer(ev) {
 
   document.getElementById('dr-extra').innerHTML =
     `<strong style="color:var(--text)">${ev.company}</strong> announced: <em>"${ev.ann}"</em> on <strong>${ev.date}</strong>.<br><br>` +
-    `NVDA ${isUp?'📈 gained':'📉 fell'} <strong style="color:${isUp?'var(--green)':'var(--red)'}">${Math.abs(ev.pct).toFixed(2)}%</strong> on this trading day. ` +
-    `This was a <strong>${ev.region==='east'?'East (China/India)':'West (US/EU)'}</strong> announcement during the <em>${ev.era}</em> era of AI development.`;
+    `NVDA ${isUp?'📈 gained':'📉 fell'} <strong style="color:${isUp?'var(--green)':'var(--red)'}">${Math.abs(ev.pct).toFixed(2)}%</strong> from the open to the close of this trading day. ` +
+    `This was ${ev.region==='east'?'an <strong>East (China/India)':'a <strong>West (US/EU)'}</strong> announcement${ev.era ? ` during the <em>${ev.era}</em> era` : ''}.`;
 
-  drawSparkline(ev.pct, isUp);
+  drawSparkline(ev.date, isUp);
   document.getElementById('drawer').classList.add('open');
   document.getElementById('overlay').classList.add('on');
 }
@@ -912,28 +830,23 @@ function closeDrawer() {
   document.getElementById('overlay').classList.remove('on');
 }
 
-function drawSparkline(pct, isUp) {
+function drawSparkline(date, isUp) {
   const canvas = document.getElementById('sparkCanvas');
   canvas.width  = canvas.offsetWidth || 400;
   canvas.height = 110;
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0,0,canvas.width,canvas.height);
 
-  // Simulate intraday price movement
-  const N = 390;
-  const pts = [100];
-  const trigger = Math.floor(N*0.3 + Math.random()*N*0.25);
-  for (let i=1;i<N;i++) {
-    const drift = i>trigger ? pct/(N-trigger)*0.25 : 0;
-    pts.push(pts[i-1] + (Math.random()-0.495)*0.55 + drift);
+  // Real NVDA 5-minute closes for this trading day (docs/data/intraday.js)
+  const pts = (window.INTRADAY && INTRADAY[date]) || [];
+  const label = document.getElementById('spark-label');
+  if (pts.length < 2) {
+    label.textContent = '📈 NVDA intraday price · no minute data for this day';
+    return;
   }
-  // Nudge final point toward target
-  const target = 100*(1+pct/100);
-  const tail = 60;
-  for (let i=N-tail;i<N;i++) {
-    const t = (i-(N-tail))/tail;
-    pts[i] = pts[i]*(1-t) + target*t + (Math.random()-0.5)*0.2;
-  }
+  label.textContent = `📈 NVDA intraday price · ${date} · 5-min bars · open $${pts[0].toFixed(2)} → close $${pts[pts.length-1].toFixed(2)}`;
+  const N = pts.length;
+  const base = pts[0];
 
   const minV = Math.min(...pts), maxV = Math.max(...pts);
   const range = maxV-minV || 0.1;
@@ -956,7 +869,7 @@ function drawSparkline(pct, isUp) {
   ctx.lineWidth = 1.5; ctx.stroke();
 
   // Baseline
-  ctx.beginPath(); ctx.moveTo(0,sy(100)); ctx.lineTo(canvas.width,sy(100));
+  ctx.beginPath(); ctx.moveTo(0,sy(base)); ctx.lineTo(canvas.width,sy(base));
   ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=1; ctx.setLineDash([4,4]); ctx.stroke();
   ctx.setLineDash([]);
 }
@@ -982,6 +895,35 @@ function renderAll() {
 }
 
 /* ── INIT ───────────────────────────────────────────────────────── */
+const fmtPct  = v => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(2) + '%';
+const fmtUsd  = v => '$' + v.toFixed(2);
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+(function fillStats() {
+  const short = d => fmtDate(d);
+  setText('sub-count', `${S.events} events across ${S.companies} companies`);
+  setText('badge-count', `NASDAQ : NVDA · ${S.companies} Companies · ${S.events} Events`);
+  setText('kpi-spike', fmtPct(S.biggest_spike.pct));
+  setText('kpi-spike-sub', `${S.biggest_spike.company} · ${short(S.biggest_spike.date)}`);
+  setText('kpi-crash', fmtPct(S.biggest_drop.pct));
+  setText('kpi-crash-sub', `${S.biggest_drop.company} · ${short(S.biggest_drop.date)}`);
+  setText('kpi-bull', S.most_bullish.company);
+  setText('kpi-bull-sub', `avg ${fmtPct(S.most_bullish.avg)} / event`);
+  setText('kpi-bear', S.most_bearish.company);
+  setText('kpi-bear-sub', `avg ${fmtPct(S.most_bearish.avg)} / event`);
+
+  const avg = a => a.reduce((t, e) => t + e.pct, 0) / a.length;
+  const west = EVENTS.filter(e => e.region === 'west'), east = EVENTS.filter(e => e.region === 'east');
+  const ds = S.deepseek;
+  document.getElementById('insightText').textContent =
+    `West announcements average ${fmtPct(avg(west))} per event (${west.length} events) and East ` +
+    `${fmtPct(avg(east))} (${east.length} events) — both close to zero, so on an average announcement day NVDA ` +
+    `barely moves. The extremes are what stand out: ${S.biggest_spike.company} (${fmtPct(S.biggest_spike.pct)}) ` +
+    `and ${S.biggest_drop.company} (${fmtPct(S.biggest_drop.pct)}). The DeepSeek App Store #1 day (Jan 27, 2025) ` +
+    `is the most famous: NVDA closed ${fmtPct(ds.close_to_close_pct)} versus the previous close, but only ` +
+    `${fmtPct(ds.open_to_close_pct)} from that morning's open, because most of the drop happened overnight.`;
+})();
 renderAll();
 </script>
 <script>(function(){var PREV="Origin Story",NEXT="East vs West Deep Dive";function wire(){var b=document.querySelectorAll('.nav-btn');if(!b.length)return;var back=b[0],fwd=b[b.length-1];back.textContent='\u2190 '+PREV;fwd.textContent=NEXT+' \u2192';[back,fwd].forEach(function(x){x.style.cursor='pointer';x.removeAttribute('href');});back.addEventListener('click',function(e){e.preventDefault();parent.postMessage({__deck:'prev'},'*');});fwd.addEventListener('click',function(e){e.preventDefault();parent.postMessage({__deck:'next'},'*');});}if(document.readyState!=='loading')wire();else document.addEventListener('DOMContentLoaded',wire);})();</script></body>

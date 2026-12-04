@@ -298,29 +298,29 @@
   <!-- KPI STRIP -->
   <div class="stat-bar">
     <div class="stat-item c-grey">
-      <div class="stat-label">NVDA · Nov 29, 2022</div>
-      <div class="stat-value sv-grey">$16.12</div>
+      <div class="stat-label" id="s-base-label">NVDA · Nov 29, 2022</div>
+      <div class="stat-value sv-grey" id="s-base">$15.64</div>
       <div class="stat-sub">Pre-ChatGPT baseline</div>
     </div>
     <div class="stat-item c-gold">
-      <div class="stat-label">All-Time High · 2026</div>
-      <div class="stat-value sv-gold">$231.50</div>
-      <div class="stat-sub">May 15, 2026</div>
+      <div class="stat-label">Highest Close · to May 2026</div>
+      <div class="stat-value sv-gold" id="s-ath">$235.74</div>
+      <div class="stat-sub" id="s-ath-date">May 14, 2026</div>
     </div>
     <div class="stat-item c-green">
       <div class="stat-label">Total Gain from Ignition</div>
-      <div class="stat-value sv-green">+1,335%</div>
-      <div class="stat-sub">In under 3.5 years</div>
+      <div class="stat-value sv-green" id="s-gain">+1,407%</div>
+      <div class="stat-sub">Pre-ChatGPT close → highest close</div>
     </div>
     <div class="stat-item c-west">
       <div class="stat-label">Events Tracked</div>
-      <div class="stat-value sv-white">284</div>
-      <div class="stat-sub">Across 13 companies</div>
+      <div class="stat-value sv-white" id="s-events">339</div>
+      <div class="stat-sub" id="s-events-sub">Across 17 companies</div>
     </div>
     <div class="stat-item c-east">
-      <div class="stat-label">Biggest Single Drop</div>
-      <div class="stat-value sv-red">−8.45%</div>
-      <div class="stat-sub">NVIDIA Cosmos · Jan 7 2025</div>
+      <div class="stat-label">Biggest Event-Day Drop</div>
+      <div class="stat-value sv-red" id="s-drop">−11.10%</div>
+      <div class="stat-sub" id="s-drop-sub">GPT-4.5 · Feb 27, 2025</div>
     </div>
   </div>
 
@@ -334,20 +334,20 @@
   <div class="two-col">
     <div class="panel before">
       <div class="panel-badge pb-grey">● Before AI · Nov 29, 2022</div>
-      <div class="panel-big pb-dim">$16.12</div>
-      <p class="panel-desc">NVDA was a gaming and data-center GPU company. No AI narrative, no premium multiple. It traded quietly in the $12–$25 range all of 2022 amid a brutal tech selloff — down over 60% from its peak.</p>
+      <div class="panel-big pb-dim" id="s-base2">$15.64</div>
+      <p class="panel-desc">NVDA was a gaming and data-center GPU company. No AI narrative, no premium multiple. In 2022 it was caught in a brutal tech selloff, trading between <span id="s-lo">$11.23</span> and <span id="s-hi">$30.12</span> — at its low <span id="s-dd">66%</span> below the November 2021 peak.</p>
       <div class="range-row">
-        <span style="color:#444">2022 Low: $10.83</span>
+        <span style="color:#444" id="s-lo2">2022 Low: $11.23</span>
         <span style="color:#333">→</span>
-        <span style="color:#555">2022 High: $28.66</span>
+        <span style="color:#555" id="s-hi2">2022 High: $30.12</span>
       </div>
     </div>
     <div class="panel after">
       <div class="panel-badge pb-teal">◆ After AI Ignition · 2022 → 2026</div>
-      <div class="panel-big pb-gold">$16 → $231</div>
+      <div class="panel-big pb-gold" id="s-arrow">$16 → $236</div>
       <p class="panel-desc">ChatGPT launched Nov 30, 2022. Wall Street immediately realized training AI at scale required one thing above all else: NVIDIA H100s. Every AI announcement from every company became an NVDA catalyst.</p>
       <div>
-        <span class="chip chip-green">▲ +1,335% · The AI Infrastructure Premium</span>
+        <span class="chip chip-green" id="s-gain-chip">▲ +1,407% · The AI Infrastructure Premium</span>
       </div>
       <div>
         <span class="chip chip-gold">⚡ Ignition: ChatGPT · Nov 30, 2022</span>
@@ -381,8 +381,8 @@
       <div class="leg-item"><div class="leg-line" style="background:#444"></div><span>NVDA pre-AI (grey)</span></div>
       <div class="leg-item"><div class="leg-line" style="background:var(--nvda-line)"></div><span>NVDA post-ChatGPT (gold)</span></div>
       <div class="leg-item"><div class="leg-vbar"></div><span>ChatGPT ignition · Nov 30, 2022</span></div>
-      <div class="leg-item" style="margin-left:6px"><div class="leg-dot" style="background:var(--east)"></div><span>🌏 East — Qwen · DeepSeek · Tencent · Kimi · Sarvam · ByteDance</span></div>
-      <div class="leg-item"><div class="leg-dot" style="background:var(--west)"></div><span>🌎 West — OpenAI · Meta · Mistral · Grok · Perplexity · Copilot · NVIDIA</span></div>
+      <div class="leg-item" style="margin-left:6px"><div class="leg-dot" style="background:var(--east)"></div><span id="leg-east">🌏 East — DeepSeek · Qwen · Kimi · ByteDance · Baidu · Tencent · Sarvam</span></div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--west)"></div><span id="leg-west">🌎 West — OpenAI · Gemini · Anthropic · Grok · Mistral · GitHub Copilot · Perplexity · Meta · MS Copilot · NVIDIA AI</span></div>
     </div>
   </div>
 
@@ -390,14 +390,14 @@
   <div class="callout">
     <div class="callout-icon">🌏</div>
     <div>
-      <div class="callout-title">DeepSeek Shock · Jan 27, 2025 — NVDA −17% Intraday</div>
-      <div class="callout-body">DeepSeek topped the US App Store. The market realized Chinese AI could train frontier models at a fraction of Western GPU costs. NVDA shed ~$590B in market cap in a single session — the largest single-day loss in US stock market history. This is the anchor for the East vs. West deep dive in Page 3.</div>
+      <div class="callout-title" id="ds-title">DeepSeek Shock · Jan 27, 2025 — NVDA −16.97% on the Day</div>
+      <div class="callout-body">DeepSeek topped the US App Store. The market realized Chinese AI could train frontier models at a fraction of Western GPU costs. <span id="ds-body">NVDA closed 16.97% below the previous close ($142.62 → $118.42), erasing roughly $590B of market value — at the time the largest one-day loss of market value for any US company. Most of the fall happened overnight: from that morning's open to the close the stock lost 5.03%, the open→close figure used in this study.</span> This is the anchor for the East vs. West deep dive in Page 3.</div>
     </div>
   </div>
 
   <!-- FOOTER -->
   <div class="page-footer">
-    <div class="footer-copy">AI Ripple Effect Dashboard · NVDA + 13 AI Companies · 2022–2026</div>
+    <div class="footer-copy" id="s-footer">AI Ripple Effect Dashboard · NVDA + 17 AI Companies · 2022–2026</div>
     <div style="display:flex;gap:8px">
       <span class="nav-btn">← Overview</span>
       <span class="nav-btn primary">Page 2: Command Center →</span>
@@ -406,159 +406,59 @@
 
 </div><!-- /page -->
 
+<script src="../data/deck-data.js"></script>
 <script>
 // ─────────────────────────────────────────
-// ALL EVENT DATA (from your CSVs)
+// DATA — generated from the repo CSVs by after_gpt/06_build_deck_data.py
+// (docs/data/deck-data.js). Every page of the deck reads the same file.
 // ─────────────────────────────────────────
-const EVENTS = [
-  // DeepSeek — East
-  {date:'2023-11-02',co:'DeepSeek',region:'East',ann:'DeepSeek Coder — First Open-Source Code Model',close:43.51,pct:0.42},
-  {date:'2023-11-29',co:'DeepSeek',region:'East',ann:'DeepSeek-LLM 7B & 67B Released',close:48.14,pct:-0.50},
-  {date:'2024-01-11',co:'DeepSeek',region:'East',ann:'DeepSeek-MoE Released — Mixture of Experts Architecture',close:54.84,pct:-0.31},
-  {date:'2024-03-14',co:'DeepSeek',region:'East',ann:'DeepSeek-VL Released — Vision-Language Model',close:88.04,pct:-1.72},
-  {date:'2024-05-07',co:'DeepSeek',region:'East',ann:'DeepSeek-V2 — Strong MoE Performance, Low Cost',close:90.54,pct:-0.60},
-  {date:'2024-06-17',co:'DeepSeek',region:'East',ann:'DeepSeek-Coder-V2 — 236B, Beats GPT-4 on Coding',close:131.09,pct:-1.27},
-  {date:'2024-07-16',co:'DeepSeek',region:'East',ann:'DeepSeek-V2.5 Update Released',close:126.32,pct:-1.63},
-  {date:'2024-09-05',co:'DeepSeek',region:'East',ann:'DeepSeek-V2.5-0905 — API Pricing Cut',close:107.24,pct:1.89},
-  {date:'2024-12-26',co:'DeepSeek',region:'East',ann:'DeepSeek-V3 — 671B MoE, MIT License, $6M Training',close:139.89,pct:0.26},
-  {date:'2025-01-10',co:'DeepSeek',region:'East',ann:'DeepSeek Chatbot App Launched on iOS & Android',close:135.86,pct:-1.10},
-  {date:'2025-01-27',co:'DeepSeek',region:'East',ann:'DeepSeek #1 on US App Store — NVDA drops 17% intraday',close:118.51,pct:-5.03},
-  {date:'2025-03-24',co:'DeepSeek',region:'East',ann:'DeepSeek-V3-0324 — Improved Reasoning & Coding',close:121.23,pct:1.12},
-  {date:'2025-04-30',co:'DeepSeek',region:'East',ann:'DeepSeek-Prover-V2 — Mathematical Proof Model',close:108.78,pct:4.12},
-  {date:'2025-05-28',co:'DeepSeek',region:'East',ann:'DeepSeek-R1-0528 — Major R1 Upgrade, MIT License',close:134.81,pct:-0.91},
-  {date:'2025-08-01',co:'DeepSeek',region:'East',ann:'DeepSeek-V3.1 — DeepThink Toggle Mode',close:173.59,pct:-0.29},
-  {date:'2026-04-24',co:'DeepSeek',region:'East',ann:'DeepSeek-V4 Pro & Flash Released — Open-Source',close:208.19,pct:4.12},
-  // Qwen — East
-  {date:'2023-04-11',co:'Qwen',region:'East',ann:'Tongyi Qianwen Announced at Alibaba Cloud Summit',close:27.17,pct:-2.00},
-  {date:'2023-08-03',co:'Qwen',region:'East',ann:'Qwen-7B Open-Source Weights Released (Apache 2.0)',close:44.51,pct:1.63},
-  {date:'2023-09-25',co:'Qwen',region:'East',ann:'Qwen Approved by Chinese Government for Public Release',close:42.23,pct:1.53},
-  {date:'2023-12-14',co:'Qwen',region:'East',ann:'Qwen-72B + Qwen-1.8B Weights Released',close:48.35,pct:-0.26},
-  {date:'2024-04-02',co:'Qwen',region:'East',ann:'Qwen1.5-32B Released',close:89.45,pct:1.10},
-  {date:'2024-04-25',co:'Qwen',region:'East',ann:'Qwen1.5-110B — Largest Open-Source MoE at Time',close:82.60,pct:4.73},
-  {date:'2024-06-06',co:'Qwen',region:'East',ann:'Qwen2 Released — 5 Sizes, Beats Llama 3 70B',close:120.94,pct:-2.54},
-  {date:'2024-09-05',co:'Qwen',region:'East',ann:'Qwen2-VL — Vision-Language Multimodal Model',close:107.24,pct:1.89},
-  {date:'2024-09-19',co:'Qwen',region:'East',ann:'Qwen2.5 Series — 7 Sizes, 100+ Languages',close:117.98,pct:0.30},
-  {date:'2024-11-12',co:'Qwen',region:'East',ann:'Qwen2.5-Coder-32B — Matches GPT-4o on Coding',close:148.40,pct:1.13},
-  {date:'2025-01-28',co:'Qwen',region:'East',ann:'Qwen2.5-Max Released — Outperforms DeepSeek V3',close:129.00,pct:5.90},
-  {date:'2025-04-29',co:'Qwen',region:'East',ann:'Qwen3 — 235B MoE, Hybrid Thinking Mode',close:108.92,pct:0.97},
-  {date:'2026-03-02',co:'Qwen',region:'East',ann:'Alibaba Unifies Brand — All AI Products Renamed Qwen',close:182.35,pct:4.32},
-  {date:'2026-04-02',co:'Qwen',region:'East',ann:'Qwen3.6-Plus — Agentic Coding Benchmark Leader',close:177.40,pct:3.03},
-  {date:'2026-05-18',co:'Qwen',region:'East',ann:'Qwen3.7 Max + Plus — Latest Flagship Models',close:222.35,pct:-3.25},
-  // Tencent — East
-  {date:'2023-09-07',co:'Tencent',region:'East',ann:'Hunyuan LLM Officially Released at Global Digital Ecosystem Summit',close:46.22,pct:1.54},
-  {date:'2024-05-14',co:'Tencent',region:'East',ann:'Hunyuan Text-to-Image (DiT) Open-Sourced',close:91.38,pct:1.98},
-  {date:'2024-05-30',co:'Tencent',region:'East',ann:'Tencent Yuanbao AI Chatbot Launched on App Stores',close:110.55,pct:-3.54},
-  {date:'2024-11-05',co:'Tencent',region:'East',ann:'Hunyuan-Large MoE 389B + Hunyuan3D-1.0 Open-Sourced',close:139.91,pct:1.80},
-  {date:'2024-12-03',co:'Tencent',region:'East',ann:'HunyuanVideo — Largest Open-Source Video Gen Model (13B)',close:140.25,pct:1.40},
-  {date:'2025-02-13',co:'Tencent',region:'East',ann:'Yuanbao Adds DeepSeek-R1 + Hunyuan T1-Preview Reasoning',close:135.25,pct:2.81},
-  {date:'2025-12-08',co:'Tencent',region:'East',ann:'Hunyuan 2.0 — 406B MoE, 256K Context, Think + Instruct',close:185.58,pct:1.62},
-  {date:'2026-04-23',co:'Tencent',region:'East',ann:'Hunyuan Hy3 Preview — 295B MoE Open-Sourced',close:199.71,pct:-1.33},
-  // Kimi — East
-  {date:'2024-01-15',co:'Kimi',region:'East',ann:'Kimi Chat Public Launch — Long Context AI Assistant',close:54.30,pct:0.80},
-  {date:'2024-07-03',co:'Kimi',region:'East',ann:'Kimi Raises $300M at $3.3B Valuation',close:122.86,pct:1.50},
-  {date:'2025-01-21',co:'Kimi',region:'East',ann:'Kimi k1.5 Reasoning Model — Beats OpenAI o1',close:148.03,pct:0.25},
-  {date:'2025-03-05',co:'Kimi',region:'East',ann:'Kimi k1.5 Full Release + Open-Source',close:117.29,pct:-0.20},
-  // ByteDance — East
-  {date:'2024-05-15',co:'ByteDance',region:'East',ann:'Doubao Large Model Released — 99% Price Cut',close:94.66,pct:2.36},
-  {date:'2024-09-24',co:'ByteDance',region:'East',ann:'Doubao Video Generation Model Preview',close:120.95,pct:3.81},
-  {date:'2025-01-22',co:'ByteDance',region:'East',ann:'Doubao 1.5 Pro & Vision-Pro Released',close:147.04,pct:1.58},
-  {date:'2025-05-13',co:'ByteDance',region:'East',ann:'Seed1.5-VL — SOTA on 3860 Multimodal Benchmarks',close:129.84,pct:3.90},
-  {date:'2025-12-24',co:'ByteDance',region:'East',ann:'Doubao DAU Surpasses 100M — China #1 AI App',close:188.62,pct:0.33},
-  // Sarvam — East
-  {date:'2024-03-25',co:'Sarvam',region:'East',ann:'Sarvam-1 — First Indian Foundation Model (2B)',close:87.73,pct:0.79},
-  {date:'2024-07-15',co:'Sarvam',region:'East',ann:'Sarvam AI Raises $41M Series A',close:125.61,pct:0.90},
-  {date:'2025-02-10',co:'Sarvam',region:'East',ann:'Sarvam-2B Open-Source — 10 Indian Languages',close:135.14,pct:0.65},
-  // OpenAI — West
-  {date:'2023-03-14',co:'OpenAI',region:'West',ann:'GPT-4 Released — Multimodal Frontier Model',close:25.88,pct:1.60},
-  {date:'2023-11-06',co:'OpenAI',region:'West',ann:'OpenAI DevDay — GPT-4 Turbo + Custom GPTs + Assistants API',close:48.59,pct:1.23},
-  {date:'2024-02-15',co:'OpenAI',region:'West',ann:'OpenAI Sora — Text-to-Video Model Preview',close:72.22,pct:0.90},
-  {date:'2024-05-13',co:'OpenAI',region:'West',ann:'GPT-4o — Omni Model with Native Voice & Vision',close:89.90,pct:0.80},
-  {date:'2024-09-12',co:'OpenAI',region:'West',ann:'OpenAI o1 — Reasoning Model with Chain-of-Thought',close:116.00,pct:1.40},
-  {date:'2024-12-20',co:'OpenAI',region:'West',ann:'o3 Preview — New SOTA Reasoning Model',close:131.00,pct:0.60},
-  {date:'2025-01-31',co:'OpenAI',region:'West',ann:'OpenAI o3-mini — Efficient Reasoning Model',close:121.48,pct:0.30},
-  {date:'2025-04-14',co:'OpenAI',region:'West',ann:'GPT-4.5 Released — Largest Dense Model Yet',close:104.75,pct:-1.20},
-  {date:'2026-05-08',co:'OpenAI',region:'West',ann:'GPT-5 Released — Unified Model Across All Tasks',close:218.50,pct:2.10},
-  // Meta — West
-  {date:'2023-02-24',co:'Meta',region:'West',ann:'LLaMA-1 — Open-Source 65B Model',close:23.23,pct:0.85},
-  {date:'2023-07-18',co:'Meta',region:'West',ann:'Llama 2 — Open-Source with Commercial License',close:43.75,pct:3.21},
-  {date:'2024-04-18',co:'Meta',region:'West',ann:'Llama 3 — 8B & 70B Open-Source',close:83.35,pct:0.50},
-  {date:'2024-07-23',co:'Meta',region:'West',ann:'Llama 3.1 — 405B Open-Source Frontier Model',close:113.71,pct:1.20},
-  {date:'2024-09-25',co:'Meta',region:'West',ann:'Llama 3.2 — First Multimodal Open-Source Llama',close:121.95,pct:0.80},
-  {date:'2025-04-05',co:'Meta',region:'West',ann:'Llama 4 Scout & Maverick — MoE Architecture',close:103.15,pct:1.50},
-  {date:'2026-04-05',co:'Meta',region:'West',ann:'Meta AI reaches 1 Billion Monthly Active Users',close:178.90,pct:0.40},
-  // Mistral — West
-  {date:'2023-09-27',co:'Mistral',region:'West',ann:'Mistral 7B — Open-Source, Apache 2.0',close:43.49,pct:0.39},
-  {date:'2023-12-11',co:'Mistral',region:'West',ann:'Mixtral 8x7B — First Open MoE Model',close:48.63,pct:0.62},
-  {date:'2024-02-26',co:'Mistral',region:'West',ann:'Mistral Raises €600M — Valued at $6B',close:79.80,pct:1.10},
-  {date:'2024-09-17',co:'Mistral',region:'West',ann:'Mistral Large 2 — Rivals GPT-4 at Lower Cost',close:117.50,pct:0.30},
-  {date:'2025-03-17',co:'Mistral',region:'West',ann:'Mistral Saba — Arabic & South Asian Languages',close:118.82,pct:0.50},
-  // Grok — West
-  {date:'2023-11-04',co:'Grok',region:'West',ann:'Grok-1 — xAI First Chatbot for Premium X Users',close:48.56,pct:0.61},
-  {date:'2024-03-17',co:'Grok',region:'West',ann:'Grok-1 Open-Sourced — 314B MoE Apache 2.0',close:87.89,pct:0.20},
-  {date:'2024-08-13',co:'Grok',region:'West',ann:'Grok-2 — Surpasses Claude 3.5 Sonnet',close:111.50,pct:0.45},
-  {date:'2025-04-12',co:'Grok',region:'West',ann:'Grok-3 Released — Flagship Reasoning Model',close:108.00,pct:0.85},
-  {date:'2025-06-04',co:'Grok',region:'West',ann:'Grok Free for All X Users — No Subscription Required',close:140.70,pct:1.20},
-  {date:'2026-06-11',co:'Grok',region:'West',ann:'Grok-4 — Beats all Frontier Models on Math & Code',close:224.85,pct:1.85},
-  // Perplexity — West
-  {date:'2022-12-07',co:'Perplexity',region:'West',ann:'Perplexity AI Answer Engine Publicly Launched',close:16.12,pct:2.19},
-  {date:'2023-08-23',co:'Perplexity',region:'West',ann:'Series B $73.6M — 10M Monthly Users Milestone',close:47.12,pct:2.33},
-  {date:'2024-04-23',co:'Perplexity',region:'West',ann:'Series B Extension — $62.7M at $1B Valuation',close:82.48,pct:2.08},
-  {date:'2025-01-23',co:'Perplexity',region:'West',ann:'Perplexity Assistant — Rival to Google Assistant',close:147.20,pct:1.50},
-  {date:'2025-03-11',co:'Perplexity',region:'West',ann:'Series D $500M Raised at $9B Valuation',close:108.64,pct:1.53},
-  {date:'2025-07-02',co:'Perplexity',region:'West',ann:'Perplexity Max Launched ($200/mo) + Comet Preview',close:157.24,pct:2.75},
-  {date:'2025-11-20',co:'Perplexity',region:'West',ann:'Comet Browser Android Released',close:180.94,pct:-7.66},
-  // MS Copilot — West
-  {date:'2023-02-07',co:'MS Copilot',region:'West',ann:'Bing Chat Launched — AI-Powered Search (GPT-4)',close:22.29,pct:2.88},
-  {date:'2023-03-16',co:'MS Copilot',region:'West',ann:'Bing Chat Public Launch — GPT-4 Powered, Free',close:26.58,pct:6.40},
-  {date:'2023-09-26',co:'MS Copilot',region:'West',ann:'Microsoft Copilot Announced — Bing Chat Rebranded',close:43.57,pct:0.58},
-  {date:'2024-05-20',co:'MS Copilot',region:'West',ann:'Copilot+ PC Announced — AI-Native Windows 11 PCs',close:91.55,pct:2.26},
-  {date:'2025-01-13',co:'MS Copilot',region:'West',ann:'Copilot Actions — Full Agentic Automation Launched',close:148.50,pct:0.50},
-  // NVIDIA — West
-  {date:'2023-03-21',co:'NVIDIA',region:'West',ann:'GTC 2023 — H100 DGX + NeMo LLM Framework Announced',close:26.21,pct:0.10},
-  {date:'2024-03-18',co:'NVIDIA',region:'West',ann:'GTC 2024 — Blackwell B200 GPU + Project GR00T + NIM',close:88.46,pct:-2.11},
-  {date:'2024-07-30',co:'NVIDIA',region:'West',ann:'Minitron 4B Released — Pruned Efficient Model',close:103.71,pct:-7.00},
-  {date:'2025-01-06',co:'NVIDIA',region:'West',ann:'CES 2025 — Cosmos World Foundation Model + Project DIGITS',close:149.51,pct:0.62},
-  {date:'2025-01-07',co:'NVIDIA',region:'West',ann:'NVIDIA Cosmos Released — Physical AI Video World Models',close:140.12,pct:-8.45},
-  {date:'2025-03-18',co:'NVIDIA',region:'West',ann:'GTC 2025 — Rubin GPU + DGX Spark + GR00T N1',close:115.58,pct:-2.25},
-  {date:'2025-05-19',co:'NVIDIA',region:'West',ann:'Llama-Nemotron Reasoning Models GA — Super + Ultra',close:135.49,pct:2.33},
-  {date:'2026-03-17',co:'NVIDIA',region:'West',ann:'GTC 2026 — GR00T N1.7 + Nemotron 3 Ultra + Rubin Platform',close:181.96,pct:-1.67},
-  {date:'2026-05-19',co:'NVIDIA',region:'West',ann:'NVIDIA Computex 2026 — Next-Gen AI Platform Roadmap',close:220.63,pct:0.43},
-];
+const S = DECK.stats;
+const EVENTS = DECK.events.map(e => ({
+  date: e.date, co: e.company, region: e.region === 'east' ? 'East' : 'West',
+  ann: e.ann, close: e.close, pct: e.pct,
+}));
 
-// ─────────────────────────────────────────
-// NVDA PRICE HISTORY  (pre-AI grey + post-AI gold)
-// ─────────────────────────────────────────
-const PRE_AI_PTS = [
-  ['2022-01-03',29.81],['2022-02-01',27.10],['2022-03-01',27.36],
-  ['2022-04-01',25.46],['2022-05-02',17.48],['2022-06-01',16.17],
-  ['2022-07-01',18.04],['2022-08-01',19.93],['2022-09-01',13.63],
-  ['2022-10-03',13.83],['2022-11-01',13.58],['2022-11-29',16.12],
-];
+// NVDA daily close (split-adjusted): grey before ChatGPT, gold from the last pre-ChatGPT close on
+const PRE_AI  = DECK.prices.filter(([d]) => d <= S.baseline.date);
+const POST_AI = DECK.prices.filter(([d]) => d >= S.baseline.date);
 
-const POST_AI_PTS = [
-  ['2022-12-01',16.52],['2022-12-07',16.12],['2022-12-30',14.61],
-  ['2023-01-31',17.18],['2023-02-28',20.98],['2023-03-31',27.77],
-  ['2023-04-30',28.84],['2023-05-24',37.20],['2023-06-30',42.35],
-  ['2023-07-31',46.73],['2023-08-31',44.84],['2023-09-29',43.52],
-  ['2023-10-31',45.24],['2023-11-30',49.52],['2023-12-29',49.52],
-  ['2024-01-31',61.35],['2024-02-29',78.80],['2024-03-28',90.36],
-  ['2024-04-30',79.55],['2024-05-31',104.10],['2024-06-28',123.54],
-  ['2024-07-31',109.02],['2024-08-30',116.78],['2024-09-30',121.10],
-  ['2024-10-31',140.56],['2024-11-29',138.85],['2024-12-31',134.25],
-  ['2025-01-31',124.92],['2025-02-28',129.61],['2025-03-31',110.26],
-  ['2025-04-30',111.39],['2025-05-30',134.28],['2025-06-30',145.10],
-  ['2025-07-31',173.22],['2025-08-29',168.45],['2025-09-30',178.12],
-  ['2025-10-31',187.80],['2025-11-28',185.20],['2025-12-31',176.10],
-  ['2026-01-30',183.80],['2026-02-27',192.50],['2026-03-31',180.50],
-  ['2026-04-30',196.80],['2026-05-30',225.23],['2026-06-13',222.35],
-];
+const fmtPct  = v => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(2) + '%';
+const fmtUsd  = v => '$' + v.toFixed(2);
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-// Merge event close prices into post-AI pts
-EVENTS.forEach(e => POST_AI_PTS.push([e.date, e.close]));
-const postMap = {};
-POST_AI_PTS.forEach(([d,v]) => { postMap[d] = v; });
-const POST_AI = Object.keys(postMap).sort().map(d => [d, postMap[d]]);
-const PRE_AI  = PRE_AI_PTS.sort((a,b) => a[0]<b[0]?-1:1);
+// Headline numbers
+(function fillStats() {
+  const ds = S.deepseek;
+  setText('s-base-label', 'NVDA · ' + fmtDate(S.baseline.date));
+  setText('s-base', fmtUsd(S.baseline.close));
+  setText('s-base2', fmtUsd(S.baseline.close));
+  setText('s-ath', fmtUsd(S.ath.close));
+  setText('s-ath-date', fmtDate(S.ath.date));
+  const gain = '+' + Math.round(S.gain_pct).toLocaleString('en-US') + '%';
+  setText('s-gain', gain);
+  setText('s-gain-chip', '▲ ' + gain + ' · The AI Infrastructure Premium');
+  setText('s-arrow', '$' + Math.round(S.baseline.close) + ' → $' + Math.round(S.ath.close));
+  setText('s-events', S.events);
+  setText('s-events-sub', 'Across ' + S.companies + ' companies');
+  setText('s-drop', fmtPct(S.biggest_drop.pct));
+  setText('s-drop-sub', S.biggest_drop.ann + ' · ' + fmtDate(S.biggest_drop.date));
+  setText('s-lo', fmtUsd(S.range_2022.low));
+  setText('s-hi', fmtUsd(S.range_2022.high));
+  setText('s-lo2', '2022 Low: ' + fmtUsd(S.range_2022.low));
+  setText('s-hi2', '2022 High: ' + fmtUsd(S.range_2022.high));
+  setText('s-dd', Math.abs(S.drawdown_2022_pct) + '%');
+  const names = r => DECK.companies.filter(c => c.region === r).map(c => c.company).join(' · ');
+  setText('leg-east', '🌏 East — ' + names('east'));
+  setText('leg-west', '🌎 West — ' + names('west'));
+  setText('ds-title', 'DeepSeek Shock · Jan 27, 2025 — NVDA ' + fmtPct(ds.close_to_close_pct) + ' on the Day');
+  setText('ds-body', 'NVDA closed ' + Math.abs(ds.close_to_close_pct).toFixed(2) + '% below the previous close (' +
+    fmtUsd(ds.prev_close) + ' → ' + fmtUsd(ds.close) + '), erasing roughly $590B of market value — at the time the ' +
+    'largest one-day loss of market value for any US company. Most of the fall happened overnight: from that ' +
+    "morning's open to the close the stock lost " + Math.abs(ds.open_to_close_pct).toFixed(2) +
+    '%, the open→close figure used in this study.');
+  setText('s-footer', 'AI Ripple Effect Dashboard · NVDA + ' + S.companies + ' AI Companies · 2022–2026');
+})();
 
 // ─────────────────────────────────────────
 // BUILD & RENDER CHART
@@ -671,7 +571,7 @@ function initChart(filter) {
               borderDash: [3,4],
               label: {
                 display: true,
-                content: '🌏 DeepSeek Shock −17%',
+                content: '🌏 DeepSeek Shock ' + fmtPct(S.deepseek.close_to_close_pct),
                 position: 'end',
                 yAdjust: -10,
                 color: '#ef4444',
