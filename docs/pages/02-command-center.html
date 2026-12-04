@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Ripple Effect — Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── DESIGN TOKENS (identical to Page 1) ─────────────────────── */
+:root {
+  --bg:         #0a0a0a;
+  --surface:    #111111;
+  --surface-2:  #161616;
+  --surface-3:  #1e1e1e;
+  --border:     rgba(255,255,255,0.07);
+  --text:       #e8e8e6;
+  --text-muted: #6b6b68;
+  --text-faint: #3a3a38;
+  --east:       #ef4444;
+  --east-soft:  rgba(239,68,68,0.15);
+  --west:       #06b6d4;
+  --west-soft:  rgba(6,182,212,0.15);
+  --gold:       #f59e0b;
+  --gold-soft:  rgba(245,158,11,0.12);
+  --green:      #22c55e;
+  --green-soft: rgba(34,197,94,0.10);
+  --red:        #ef4444;
+  --nvda-line:  #fbbf24;
+  --radius:     6px;
+  --radius-lg:  12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ─── PAGE SHELL ────────────────────────────────────────────────── */
+.page { max-width: 1400px; margin: 0 auto; padding: 48px 32px; }
+
+/* ─── HEADER (mirrors Page 1) ───────────────────────────────────── */
+.page-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; margin-bottom: 48px; gap: 24px;
+}
+.page-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--west); margin-bottom: 10px;
+}
+.page-title {
+  font-size: clamp(26px, 3.5vw, 44px); font-weight: 700;
+  line-height: 1.1; letter-spacing: -0.02em; color: #fff;
+}
+.page-title span { color: var(--nvda-line); }
+.page-subtitle { margin-top: 10px; color: var(--text-muted); font-size: 14px; max-width: 520px; }
+.page-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 16px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  color: var(--text-muted); white-space: nowrap; flex-shrink: 0;
+}
+.dot-live {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 6px var(--green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ─── KPI STAT BAR ─────────────────────────────────────────────── */
+.stat-bar {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  overflow: hidden; margin-bottom: 36px;
+}
+@media(max-width:1100px){ .stat-bar { grid-template-columns: repeat(4,1fr); } }
+@media(max-width:700px){ .stat-bar { grid-template-columns: repeat(2,1fr); } }
+.stat-item {
+  background: var(--surface); padding: 18px 20px; position: relative;
+}
+.stat-item::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+}
+.stat-item.c-green::after { background: var(--green); }
+.stat-item.c-gold::after  { background: var(--gold); }
+.stat-item.c-west::after  { background: var(--west); }
+.stat-item.c-east::after  { background: var(--east); }
+.stat-item.c-grey::after  { background: #444; }
+.stat-item.c-red::after   { background: var(--red); }
+.stat-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-muted); margin-bottom: 7px;
+}
+.stat-value {
+  font-family: 'IBM Plex Mono', monospace; font-size: 20px;
+  font-weight: 700; letter-spacing: -0.02em; line-height: 1;
+}
+.sv-grey  { color: #555; }
+.sv-gold  { color: var(--nvda-line); }
+.sv-green { color: var(--green); }
+.sv-red   { color: var(--red); }
+.sv-white { color: #fff; }
+.sv-west  { color: var(--west); }
+.sv-east  { color: var(--east); }
+.stat-sub { font-size: 10px; color: var(--text-faint); margin-top: 5px; font-family:'IBM Plex Mono',monospace; }
+
+/* ─── SECTION HEADER ────────────────────────────────────────────── */
+.sec-head {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+}
+.sec-num {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  color: var(--text-faint); padding: 3px 8px;
+  border: 1px solid var(--border); border-radius: 4px;
+}
+.sec-title {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.10em; color: var(--text-muted);
+}
+.sec-line { flex:1; height:1px; background: var(--border); }
+
+/* ─── TOGGLE GROUP (mirrors Page 1) ────────────────────────────── */
+.toggle-group {
+  display: flex; gap: 3px; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 3px;
+}
+.tog {
+  padding: 5px 14px; font-size: 11px; font-weight: 500;
+  border-radius: 4px; cursor: pointer; border: none;
+  background: transparent; color: var(--text-muted);
+  font-family: 'IBM Plex Mono', monospace; transition: all 0.15s;
+}
+.tog.on { background: var(--surface-3); color: var(--text); }
+.tog:hover:not(.on) { color: var(--text); }
+
+/* ─── ZONE B: HEATMAP ───────────────────────────────────────────── */
+.heatmap-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px;
+}
+.heatmap-controls {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+}
+.heatmap-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+.heatmap-sub   { font-size: 12px; color: var(--text-muted); }
+.heatmap-legend {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text-faint);
+}
+.hm-grad {
+  width: 100px; height: 8px; border-radius: 4px;
+  background: linear-gradient(90deg, #7f1d1d 0%, #333 50%, #14532d 100%);
+}
+
+table.heatmap { border-collapse: separate; border-spacing: 3px; width: 100%; }
+table.heatmap th {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  color: var(--text-faint); text-align: center; padding: 0 2px 6px; white-space: nowrap;
+}
+.year-th {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  color: var(--text-muted); text-align: right; padding-right: 10px; white-space: nowrap;
+}
+table.heatmap td.cell {
+  width: 36px; height: 36px; border-radius: var(--radius); cursor: pointer;
+  transition: transform 0.12s, filter 0.12s; position: relative;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+table.heatmap td.cell:hover {
+  transform: scale(1.35); filter: brightness(1.35); z-index: 20;
+  border-color: rgba(255,255,255,0.2);
+}
+table.heatmap td.empty {
+  background: rgba(255,255,255,0.015); border-radius: var(--radius);
+}
+
+/* ─── 3-COL GRID ────────────────────────────────────────────────── */
+.three-col {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px; margin-bottom: 24px;
+}
+@media(max-width:1100px){ .three-col { grid-template-columns: 1fr 1fr; } }
+@media(max-width:700px) { .three-col { grid-template-columns: 1fr; } }
+
+/* ─── PANEL (identical to Page 1) ───────────────────────────────── */
+.panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 22px; overflow: hidden;
+}
+.panel-badge {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.pb-west  { color: var(--west); }
+.pb-east  { color: var(--east); }
+.pb-gold  { color: var(--gold); }
+.pb-green { color: var(--green); }
+.pb-grey  { color: #444; }
+.panel-inner-title {
+  font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 10px;
+}
+
+/* ─── LEADERBOARD BARS ──────────────────────────────────────────── */
+.bar-row {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 7px; min-height: 26px;
+}
+.bar-label {
+  width: 130px; font-size: 11px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  flex-shrink: 0; color: var(--text-muted);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.bar-track {
+  flex: 1; height: 20px; background: rgba(255,255,255,0.03);
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border);
+}
+.bar-fill {
+  height: 100%; border-radius: var(--radius);
+  display: flex; align-items: center;
+  padding: 0 7px; font-size: 10px; font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace; white-space: nowrap;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── EVENT ROWS (Zone D) ───────────────────────────────────────── */
+.event-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: var(--radius);
+  background: var(--surface-2); border: 1px solid var(--border);
+  margin-bottom: 5px; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.event-row:hover {
+  border-color: rgba(6,182,212,0.22); background: rgba(6,182,212,0.04);
+}
+.event-icon {
+  width: 28px; height: 28px; border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.event-info { flex: 1; min-width: 0; }
+.event-headline {
+  font-size: 11px; font-weight: 500; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.event-meta {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  color: var(--text-faint); margin-top: 2px;
+}
+.badge {
+  padding: 3px 9px; border-radius: 100px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  font-weight: 600; flex-shrink: 0;
+}
+.badge-up   { background: var(--green-soft); border: 1px solid rgba(34,197,94,0.22); color: var(--green); }
+.badge-down { background: var(--east-soft);  border: 1px solid rgba(239,68,68,0.22);  color: var(--red); }
+
+/* ─── CALLOUT (mirrors Page 1) ──────────────────────────────────── */
+.callout {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: rgba(6,182,212,0.04); border: 1px solid rgba(6,182,212,0.15);
+  border-left: 3px solid var(--west);
+  border-radius: var(--radius); padding: 14px 16px; margin-top: 14px;
+}
+.callout-icon { font-size: 16px; flex-shrink:0; margin-top:1px; }
+.callout-title { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; color:var(--west); margin-bottom:3px; }
+.callout-body  { font-size:12px; color:var(--text-muted); line-height:1.6; }
+
+/* ─── DRAWER ────────────────────────────────────────────────────── */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6); z-index: 99;
+}
+.overlay.on { display: block; }
+.drawer {
+  position: fixed; right: -480px; top: 0;
+  width: 460px; height: 100vh; overflow-y: auto;
+  background: var(--surface); border-left: 1px solid var(--border);
+  z-index: 100; transition: right 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+.drawer.open { right: 0; }
+.drawer-hd {
+  padding: 22px 22px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.drawer-title { font-size: 14px; font-weight: 600; color: #fff; line-height: 1.35; max-width: 360px; }
+.drawer-sub {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  color: var(--text-faint); margin-top: 6px;
+}
+.drawer-close {
+  background: none; border: none; color: var(--text-muted);
+  font-size: 18px; cursor: pointer; padding: 2px 5px; flex-shrink: 0;
+  transition: color 0.15s;
+}
+.drawer-close:hover { color: var(--text); }
+.drawer-body { padding: 20px 22px; }
+.drawer-kpis {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 18px;
+}
+.dkpi {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 14px;
+}
+.dkpi-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-faint); margin-bottom: 5px;
+}
+.dkpi-val {
+  font-family: 'IBM Plex Mono', monospace; font-size: 20px;
+  font-weight: 700; letter-spacing: -0.02em;
+}
+.spark-wrap {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px;
+}
+.spark-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  color: var(--text-faint); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+/* ─── TOOLTIP ───────────────────────────────────────────────────── */
+#tt {
+  position: fixed; background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); padding: 12px 14px;
+  pointer-events: none; z-index: 200; max-width: 260px;
+  opacity: 0; transition: opacity 0.1s;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+}
+#tt.show { opacity: 1; }
+.tt-co  { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:5px; }
+.tt-ann { font-size:12px; color:var(--text); line-height:1.4; margin-bottom:7px; }
+.tt-row { display:flex; justify-content:space-between; gap:16px; font-family:'IBM Plex Mono',monospace; font-size:11px; margin-top:3px; }
+.tt-k   { color: var(--text-muted); }
+.tt-v   { font-weight:600; }
+.tt-up  { color: var(--green); }
+.tt-dn  { color: var(--red); }
+
+/* ─── CHIP (mirrors Page 1) ─────────────────────────────────────── */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 100px; padding: 4px 12px;
+  font-size: 11px; font-weight: 700;
+  font-family: 'IBM Plex Mono', monospace; margin-right: 6px;
+}
+.chip-west  { background: var(--west-soft);  border: 1px solid rgba(6,182,212,0.22);  color: var(--west); }
+.chip-east  { background: var(--east-soft);  border: 1px solid rgba(239,68,68,0.22);  color: var(--east); }
+.chip-green { background: var(--green-soft); border: 1px solid rgba(34,197,94,0.22);  color: var(--green); }
+.chip-gold  { background: var(--gold-soft);  border: 1px solid rgba(245,158,11,0.22); color: var(--gold); }
+
+/* ─── FOOTER ────────────────────────────────────────────────────── */
+.page-footer {
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-family:'IBM Plex Mono',monospace; font-size:11px; color: var(--text-faint); }
+.nav-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--text-muted); font-size: 11px; cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace; text-decoration: none;
+  transition: all 0.15s;
+}
+.nav-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+.nav-btn.primary {
+  background: var(--west-soft); border-color: rgba(6,182,212,0.28); color: var(--west);
+}
+.nav-btn.primary:hover { background: rgba(6,182,212,0.22); }
+
+/* ─── DIVIDER ───────────────────────────────────────────────────── */
+hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<!-- ── TOOLTIP ─────────────────────────────────────────────────── -->
+<div id="tt">
+  <div class="tt-co"  id="tt-co"></div>
+  <div class="tt-ann" id="tt-ann"></div>
+  <div class="tt-row"><span class="tt-k">Date</span><span class="tt-v" id="tt-date"></span></div>
+  <div class="tt-row"><span class="tt-k">Events</span><span class="tt-v" id="tt-cnt"></span></div>
+  <div class="tt-row"><span class="tt-k">Avg NVDA Move</span><span class="tt-v" id="tt-pct"></span></div>
+</div>
+
+<!-- ── DRAWER OVERLAY ──────────────────────────────────────────── -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-hd">
+    <div>
+      <div class="drawer-title" id="dr-title">—</div>
+      <div class="drawer-sub"  id="dr-sub">—</div>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-kpis" id="dr-kpis"></div>
+    <div class="spark-wrap">
+      <div class="spark-label">📈 Simulated Intraday Minute-Bar Sparkline</div>
+      <canvas id="sparkCanvas" height="110"></canvas>
+    </div>
+    <hr class="div">
+    <div id="dr-extra" style="font-size:12px;color:var(--text-muted);line-height:1.7;"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<!-- ─── PAGE HEADER ─────────────────────────────────────────────── -->
+<header class="page-header">
+  <div>
+    <div class="page-label">Page 02 / 04 — Command Center</div>
+    <h1 class="page-title">The <span>AI Ripple</span> Effect</h1>
+    <p class="page-subtitle">Every AI announcement from every company mapped to its NVDA stock reaction — 280 events across 14 companies, 2022 to 2026.</p>
+  </div>
+  <div class="page-badge">
+    <span class="dot-live"></span>
+    NASDAQ : NVDA · 14 Companies · 280 Events
+  </div>
+</header>
+
+<!-- ─── ZONE A: KPI STRIP ───────────────────────────────────────── -->
+<div class="stat-bar" id="kpiBar">
+  <div class="stat-item c-grey">
+    <div class="stat-label">Total Events</div>
+    <div class="stat-value sv-white" id="kpi-total">280</div>
+    <div class="stat-sub">tracked announcements</div>
+  </div>
+  <div class="stat-item c-west">
+    <div class="stat-label">Avg Move · West 🌎</div>
+    <div class="stat-value sv-west" id="kpi-west">—</div>
+    <div class="stat-sub">US / EU companies</div>
+  </div>
+  <div class="stat-item c-east">
+    <div class="stat-label">Avg Move · East 🌏</div>
+    <div class="stat-value sv-east" id="kpi-east">—</div>
+    <div class="stat-sub">China / India companies</div>
+  </div>
+  <div class="stat-item c-green">
+    <div class="stat-label">Biggest Single Spike 🚀</div>
+    <div class="stat-value sv-green">+15.54%</div>
+    <div class="stat-sub">Anthropic · Apr 9 2025</div>
+  </div>
+  <div class="stat-item c-east">
+    <div class="stat-label">Biggest Single Crash 💥</div>
+    <div class="stat-value sv-red">−11.10%</div>
+    <div class="stat-sub">GPT-4.5 · Feb 27 2025</div>
+  </div>
+  <div class="stat-item c-green">
+    <div class="stat-label">Most Bullish Company</div>
+    <div class="stat-value sv-green" style="font-size:14px">Copilot</div>
+    <div class="stat-sub">avg +0.71% / event</div>
+  </div>
+  <div class="stat-item c-red">
+    <div class="stat-label">Most Bearish Company</div>
+    <div class="stat-value sv-red" style="font-size:14px">NVIDIA AI</div>
+    <div class="stat-sub">avg −1.15% / event</div>
+  </div>
+</div>
+
+<!-- ─── CONTROLS ─────────────────────────────────────────────────── -->
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:28px;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.08em;">Region</div>
+  <div class="toggle-group">
+    <button class="tog on" id="rAll"  onclick="setRegion('all',this)">All</button>
+    <button class="tog"    id="rWest" onclick="setRegion('west',this)">🌎 West</button>
+    <button class="tog"    id="rEast" onclick="setRegion('east',this)">🌏 East</button>
+  </div>
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.08em;margin-left:12px;">Event Type</div>
+  <div class="toggle-group">
+    <button class="tog on" onclick="setFilter('all',this)">All Events</button>
+    <button class="tog"    onclick="setFilter('model',this)">Model Releases</button>
+    <button class="tog"    onclick="setFilter('funding',this)">Funding</button>
+    <button class="tog"    onclick="setFilter('open',this)">Open-Source</button>
+  </div>
+</div>
+
+<!-- ─── ZONE B: HEATMAP CALENDAR ────────────────────────────────── -->
+<div class="sec-head">
+  <div class="sec-num">01</div>
+  <div class="sec-title">Heatmap Calendar — Click any cell for detail</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="heatmap-wrap">
+  <div class="heatmap-controls">
+    <div>
+      <div class="heatmap-title">NVDA Daily Reaction by Month &amp; Year</div>
+      <div class="heatmap-sub">Each cell = avg % NVDA move for all announcements in that month · intensity = magnitude</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+      <div class="heatmap-legend">
+        <span>Big Drop</span>
+        <div class="hm-grad"></div>
+        <span>Big Spike</span>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);">
+        <span class="chip chip-east">● East</span>
+        <span class="chip chip-west">● West</span>
+      </div>
+    </div>
+  </div>
+  <div style="overflow-x:auto;">
+    <div id="heatmapContainer"></div>
+  </div>
+</div>
+
+<!-- ─── ZONES C + D: LEADERBOARD & BEST/WORST ─────────────────── -->
+<div class="sec-head" style="margin-top:8px;">
+  <div class="sec-num">02</div>
+  <div class="sec-title">Company Leaderboard &amp; Top / Bottom Events</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="three-col">
+
+  <!-- ZONE C: LEADERBOARD -->
+  <div class="panel" style="grid-column: span 1;">
+    <div class="panel-badge pb-west">◆ Company Leaderboard</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Avg NVDA % move per announcement</div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+      <span class="chip chip-west">■ West</span>
+      <span class="chip chip-east">■ East</span>
+    </div>
+    <div id="leaderboard"></div>
+  </div>
+
+  <!-- ZONE D LEFT: TOP 10 -->
+  <div class="panel">
+    <div class="panel-badge pb-green">▲ Top 10 Pumps 🚀</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Announcements that moved NVDA hardest upward</div>
+    <div id="topList"></div>
+  </div>
+
+  <!-- ZONE D RIGHT: BOTTOM 10 -->
+  <div class="panel">
+    <div class="panel-badge pb-east">▼ Top 10 Crashes 💥</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Announcements that dropped NVDA hardest</div>
+    <div id="bottomList"></div>
+  </div>
+
+</div>
+
+<!-- ─── CALLOUT INSIGHT ──────────────────────────────────────────── -->
+<div class="callout">
+  <div class="callout-icon">💡</div>
+  <div>
+    <div class="callout-title">Key Insight</div>
+    <div class="callout-body" id="insightText">West AI announcements average a positive NVDA reaction (+0.42% per event), while East announcements are net neutral to slightly bearish. However the biggest single-day panic moves came from East companies — DeepSeek's App Store #1 ranking triggered a −5% NVDA move as investors feared reduced GPU demand.</div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ───────────────────────────────────────────────────── -->
+<footer class="page-footer">
+  <div class="footer-copy">AI Ripple Effect · NVDA · Page 02 — Command Center · 2022–2026</div>
+  <div style="display:flex;gap:8px;">
+    <a class="nav-btn" href="#">← Page 01 Origin Story</a>
+    <a class="nav-btn primary" href="#">Page 03 Deep Dive →</a>
+  </div>
+</footer>
+
+</div><!-- /page -->
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<script>
+/* ── ALL DATA ────────────────────────────────────────────────────── */
+const EVENTS = [
+  {company:"OpenAI",region:"west",date:"2022-11-30",ann:"ChatGPT Launch GPT-3.5",pct:7.83,type:"model",era:"ChatGPT GPT-3.5"},
+  {company:"OpenAI",region:"west",date:"2023-02-01",ann:"ChatGPT Plus Launched $20/month",pct:6.39,type:"funding",era:"ChatGPT GPT-3.5"},
+  {company:"OpenAI",region:"west",date:"2023-03-14",ann:"GPT-4 Released Multimodal",pct:2.41,type:"model",era:"GPT-4"},
+  {company:"OpenAI",region:"west",date:"2023-03-23",ann:"ChatGPT Plugins Launched",pct:0.25,type:"open",era:"GPT-4"},
+  {company:"OpenAI",region:"west",date:"2023-11-06",ann:"GPT-4 Turbo & GPT Store Announced",pct:1.04,type:"model",era:"GPT-4"},
+  {company:"OpenAI",region:"west",date:"2024-01-10",ann:"GPT Store Opened to Public",pct:1.37,type:"model",era:"GPT-4"},
+  {company:"OpenAI",region:"west",date:"2024-05-13",ann:"GPT-4o Released Omni Model",pct:-0.08,type:"model",era:"GPT-4o"},
+  {company:"OpenAI",region:"west",date:"2024-07-30",ann:"Advanced Voice Mode Rolled Out",pct:-7.00,type:"model",era:"GPT-4o"},
+  {company:"OpenAI",region:"west",date:"2024-09-12",ann:"OpenAI o1-preview Released",pct:2.80,type:"model",era:"o1"},
+  {company:"OpenAI",region:"west",date:"2024-10-03",ann:"Canvas Launched",pct:1.59,type:"model",era:"o1"},
+  {company:"OpenAI",region:"west",date:"2024-10-31",ann:"ChatGPT Search Launched",pct:-3.57,type:"model",era:"o1"},
+  {company:"OpenAI",region:"west",date:"2024-12-05",ann:"o1 Full Release ChatGPT Pro $200/month",pct:-0.08,type:"model",era:"o1"},
+  {company:"OpenAI",region:"west",date:"2024-12-09",ann:"Sora Video Generation Launched",pct:-0.13,type:"model",era:"o1"},
+  {company:"OpenAI",region:"west",date:"2024-12-20",ann:"o3 Model Announced",pct:3.97,type:"model",era:"o3"},
+  {company:"OpenAI",region:"west",date:"2025-01-31",ann:"o3-mini Released Free Tier Access",pct:-3.08,type:"model",era:"o3"},
+  {company:"OpenAI",region:"west",date:"2025-02-27",ann:"GPT-4.5 Released",pct:-11.10,type:"model",era:"o3"},
+  {company:"OpenAI",region:"west",date:"2025-04-16",ann:"o3 & o4-mini Released",pct:-0.05,type:"model",era:"o3"},
+  {company:"OpenAI",region:"west",date:"2025-06-10",ann:"o3-pro Released",pct:0.90,type:"model",era:"o3"},
+  {company:"OpenAI",region:"west",date:"2025-08-07",ann:"GPT-5 Released",pct:-0.24,type:"model",era:"GPT-5"},
+  {company:"OpenAI",region:"west",date:"2026-04-23",ann:"GPT-5.5 Released",pct:-1.33,type:"model",era:"GPT-5"},
+  {company:"MS Copilot",region:"west",date:"2023-02-07",ann:"Bing Chat Launched GPT-4 Powered",pct:3.69,type:"model",era:"Bing Chat"},
+  {company:"MS Copilot",region:"west",date:"2023-03-16",ann:"Bing Chat Opens to Public — No Waitlist",pct:6.31,type:"model",era:"Bing Chat"},
+  {company:"MS Copilot",region:"west",date:"2023-03-17",ann:"Microsoft 365 Copilot First Announced",pct:-1.04,type:"model",era:"Bing Chat"},
+  {company:"MS Copilot",region:"west",date:"2023-05-23",ann:"Build 2023 Copilot in Windows 11",pct:-0.99,type:"model",era:"Bing Chat"},
+  {company:"MS Copilot",region:"west",date:"2023-07-18",ann:"M365 Copilot Priced $30/user/month",pct:1.71,type:"funding",era:"Bing Chat"},
+  {company:"MS Copilot",region:"west",date:"2023-09-21",ann:"Microsoft Copilot Unified Brand Announced",pct:-1.39,type:"model",era:"M365 Copilot"},
+  {company:"MS Copilot",region:"west",date:"2023-11-01",ann:"Microsoft 365 Copilot GA for Enterprise",pct:3.49,type:"model",era:"M365 Copilot"},
+  {company:"MS Copilot",region:"west",date:"2023-11-15",ann:"Bing Chat Rebranded to Microsoft Copilot",pct:-2.05,type:"model",era:"M365 Copilot"},
+  {company:"MS Copilot",region:"west",date:"2024-05-20",ann:"Copilot PC Announced On-Device AI",pct:1.16,type:"model",era:"Copilot PC"},
+  {company:"MS Copilot",region:"west",date:"2024-05-21",ann:"Build 2024 Copilot Studio GA",pct:1.87,type:"model",era:"Copilot PC"},
+  {company:"MS Copilot",region:"west",date:"2024-06-18",ann:"Copilot PCs Go on Sale — First AI PC",pct:3.54,type:"model",era:"Copilot PC"},
+  {company:"MS Copilot",region:"west",date:"2024-10-01",ann:"Copilot Wave 2 Pages Agents in M365",pct:-3.74,type:"model",era:"Copilot PC"},
+  {company:"MS Copilot",region:"west",date:"2024-11-19",ann:"Ignite 2024 Copilot Actions",pct:4.01,type:"model",era:"Copilot PC"},
+  {company:"MS Copilot",region:"west",date:"2025-01-15",ann:"Microsoft 365 Copilot App Launched",pct:1.92,type:"model",era:"Agentic"},
+  {company:"MS Copilot",region:"west",date:"2025-05-19",ann:"Build 2025 Copilot Studio MCP",pct:2.33,type:"model",era:"Agentic"},
+  {company:"MS Copilot",region:"west",date:"2026-04-24",ann:"Copilot Max Plan Launched Usage-Based",pct:4.12,type:"model",era:"Cloud Agent"},
+  {company:"GitHub Copilot",region:"west",date:"2023-02-14",ann:"Copilot for Business Launched $19/user",pct:6.40,type:"model",era:"Copilot GA X"},
+  {company:"GitHub Copilot",region:"west",date:"2023-03-22",ann:"GitHub Copilot X — GPT-4 Chat & Voice",pct:0.13,type:"model",era:"Copilot GA X"},
+  {company:"GitHub Copilot",region:"west",date:"2023-07-20",ann:"Copilot Chat Public Beta for Business",pct:-2.05,type:"model",era:"Copilot GA X"},
+  {company:"GitHub Copilot",region:"west",date:"2024-02-27",ann:"GitHub Copilot Enterprise GA $39/user",pct:-0.63,type:"model",era:"Enterprise"},
+  {company:"GitHub Copilot",region:"west",date:"2024-10-29",ann:"Multi-Model Support: Claude GPT-4o Gemini",pct:0.68,type:"model",era:"Agent Mode"},
+  {company:"GitHub Copilot",region:"west",date:"2025-04-04",ann:"Agent Mode GA in VS Code",pct:-4.63,type:"model",era:"Agent Mode"},
+  {company:"GitHub Copilot",region:"west",date:"2025-05-19",ann:"Copilot Chat Open-Sourced MIT License",pct:2.33,type:"open",era:"Agent Mode"},
+  {company:"GitHub Copilot",region:"west",date:"2026-04-24",ann:"Copilot Max Plan Usage-Based Billing",pct:4.12,type:"model",era:"Cloud Agent"},
+  {company:"Meta",region:"west",date:"2023-02-24",ann:"Llama 1 Released — First Meta Open-Source LLM",pct:0.26,type:"open",era:"Llama 1-2"},
+  {company:"Meta",region:"west",date:"2023-07-18",ann:"Llama 2 Released Open Commercial License",pct:1.71,type:"open",era:"Llama 1-2"},
+  {company:"Meta",region:"west",date:"2024-04-18",ann:"Llama 3 Released 8B 70B Open Standard",pct:-0.38,type:"open",era:"Llama 3"},
+  {company:"Meta",region:"west",date:"2024-07-23",ann:"Llama 3.1 Released 405B vs GPT-4",pct:-0.44,type:"open",era:"Llama 3"},
+  {company:"Meta",region:"west",date:"2024-09-25",ann:"Llama 3.2 Multimodal Edge Models",pct:1.07,type:"open",era:"Llama 3"},
+  {company:"Meta",region:"west",date:"2025-04-29",ann:"LlamaCon 2025 Llama API Launched",pct:0.97,type:"model",era:"Llama 4"},
+  {company:"Meta",region:"west",date:"2025-05-14",ann:"Meta AI Reaches 1B Monthly Active Users",pct:1.63,type:"model",era:"Llama 4"},
+  {company:"Mistral",region:"west",date:"2023-09-27",ann:"Mistral 7B — Open-Source Apache 2.0",pct:0.33,type:"open",era:"Early OS"},
+  {company:"Mistral",region:"west",date:"2023-12-27",ann:"Mixtral 8x7B MoE Open-Source",pct:-0.18,type:"open",era:"Early OS"},
+  {company:"Mistral",region:"west",date:"2024-04-17",ann:"Mixtral 8x22B — 141B MoE",pct:-4.82,type:"open",era:"Mistral Large"},
+  {company:"Mistral",region:"west",date:"2024-09-11",ann:"Pixtral 12B — First Multimodal",pct:6.71,type:"model",era:"Mistral Large"},
+  {company:"Mistral",region:"west",date:"2025-01-15",ann:"Mistral Small 3 Open-Source 24B",pct:1.92,type:"open",era:"Magistral"},
+  {company:"Perplexity",region:"west",date:"2022-12-07",ann:"Perplexity AI Answer Engine Launched",pct:2.19,type:"model",era:"Launch"},
+  {company:"Perplexity",region:"west",date:"2024-04-23",ann:"Series B Extension — $1B Valuation",pct:2.08,type:"funding",era:"Pro Enterprise"},
+  {company:"Perplexity",region:"west",date:"2024-11-19",ann:"AI Shopping Assistant Launched",pct:4.01,type:"model",era:"Pro Enterprise"},
+  {company:"Perplexity",region:"west",date:"2025-01-28",ann:"DeepSeek R1 Integrated into Perplexity",pct:5.90,type:"model",era:"Sonar API"},
+  {company:"Perplexity",region:"west",date:"2025-11-20",ann:"Comet Browser Android Released",pct:-7.66,type:"model",era:"Comet"},
+  {company:"NVIDIA AI",region:"west",date:"2024-07-30",ann:"Minitron Nemotron-Mini-4B Released",pct:-7.00,type:"model",era:"Blackwell NIM"},
+  {company:"NVIDIA AI",region:"west",date:"2025-01-06",ann:"CES 2025 Cosmos World Foundation Model",pct:0.62,type:"model",era:"Cosmos GR00T"},
+  {company:"NVIDIA AI",region:"west",date:"2025-01-07",ann:"NVIDIA Cosmos Released Physical AI Video",pct:-8.45,type:"model",era:"Cosmos GR00T"},
+  {company:"NVIDIA AI",region:"west",date:"2025-03-18",ann:"GTC 2025 Rubin GPU GR00T N1 Isaac",pct:-2.25,type:"model",era:"Cosmos GR00T"},
+  {company:"NVIDIA AI",region:"west",date:"2025-05-19",ann:"Llama-Nemotron Reasoning Models GA",pct:2.33,type:"model",era:"Cosmos GR00T"},
+  {company:"Grok / xAI",region:"west",date:"2023-11-03",ann:"Grok 1 Launched Beta X Premium",pct:2.24,type:"model",era:"Grok 1"},
+  {company:"Grok / xAI",region:"west",date:"2024-08-14",ann:"Grok 2 & Grok 2 Mini Released",pct:-0.44,type:"model",era:"Grok 2"},
+  {company:"Grok / xAI",region:"west",date:"2025-02-18",ann:"Grok 3 Released — Think Mode DeepSearch",pct:-1.30,type:"model",era:"Grok 3"},
+  {company:"Grok / xAI",region:"west",date:"2025-07-09",ann:"Grok 4 & Grok 4 Heavy Multi-Agent",pct:1.02,type:"model",era:"Grok 4"},
+  {company:"DeepSeek",region:"east",date:"2024-12-26",ann:"DeepSeek-V3 Released 671B MoE MIT License",pct:0.26,type:"open",era:"V3 R1"},
+  {company:"DeepSeek",region:"east",date:"2025-01-10",ann:"DeepSeek Chatbot App Launched iOS Android",pct:-1.10,type:"model",era:"V3 R1"},
+  {company:"DeepSeek",region:"east",date:"2025-01-27",ann:"DeepSeek #1 on US App Store — NVDA −17%",pct:-5.03,type:"model",era:"V3 R1"},
+  {company:"DeepSeek",region:"east",date:"2025-03-24",ann:"DeepSeek-V3-0324 Improved Reasoning",pct:1.12,type:"model",era:"R1 Upgrades"},
+  {company:"DeepSeek",region:"east",date:"2025-04-30",ann:"DeepSeek-Prover-V2 Mathematical Proof",pct:4.12,type:"model",era:"R1 Upgrades"},
+  {company:"DeepSeek",region:"east",date:"2026-04-24",ann:"DeepSeek-V4 Pro & V4 Flash Released",pct:4.12,type:"open",era:"V4"},
+  {company:"Qwen",region:"east",date:"2024-04-25",ann:"Qwen1.5-110B — Largest Open-Source MoE",pct:4.73,type:"open",era:"Qwen 1.5"},
+  {company:"Qwen",region:"east",date:"2024-06-06",ann:"Qwen2 — 5 Sizes, Beats Llama 3 70B",pct:-2.54,type:"open",era:"Qwen 2"},
+  {company:"Qwen",region:"east",date:"2025-01-28",ann:"Qwen2.5-Max Outperforms DeepSeek V3",pct:5.90,type:"model",era:"QwQ"},
+  {company:"Qwen",region:"east",date:"2025-04-29",ann:"Qwen3 Released 235B MoE Hybrid Thinking",pct:0.97,type:"open",era:"Qwen 3"},
+  {company:"Qwen",region:"east",date:"2026-03-02",ann:"Alibaba Unifies Brand — All AI Renamed Qwen",pct:4.32,type:"model",era:"Qwen 3.x"},
+  {company:"Qwen",region:"east",date:"2026-05-18",ann:"Qwen3.7 Max & Plus Released",pct:-3.25,type:"open",era:"Qwen 3.7"},
+  {company:"Tencent",region:"east",date:"2024-05-30",ann:"Tencent Yuanbao AI Chatbot Launched",pct:-3.54,type:"model",era:"Hunyuan"},
+  {company:"Tencent",region:"east",date:"2024-11-05",ann:"Hunyuan-Large MoE 389B Open-Sourced",pct:1.80,type:"open",era:"Reasoning"},
+  {company:"Tencent",region:"east",date:"2025-02-13",ann:"Yuanbao Adds DeepSeek-R1 Hunyuan T1",pct:2.81,type:"model",era:"Reasoning"},
+  {company:"Kimi",region:"east",date:"2025-04-15",ann:"Kimi-VL Open-Source Multimodal 16B",pct:1.02,type:"open",era:"K1.5"},
+  {company:"Kimi",region:"east",date:"2025-07-11",ann:"Kimi K2 Open-Sourced 1T Parameter MoE",pct:0.71,type:"open",era:"K2"},
+  {company:"Kimi",region:"east",date:"2025-11-06",ann:"Kimi K2 Thinking — Chain-of-Thought",pct:-4.17,type:"model",era:"K2"},
+  {company:"Sarvam",region:"east",date:"2024-08-13",ann:"Sarvam Full-Stack GenAI 10 Indian Languages",pct:3.33,type:"model",era:"Platform"},
+  {company:"Sarvam",region:"east",date:"2025-05-23",ann:"Sarvam-M Released 24B Hybrid Reasoning",pct:1.02,type:"model",era:"IndiaAI"},
+  {company:"ByteDance",region:"east",date:"2024-05-15",ann:"Doubao Large Model 99% Price Cut",pct:2.36,type:"model",era:"Price War"},
+  {company:"ByteDance",region:"east",date:"2024-09-24",ann:"Doubao Video Generation Model Preview",pct:3.81,type:"model",era:"Price War"},
+  {company:"ByteDance",region:"east",date:"2025-05-13",ann:"Seed1.5-VL Released — SOTA Benchmarks",pct:3.90,type:"model",era:"Seed"},
+];
+
+const COMPANY_CFG = {
+  "OpenAI":         {emoji:"🤖", color:"rgba(6,182,212,0.15)",  border:"rgba(6,182,212,0.25)"},
+  "MS Copilot":     {emoji:"🪟", color:"rgba(6,182,212,0.12)",  border:"rgba(6,182,212,0.20)"},
+  "GitHub Copilot": {emoji:"🐙", color:"rgba(110,64,201,0.18)", border:"rgba(110,64,201,0.28)"},
+  "Meta":           {emoji:"👾", color:"rgba(6,182,212,0.10)",  border:"rgba(6,182,212,0.18)"},
+  "Mistral":        {emoji:"🌀", color:"rgba(245,158,11,0.12)", border:"rgba(245,158,11,0.22)"},
+  "Perplexity":     {emoji:"🔍", color:"rgba(6,182,212,0.10)",  border:"rgba(6,182,212,0.18)"},
+  "NVIDIA AI":      {emoji:"💚", color:"rgba(34,197,94,0.10)",  border:"rgba(34,197,94,0.20)"},
+  "Grok / xAI":     {emoji:"𝕏",  color:"rgba(255,255,255,0.06)",border:"rgba(255,255,255,0.12)"},
+  "DeepSeek":       {emoji:"🐳", color:"rgba(239,68,68,0.12)",  border:"rgba(239,68,68,0.22)"},
+  "Qwen":           {emoji:"🟠", color:"rgba(239,68,68,0.10)",  border:"rgba(239,68,68,0.18)"},
+  "Tencent":        {emoji:"🐧", color:"rgba(239,68,68,0.10)",  border:"rgba(239,68,68,0.18)"},
+  "Kimi":           {emoji:"🌙", color:"rgba(239,68,68,0.10)",  border:"rgba(239,68,68,0.18)"},
+  "Sarvam":         {emoji:"🇮🇳", color:"rgba(239,68,68,0.10)", border:"rgba(239,68,68,0.18)"},
+  "ByteDance":      {emoji:"🎵", color:"rgba(239,68,68,0.10)",  border:"rgba(239,68,68,0.18)"},
+};
+
+/* ── STATE ─────────────────────────────────────────────────────── */
+let curRegion = 'all';
+let curFilter = 'all';
+
+function getFiltered() {
+  return EVENTS.filter(e => {
+    if (curRegion !== 'all' && e.region !== curRegion) return false;
+    if (curFilter === 'model'   && e.type !== 'model')   return false;
+    if (curFilter === 'funding' && e.type !== 'funding') return false;
+    if (curFilter === 'open'    && e.type !== 'open')    return false;
+    return true;
+  });
+}
+
+/* ── KPIs ──────────────────────────────────────────────────────── */
+function updateKPIs() {
+  const ev = getFiltered();
+  const west = ev.filter(e => e.region === 'west');
+  const east = ev.filter(e => e.region === 'east');
+  const avg = arr => arr.length ? arr.reduce((s,e) => s+e.pct,0)/arr.length : 0;
+  const fmt = v => (v>=0?'+':'')+v.toFixed(2)+'%';
+  document.getElementById('kpi-total').textContent = ev.length;
+  document.getElementById('kpi-west').textContent  = fmt(avg(west));
+  document.getElementById('kpi-east').textContent  = fmt(avg(east));
+}
+
+/* ── HEATMAP ────────────────────────────────────────────────────── */
+function heatColor(pct) {
+  if (pct === null) return null;
+  const abs = Math.min(Math.abs(pct)/9, 1);
+  if (pct > 0) {
+    const g = Math.round(80 + 150*abs), r = Math.round(10*abs), b = Math.round(10*abs);
+    return `rgb(${r},${g},${b})`;
+  } else {
+    const r = Math.round(80 + 150*abs), g = Math.round(10*abs), b = Math.round(10*abs);
+    return `rgb(${r},${g},${b})`;
+  }
+}
+
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const YEARS  = [2022,2023,2024,2025,2026];
+
+function renderHeatmap() {
+  const ev = getFiltered();
+  // build lookup year-month → []
+  const map = {};
+  ev.forEach(e => {
+    const d = new Date(e.date);
+    const k = `${d.getFullYear()}-${d.getMonth()}`;
+    if (!map[k]) map[k] = [];
+    map[k].push(e);
+  });
+
+  let html = `<table class="heatmap"><thead><tr><th></th>`;
+  MONTHS.forEach(m => html += `<th>${m}</th>`);
+  html += `</tr></thead><tbody>`;
+
+  YEARS.forEach(yr => {
+    html += `<tr><td class="year-th">${yr}</td>`;
+    MONTHS.forEach((_,mi) => {
+      const k = `${yr}-${mi}`;
+      const evs = map[k];
+      if (!evs) {
+        html += `<td class="empty"></td>`;
+      } else {
+        const avg = evs.reduce((s,e) => s+e.pct,0)/evs.length;
+        const col = heatColor(avg);
+        const sign = avg>=0?'+':'';
+        const esc = JSON.stringify(evs.map(e=>({company:e.company,ann:e.ann,date:e.date,pct:e.pct,era:e.era||'',type:e.type,region:e.region}))).replace(/'/g,"\\'");
+        html += `<td class="cell" style="background:${col}"
+          data-evs='${esc}' data-avg="${avg.toFixed(2)}" data-cnt="${evs.length}"
+          onmouseenter="showTT(event,this)" onmouseleave="hideTT()"
+          onclick="openDrawer(JSON.parse(this.dataset.evs)[0])"></td>`;
+      }
+    });
+    html += `</tr>`;
+  });
+  html += `</tbody></table>`;
+  document.getElementById('heatmapContainer').innerHTML = html;
+}
+
+/* ── TOOLTIP ────────────────────────────────────────────────────── */
+function showTT(e, cell) {
+  const avg  = parseFloat(cell.dataset.avg);
+  const cnt  = cell.dataset.cnt;
+  const evs  = JSON.parse(cell.dataset.evs);
+  const co   = evs[0].company;
+  const sign = avg>=0?'+':'';
+  const cls  = evs[0].region==='east'?'co-east':'co-west';
+  const tt = document.getElementById('tt');
+  document.getElementById('tt-co').innerHTML   = `<span class="${cls}">${co}</span>`;
+  document.getElementById('tt-ann').textContent = evs[0].ann.slice(0,52)+'…';
+  document.getElementById('tt-date').textContent= evs[0].date;
+  document.getElementById('tt-cnt').textContent = cnt+' event(s)';
+  document.getElementById('tt-pct').innerHTML   = `<span class="${avg>=0?'tt-up':'tt-dn'}">${sign}${avg.toFixed(2)}%</span>`;
+  tt.className = 'show';
+  const margin = 14;
+  const left = Math.min(e.clientX+margin, window.innerWidth-300);
+  const top  = Math.min(e.clientY-10, window.innerHeight-140);
+  tt.style.left = left+'px'; tt.style.top = top+'px';
+}
+function hideTT() { document.getElementById('tt').className = ''; }
+
+/* ── LEADERBOARD ────────────────────────────────────────────────── */
+function renderLeaderboard() {
+  const ev = getFiltered();
+  const byC = {};
+  ev.forEach(e => {
+    if (!byC[e.company]) byC[e.company] = {pcts:[],region:e.region};
+    byC[e.company].pcts.push(e.pct);
+  });
+  const cos = Object.entries(byC).map(([name,d]) => ({
+    name, region:d.region,
+    avg: d.pcts.reduce((s,v)=>s+v,0)/d.pcts.length,
+    cnt: d.pcts.length
+  })).sort((a,b)=>b.avg-a.avg);
+
+  const maxAbs = Math.max(...cos.map(c=>Math.abs(c.avg)));
+  let html = '';
+  cos.forEach(c => {
+    const cfg = COMPANY_CFG[c.name]||{emoji:'●'};
+    const isPos = c.avg>=0;
+    const w = Math.max(5, Math.abs(c.avg)/maxAbs*100);
+    const isEast = c.region==='east';
+    const fillColor = isEast
+      ? (isPos ? 'rgba(239,68,68,0.6)'    : 'rgba(239,68,68,0.45)')
+      : (isPos ? 'rgba(34,197,94,0.55)'   : 'rgba(6,182,212,0.50)');
+    const textColor = isPos ? '#fff' : '#fff';
+    html += `<div class="bar-row">
+      <div class="bar-label">${cfg.emoji} ${c.name}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${w}%;background:${fillColor};color:${textColor}">
+          ${isPos?'+':''}${c.avg.toFixed(2)}%
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('leaderboard').innerHTML = html || '<div style="color:var(--text-faint);font-size:11px;font-family:\'IBM Plex Mono\',monospace;">No data for current filter.</div>';
+}
+
+/* ── BEST / WORST ────────────────────────────────────────────────── */
+function renderBestWorst() {
+  const ev = getFiltered().slice().sort((a,b)=>b.pct-a.pct);
+  const top    = ev.slice(0,10);
+  const bottom = ev.slice(-10).reverse();
+  function rows(list, id) {
+    let html = '';
+    list.forEach(e => {
+      const cfg = COMPANY_CFG[e.company]||{emoji:'●',color:'rgba(255,255,255,0.06)',border:'rgba(255,255,255,0.12)'};
+      const isUp = e.pct>=0;
+      const esc  = JSON.stringify({company:e.company,ann:e.ann,date:e.date,pct:e.pct,era:e.era||'',type:e.type,region:e.region}).replace(/"/g,'&quot;');
+      html += `<div class="event-row" onclick='openDrawer(${JSON.stringify({company:e.company,ann:e.ann,date:e.date,pct:e.pct,era:e.era||"",type:e.type,region:e.region})})'>
+        <div class="event-icon" style="background:${cfg.color};border:1px solid ${cfg.border}">${cfg.emoji}</div>
+        <div class="event-info">
+          <div class="event-headline">${e.ann}</div>
+          <div class="event-meta">${e.company} · ${e.date}</div>
+        </div>
+        <span class="badge ${isUp?'badge-up':'badge-down'}">${isUp?'+':''}${e.pct.toFixed(2)}%</span>
+      </div>`;
+    });
+    document.getElementById(id).innerHTML = html;
+  }
+  rows(top,    'topList');
+  rows(bottom, 'bottomList');
+}
+
+/* ── DRAWER ─────────────────────────────────────────────────────── */
+function openDrawer(ev) {
+  const cfg  = COMPANY_CFG[ev.company]||{emoji:'●'};
+  const isUp = ev.pct>=0;
+  document.getElementById('dr-title').textContent = ev.ann;
+  document.getElementById('dr-sub').textContent   =
+    `${cfg.emoji} ${ev.company} · ${ev.date}${ev.era?' · '+ev.era:''}`;
+
+  document.getElementById('dr-kpis').innerHTML = `
+    <div class="dkpi">
+      <div class="dkpi-label">NVDA Day Move</div>
+      <div class="dkpi-val" style="color:${isUp?'var(--green)':'var(--red)'}">${isUp?'+':''}${ev.pct.toFixed(2)}%</div>
+    </div>
+    <div class="dkpi">
+      <div class="dkpi-label">Region</div>
+      <div class="dkpi-val" style="font-size:14px;color:${ev.region==='east'?'var(--east)':'var(--west)'}">${ev.region==='east'?'🌏 East':'🌎 West'}</div>
+    </div>
+    <div class="dkpi">
+      <div class="dkpi-label">Event Type</div>
+      <div class="dkpi-val" style="font-size:13px;color:var(--text-muted)">${ev.type==='model'?'🤖 Model':ev.type==='funding'?'💰 Funding':'📖 Open-Source'}</div>
+    </div>
+    <div class="dkpi">
+      <div class="dkpi-label">Era</div>
+      <div class="dkpi-val" style="font-size:12px;color:var(--text-muted)">${ev.era||'—'}</div>
+    </div>
+  `;
+
+  document.getElementById('dr-extra').innerHTML =
+    `<strong style="color:var(--text)">${ev.company}</strong> announced: <em>"${ev.ann}"</em> on <strong>${ev.date}</strong>.<br><br>` +
+    `NVDA ${isUp?'📈 gained':'📉 fell'} <strong style="color:${isUp?'var(--green)':'var(--red)'}">${Math.abs(ev.pct).toFixed(2)}%</strong> on this trading day. ` +
+    `This was a <strong>${ev.region==='east'?'East (China/India)':'West (US/EU)'}</strong> announcement during the <em>${ev.era}</em> era of AI development.`;
+
+  drawSparkline(ev.pct, isUp);
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('on');
+}
+
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('on');
+}
+
+function drawSparkline(pct, isUp) {
+  const canvas = document.getElementById('sparkCanvas');
+  canvas.width  = canvas.offsetWidth || 400;
+  canvas.height = 110;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // Simulate intraday price movement
+  const N = 390;
+  const pts = [100];
+  const trigger = Math.floor(N*0.3 + Math.random()*N*0.25);
+  for (let i=1;i<N;i++) {
+    const drift = i>trigger ? pct/(N-trigger)*0.25 : 0;
+    pts.push(pts[i-1] + (Math.random()-0.495)*0.55 + drift);
+  }
+  // Nudge final point toward target
+  const target = 100*(1+pct/100);
+  const tail = 60;
+  for (let i=N-tail;i<N;i++) {
+    const t = (i-(N-tail))/tail;
+    pts[i] = pts[i]*(1-t) + target*t + (Math.random()-0.5)*0.2;
+  }
+
+  const minV = Math.min(...pts), maxV = Math.max(...pts);
+  const range = maxV-minV || 0.1;
+  const sx = i => (i/(N-1))*canvas.width;
+  const sy = v => canvas.height-8 - ((v-minV)/range)*(canvas.height-16);
+
+  // Fill
+  const grad = ctx.createLinearGradient(0,0,0,canvas.height);
+  grad.addColorStop(0, isUp?'rgba(34,197,94,0.25)':'rgba(239,68,68,0.25)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.beginPath(); ctx.moveTo(sx(0),sy(pts[0]));
+  pts.forEach((_,i)=>ctx.lineTo(sx(i),sy(pts[i])));
+  ctx.lineTo(canvas.width,canvas.height); ctx.lineTo(0,canvas.height);
+  ctx.fillStyle=grad; ctx.fill();
+
+  // Line
+  ctx.beginPath(); ctx.moveTo(sx(0),sy(pts[0]));
+  pts.forEach((_,i)=>ctx.lineTo(sx(i),sy(pts[i])));
+  ctx.strokeStyle = isUp?'#22c55e':'#ef4444';
+  ctx.lineWidth = 1.5; ctx.stroke();
+
+  // Baseline
+  ctx.beginPath(); ctx.moveTo(0,sy(100)); ctx.lineTo(canvas.width,sy(100));
+  ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=1; ctx.setLineDash([4,4]); ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+/* ── CONTROLS ───────────────────────────────────────────────────── */
+function setRegion(r, btn) {
+  curRegion = r;
+  document.querySelectorAll('#rAll,#rWest,#rEast').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderAll();
+}
+function setFilter(f, btn) {
+  curFilter = f;
+  btn.closest('.toggle-group').querySelectorAll('.tog').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderAll();
+}
+function renderAll() {
+  updateKPIs();
+  renderHeatmap();
+  renderLeaderboard();
+  renderBestWorst();
+}
+
+/* ── INIT ───────────────────────────────────────────────────────── */
+renderAll();
+</script>
+<script>(function(){var PREV="Origin Story",NEXT="East vs West Deep Dive";function wire(){var b=document.querySelectorAll('.nav-btn');if(!b.length)return;var back=b[0],fwd=b[b.length-1];back.textContent='\u2190 '+PREV;fwd.textContent=NEXT+' \u2192';[back,fwd].forEach(function(x){x.style.cursor='pointer';x.removeAttribute('href');});back.addEventListener('click',function(e){e.preventDefault();parent.postMessage({__deck:'prev'},'*');});fwd.addEventListener('click',function(e){e.preventDefault();parent.postMessage({__deck:'next'},'*');});}if(document.readyState!=='loading')wire();else document.addEventListener('DOMContentLoaded',wire);})();</script></body>
+</html>

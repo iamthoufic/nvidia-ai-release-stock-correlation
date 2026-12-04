@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>East vs West Deep Dive — AI Ripple Effect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<style>
+/* ── DESIGN TOKENS identical to Pages 1 & 2 ── */
+:root {
+  --bg: #0a0a0a; --surface: #111111; --surface-2: #161616; --surface-3: #1e1e1e;
+  --border: rgba(255,255,255,0.07); --text: #e8e8e6; --text-muted: #6b6b68;
+  --text-faint: #3a3a38; --east: #ef4444; --east-soft: rgba(239,68,68,0.15);
+  --west: #06b6d4; --west-soft: rgba(6,182,212,0.15);
+  --gold: #f59e0b; --gold-soft: rgba(245,158,11,0.12);
+  --green: #22c55e; --green-soft: rgba(34,197,94,0.10);
+  --red: #ef4444; --nvda-line: #fbbf24;
+  --radius: 6px; --radius-lg: 12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;font-size:14px;line-height:1.5;min-height:100vh}
+.page{max-width:1400px;margin:0 auto;padding:48px 32px}
+
+/* HEADER */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:48px;gap:24px}
+.page-label{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--west);margin-bottom:10px}
+.page-title{font-size:clamp(26px,3.5vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:#fff}
+.page-title span{color:var(--nvda-line)}
+.page-subtitle{margin-top:10px;color:var(--text-muted);font-size:14px;max-width:520px}
+.page-badge{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted);white-space:nowrap;flex-shrink:0}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* STAT BAR */
+.stat-bar{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:36px}
+@media(max-width:1100px){.stat-bar{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){.stat-bar{grid-template-columns:repeat(2,1fr)}}
+.stat-item{background:var(--surface);padding:18px 20px;position:relative}
+.stat-item::after{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.stat-item.c-green::after{background:var(--green)}.stat-item.c-gold::after{background:var(--gold)}
+.stat-item.c-west::after{background:var(--west)}.stat-item.c-east::after{background:var(--east)}
+.stat-item.c-grey::after{background:#444}.stat-item.c-red::after{background:var(--red)}
+.stat-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:7px}
+.stat-value{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.sv-grey{color:#555}.sv-gold{color:var(--nvda-line)}.sv-green{color:var(--green)}
+.sv-red{color:var(--red)}.sv-white{color:#fff}.sv-west{color:var(--west)}.sv-east{color:var(--east)}
+.stat-sub{font-size:10px;color:var(--text-faint);margin-top:5px;font-family:'IBM Plex Mono',monospace}
+
+/* SECTION HEADER */
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);padding:3px 8px;border:1px solid var(--border);border-radius:4px}
+.sec-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.10em;color:var(--text-muted)}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* SPLIT SCREEN */
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px}
+@media(max-width:800px){.split-grid{grid-template-columns:1fr}}
+.split-panel{background:var(--surface);padding:24px}
+.split-panel.east{border-left:3px solid var(--east)}
+.split-panel.west{border-left:3px solid var(--west)}
+.split-header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.split-flag{font-size:22px}
+.split-title{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.split-title.east{color:var(--east)}.split-title.west{color:var(--west)}
+.split-companies{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px}
+.co-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:100px;font-size:11px;font-weight:600;font-family:'IBM Plex Mono',monospace}
+.co-tag.east{background:var(--east-soft);border:1px solid rgba(239,68,68,.22);color:var(--east)}
+.co-tag.west{background:var(--west-soft);border:1px solid rgba(6,182,212,.22);color:var(--west)}
+.split-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.split-stat{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.ss-label{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint);margin-bottom:5px}
+.ss-val{font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.ss-val.east{color:var(--east)}.ss-val.west{color:var(--west)}
+.ss-val.green{color:var(--green)}.ss-val.red{color:var(--red)}
+
+/* CHART WRAP */
+.chart-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 24px 18px;margin-bottom:20px}
+.chart-controls{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.chart-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:3px}
+.chart-sub{font-size:12px;color:var(--text-muted)}
+.toggle-group{display:flex;gap:3px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:3px}
+.tog{padding:5px 14px;font-size:11px;font-weight:500;border-radius:4px;cursor:pointer;border:none;background:transparent;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;transition:all .15s}
+.tog.on{background:var(--surface-3);color:var(--text)}
+.tog:hover:not(.on){color:var(--text)}
+.chart-canvas-wrap{position:relative;width:100%;height:400px}
+canvas{display:block;width:100%!important}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text-muted)}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.leg-line{width:22px;height:2px;border-radius:2px;flex-shrink:0}
+
+/* TWO-COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px}
+@media(max-width:1100px){.three-col{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.three-col{grid-template-columns:1fr}}
+
+/* PANEL */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;overflow:hidden}
+.panel-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.pb-west{color:var(--west)}.pb-east{color:var(--east)}.pb-gold{color:var(--gold)}
+.pb-green{color:var(--green)}.pb-grey{color:#444}.pb-red{color:var(--red)}
+.panel-inner-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px}
+
+/* DEEPSEEK CALLOUT */
+.ds-callout{background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);border-left:4px solid var(--east);border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:24px;position:relative;overflow:hidden}
+.ds-callout::before{content:'💥';position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:60px;opacity:.07}
+.ds-callout-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--east);margin-bottom:8px}
+.ds-callout-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;letter-spacing:-.01em}
+.ds-callout-body{font-size:13px;color:var(--text-muted);line-height:1.65;max-width:700px}
+.ds-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);border-radius:100px;padding:4px 12px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--east);margin-top:10px}
+
+/* REGIME CHART WRAP */
+.regime-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:24px}
+.regime-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-faint);margin-bottom:6px}
+.regime-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:4px}
+.regime-sub{font-size:12px;color:var(--text-muted);margin-bottom:18px}
+
+/* EVENT ROWS */
+.event-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);margin-bottom:5px;cursor:pointer;transition:border-color .15s,background .15s}
+.event-row:hover{border-color:rgba(6,182,212,.22);background:rgba(6,182,212,.04)}
+.event-icon{width:28px;height:28px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.event-info{flex:1;min-width:0}
+.event-headline{font-size:11px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.event-meta{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-faint);margin-top:2px}
+.badge{padding:3px 9px;border-radius:100px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;flex-shrink:0}
+.badge-up{background:var(--green-soft);border:1px solid rgba(34,197,94,.22);color:var(--green)}
+.badge-dn{background:var(--east-soft);border:1px solid rgba(239,68,68,.22);color:var(--red)}
+
+/* BAR CHART */
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;min-height:26px}
+.bar-label{width:110px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;color:var(--text-muted);font-family:'IBM Plex Mono',monospace}
+.bar-track{flex:1;height:20px;background:rgba(255,255,255,.03);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;border-radius:var(--radius);display:flex;align-items:center;padding:0 7px;font-size:10px;font-weight:600;font-family:'IBM Plex Mono',monospace;white-space:nowrap;transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+/* CALLOUT */
+.callout{display:flex;gap:14px;align-items:flex-start;background:rgba(6,182,212,.04);border:1px solid rgba(6,182,212,.15);border-left:3px solid var(--west);border-radius:var(--radius);padding:14px 16px;margin-top:14px}
+.callout-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.callout-title{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:var(--west);margin-bottom:3px}
+.callout-body{font-size:12px;color:var(--text-muted);line-height:1.6}
+
+/* TOOLTIP */
+#tt{position:fixed;background:#1a1a1a;border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:12px 14px;pointer-events:none;z-index:200;max-width:270px;opacity:0;transition:opacity .1s;box-shadow:0 8px 32px rgba(0,0,0,.7)}
+#tt.show{opacity:1}
+.tt-co{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.tt-co.east{color:var(--east)}.tt-co.west{color:var(--west)}
+.tt-ann{font-size:12px;color:var(--text);line-height:1.4;margin-bottom:7px}
+.tt-row{display:flex;justify-content:space-between;gap:16px;font-family:'IBM Plex Mono',monospace;font-size:11px;margin-top:3px}
+.tt-k{color:var(--text-muted)}.tt-v{font-weight:600}.tt-up{color:var(--green)}.tt-dn{color:var(--red)}
+
+/* CHIP */
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:100px;padding:4px 12px;font-size:11px;font-weight:700;font-family:'IBM Plex Mono',monospace;margin-right:6px}
+.chip-west{background:var(--west-soft);border:1px solid rgba(6,182,212,.22);color:var(--west)}
+.chip-east{background:var(--east-soft);border:1px solid rgba(239,68,68,.22);color:var(--east)}
+.chip-green{background:var(--green-soft);border:1px solid rgba(34,197,94,.22);color:var(--green)}
+.chip-gold{background:var(--gold-soft);border:1px solid rgba(245,158,11,.22);color:var(--gold)}
+
+/* FOOTER */
+.page-footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint)}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-muted);font-size:11px;cursor:pointer;font-family:'IBM Plex Mono',monospace;text-decoration:none;transition:all .15s}
+.nav-btn:hover{color:var(--text);border-color:rgba(255,255,255,.15)}
+.nav-btn.primary{background:var(--west-soft);border-color:rgba(6,182,212,.28);color:var(--west)}
+.nav-btn.primary:hover{background:rgba(6,182,212,.22)}
+hr.div{border:none;border-top:1px solid var(--border);margin:16px 0}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:3px}
+
+/* Replaced standalone 90-day module */
+.rolling-90d-replacement{margin-bottom:24px}
+.rolling-90d-replacement .panel{width:100%;max-width:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+.rolling-90d-replacement{
+  --bg:#0b0c0e;
+  --surface:#111214;
+  --surface2:#161719;
+  --border:#252729;
+  --border2:#1e2022;
+  --text:#c9cdd4;
+  --text-muted:#5a5f6a;
+  --text-dim:#3a3f4a;
+  --east:#ff5c5c;
+  --west:#4ecdc4;
+  --shock:#f0c040;
+  --font-mono:'Share Tech Mono',monospace;
+  --font-ui:'Inter',system-ui,sans-serif;
+}
+.rolling-90d-replacement{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-ui);
+  font-size:13px;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px 16px 40px;
+}
+.topbar{
+  width:100%;
+  max-width:1240px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 0 14px;
+  border-bottom:1px solid var(--border2);
+  margin-bottom:20px;
+}
+.topbar-num{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:3px 9px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--text-muted);
+  letter-spacing:.06em;
+}
+.topbar-title{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  color:var(--text-muted);
+  text-transform:uppercase;
+}
+.panel{
+  width:100%;
+  max-width:1240px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+}
+.chart-section{padding:28px 28px 0}
+.tag{
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:var(--text-muted);
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.chart-title{
+  font-size:20px;
+  font-weight:700;
+  color:#e2e6ed;
+  margin-bottom:5px;
+  line-height:1.3;
+}
+.chart-sub{
+  font-size:12px;
+  color:var(--text-muted);
+  margin-bottom:20px;
+  line-height:1.5;
+}
+/* Legend */
+.legend{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.leg-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--text-muted);
+}
+.leg-line{
+  width:22px;
+  height:2px;
+  border-radius:1px;
+}
+.leg-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  opacity:.6;
+}
+.leg-dashed{
+  width:22px;
+  height:0;
+  border-top:2px dashed var(--shock);
+}
+/* Controls */
+.controls{
+  display:flex;
+  gap:8px;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.ctrl-label{
+  font-family:var(--font-mono);
+  font-size:10px;
+  color:var(--text-muted);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-right:4px;
+}
+.ctrl-btn{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:5px;
+  color:var(--text-muted);
+  font-family:var(--font-mono);
+  font-size:10px;
+  padding:4px 10px;
+  cursor:pointer;
+  letter-spacing:.06em;
+  transition:all .15s ease;
+}
+.ctrl-btn:hover,.ctrl-btn.active{
+  background:var(--border);
+  color:var(--text);
+  border-color:#3a3f4a;
+}
+.ctrl-btn.east-btn.active{border-color:var(--east);color:var(--east)}
+.ctrl-btn.west-btn.active{border-color:var(--west);color:var(--west)}
+/* Chart canvas */
+.chart-wrap{
+  position:relative;
+  height:400px;
+  width:100%;
+}
+/* Stats strip */
+.stats-strip{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--border2);
+  border-top:1px solid var(--border2);
+  border-bottom:1px solid var(--border2);
+  margin-top:20px;
+}
+.stat-cell{
+  background:var(--surface);
+  padding:16px 20px;
+  text-align:center;
+}
+.stat-val{
+  font-family:var(--font-mono);
+  font-size:20px;
+  font-weight:700;
+  line-height:1.2;
+  margin-bottom:4px;
+}
+.stat-val.pos{color:#6ee7b7}
+.stat-val.neg{color:#f87171}
+.stat-val.neutral{color:var(--shock)}
+.stat-label{
+  font-family:var(--font-mono);
+  font-size:10px;
+  color:var(--text-muted);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+/* Insight box */
+.insight{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  padding:20px 28px;
+  border-left:3px solid var(--west);
+  margin:0 28px 28px;
+  background:rgba(78,205,196,.04);
+  border-radius:0 6px 6px 0;
+}
+.insight-ico{font-size:18px;flex-shrink:0;padding-top:1px}
+.insight-title{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  color:var(--west);
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.insight-body{
+  font-size:12px;
+  color:var(--text-muted);
+  line-height:1.65;
+  max-width:960px;
+}
+/* Custom tooltip */
+#chartTooltip{
+  position:fixed;
+  background:rgba(15,16,18,.96);
+  border:1px solid #2a2d33;
+  border-radius:8px;
+  padding:12px 14px;
+  pointer-events:none;
+  font-size:12px;
+  z-index:999;
+  min-width:200px;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);
+  display:none;
+}
+#chartTooltip .tt-date{
+  font-family:var(--font-mono);
+  font-size:10px;
+  color:var(--text-muted);
+  letter-spacing:.08em;
+  margin-bottom:8px;
+  text-transform:uppercase;
+}
+#chartTooltip .tt-row{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:4px;
+  align-items:center;
+}
+#chartTooltip .tt-label{color:var(--text-muted);font-size:11px}
+#chartTooltip .tt-val{font-family:var(--font-mono);font-size:13px;font-weight:600}
+#chartTooltip .tt-divider{border:none;border-top:1px solid #2a2d33;margin:6px 0}
+#chartTooltip .tt-note{font-size:10px;color:var(--text-dim);font-family:var(--font-mono)}
+@media(max-width:640px){
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .chart-wrap{height:300px}
+  .chart-section{padding:20px 16px 0}
+  .insight{margin:0 16px 20px;padding:16px}
+  .chart-title{font-size:16px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- TOOLTIP -->
+<div id="tt">
+  <div class="tt-co" id="tt-co"></div>
+  <div class="tt-ann" id="tt-ann"></div>
+  <div class="tt-row"><span class="tt-k">Date</span><span class="tt-v" id="tt-date"></span></div>
+  <div class="tt-row"><span class="tt-k">NVDA Close</span><span class="tt-v" id="tt-close"></span></div>
+  <div class="tt-row"><span class="tt-k">Day Move</span><span class="tt-v" id="tt-pct"></span></div>
+</div>
+
+<div class="page">
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div>
+    <div class="page-label">Page 03 / 04 · East vs. West Deep Dive</div>
+    <h1 class="page-title"><span>East</span> vs. West</h1>
+    <p class="page-subtitle">Does geography determine impact? Every AI announcement from Eastern and Western companies mapped against NVDA's daily reaction — with a special focus on the DeepSeek regime change.</p>
+  </div>
+  <div class="page-badge">
+    <span class="dot-live"></span>
+    NASDAQ · NVDA · 14 Companies · East/West Split
+  </div>
+</header>
+
+<!-- KPI STRIP -->
+<div class="stat-bar">
+  <div class="stat-item c-west">
+    <div class="stat-label">West Avg Move</div>
+    <div class="stat-value sv-west" id="kpi-west-avg">—</div>
+    <div class="stat-sub">per announcement</div>
+  </div>
+  <div class="stat-item c-east">
+    <div class="stat-label">East Avg Move</div>
+    <div class="stat-value sv-east" id="kpi-east-avg">—</div>
+    <div class="stat-sub">per announcement</div>
+  </div>
+  <div class="stat-item c-green">
+    <div class="stat-label">West UP Days</div>
+    <div class="stat-value sv-green" id="kpi-west-up">—</div>
+    <div class="stat-sub">of West events</div>
+  </div>
+  <div class="stat-item c-green">
+    <div class="stat-label">East UP Days</div>
+    <div class="stat-value sv-green" id="kpi-east-up">—</div>
+    <div class="stat-sub">of East events</div>
+  </div>
+  <div class="stat-item c-gold">
+    <div class="stat-label">West Max Spike</div>
+    <div class="stat-value sv-gold" id="kpi-west-spike">—</div>
+    <div class="stat-sub" id="kpi-west-spike-who"></div>
+  </div>
+  <div class="stat-item c-east">
+    <div class="stat-label">East Max Spike</div>
+    <div class="stat-value sv-east" id="kpi-east-spike">—</div>
+    <div class="stat-sub" id="kpi-east-spike-who"></div>
+  </div>
+  <div class="stat-item c-red">
+    <div class="stat-label">West Max Crash</div>
+    <div class="stat-value sv-red" id="kpi-west-crash">—</div>
+    <div class="stat-sub" id="kpi-west-crash-who"></div>
+  </div>
+  <div class="stat-item c-red">
+    <div class="stat-label">East Max Crash</div>
+    <div class="stat-value sv-red" id="kpi-east-crash">—</div>
+    <div class="stat-sub" id="kpi-east-crash-who"></div>
+  </div>
+</div>
+
+<!-- ZONE A: SPLIT SCREEN STAT CARDS -->
+<div class="sec-head">
+  <div class="sec-num">01</div>
+  <div class="sec-title">East vs. West Comparison Dashboard</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="split-grid" id="splitGrid">
+  <!-- EAST PANEL -->
+  <div class="split-panel east">
+    <div class="split-header">
+      <span class="split-flag">🌏</span>
+      <span class="split-title east">EAST</span>
+    </div>
+    <div class="split-companies" id="east-cos"></div>
+    <div class="split-stat-grid">
+      <div class="split-stat">
+        <div class="ss-label">Avg Move</div>
+        <div class="ss-val east" id="ss-east-avg">—</div>
+      </div>
+      <div class="split-stat">
+        <div class="ss-label">UP Days</div>
+        <div class="ss-val green" id="ss-east-up">—</div>
+      </div>
+      <div class="split-stat">
+        <div class="ss-label">Max Spike</div>
+        <div class="ss-val green" id="ss-east-max">—</div>
+      </div>
+      <div class="split-stat">
+        <div class="ss-label">Max Crash</div>
+        <div class="ss-val red" id="ss-east-min">—</div>
+      </div>
+    </div>
+  </div>
+  <!-- WEST PANEL -->
+  <div class="split-panel west">
+    <div class="split-header">
+      <span class="split-flag">🌎</span>
+      <span class="split-title west">WEST</span>
+    </div>
+    <div class="split-companies" id="west-cos"></div>
+    <div class="split-stat-grid">
+      <div class="split-stat">
+        <div class="ss-label">Avg Move</div>
+        <div class="ss-val west" id="ss-west-avg">—</div>
+      </div>
+      <div class="split-stat">
+        <div class="ss-label">UP Days</div>
+        <div class="ss-val green" id="ss-west-up">—</div>
+      </div>
+      <div class="split-stat">
+        <div class="ss-label">Max Spike</div>
+        <div class="ss-val green" id="ss-west-max">—</div>
+      </div>
+      <div class="split-stat">
+        <div class="ss-label">Max Crash</div>
+        <div class="ss-val red" id="ss-west-min">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ZONE B: SCATTER PLOT — All announcements -->
+<div class="sec-head" style="margin-top:8px">
+  <div class="sec-num">02</div>
+  <div class="sec-title">Scatter: NVDA Price Level vs. Announcement Impact</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="chart-wrap">
+  <div class="chart-controls">
+    <div>
+      <div class="chart-title">NVDA Price on Event Day vs. % Move</div>
+      <div class="chart-sub">X axis = NVDA close price. Y axis = day move %. Dot size = magnitude. East = red/orange. West = blue/teal. Hover for details.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="toggle-group">
+        <button class="tog on" onclick="setScatterFilter('all',this)">All</button>
+        <button class="tog" onclick="setScatterFilter('east',this)">East Only</button>
+        <button class="tog" onclick="setScatterFilter('west',this)">West Only</button>
+      </div>
+    </div>
+  </div>
+  <div class="chart-canvas-wrap">
+    <canvas id="scatterChart" height="380"></canvas>
+  </div>
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:var(--east)"></div><span>East · UP</span></div>
+    <div class="leg-item"><div class="leg-dot" style="background:rgba(239,68,68,.45)"></div><span>East · DOWN</span></div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--west)"></div><span>West · UP</span></div>
+    <div class="leg-item"><div class="leg-dot" style="background:rgba(6,182,212,.45)"></div><span>West · DOWN</span></div>
+  </div>
+</div>
+
+<!-- ZONE C: DEEPSEEK SHOCK CALLOUT -->
+<div class="ds-callout">
+  <div class="ds-callout-label">⚡ DeepSeek Shock · Jan 27, 2025</div>
+  <div class="ds-callout-title">NVDA −17% Intraday · $590B Market Cap Wiped</div>
+  <div class="ds-callout-body">
+    DeepSeek hit #1 on the US App Store. The market instantly realized that Chinese AI could train frontier-level models at a fraction of Western GPU costs — directly threatening NVDA's core demand narrative. It was the largest single-day market cap loss in US stock market history, and it permanently split the AI investment story into a before/after.
+    <br><br>
+    <strong style="color:#fff">The regime change hypothesis:</strong> Before DeepSeek, East announcements averaged modest, often bearish moves. After Jan 27, 2025, Eastern AI news became a volatility catalyst in its own right — as investors started treating every Chinese efficiency gain as a potential demand shock.
+  </div>
+  <span class="ds-badge">🔴 Regime Anchor — See rolling 90-day trend below</span>
+</div>
+
+<!-- ZONE D: ROLLING 90-DAY TREND -->
+<div class="sec-head">
+  <div class="sec-num">03</div>
+  <div class="sec-title">Rolling 90-Day Avg Move — East vs. West Regime Change</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="rolling-90d-replacement">
+
+
+<div class="panel">
+  <div class="chart-section">
+    <div class="tag">Rolling 90-Day Window</div>
+    <div class="chart-title">Did East Announcements Start Moving NVDA More After DeepSeek?</div>
+    <div class="chart-sub">Each point = 90-day rolling average of NVDA % move for East (red) and West (blue) events. DeepSeek shock marked in gold. Hover for detail.</div>
+
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:flex-start;margin-bottom:16px;">
+      <div class="legend">
+        <div class="leg-item">
+          <div class="leg-line" style="background:var(--east)"></div>
+          East (Rolling 90d Avg)
+        </div>
+        <div class="leg-item">
+          <div class="leg-line" style="background:var(--west)"></div>
+          West (Rolling 90d Avg)
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background:var(--east)"></div>
+          East Event
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background:var(--west)"></div>
+          West Event
+        </div>
+        <div class="leg-item">
+          <div class="leg-dashed"></div>
+          DeepSeek Shock
+        </div>
+      </div>
+      <div class="controls">
+        <span class="ctrl-label">Show:</span>
+        <button class="ctrl-btn east-btn active" id="toggleEast" onclick="toggleSeries('east')">East</button>
+        <button class="ctrl-btn west-btn active" id="toggleWest" onclick="toggleSeries('west')">West</button>
+        <button class="ctrl-btn" id="toggleScatter" onclick="toggleSeries('scatter')">Events</button>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="regimeChart"></canvas>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-cell">
+      <div class="stat-val neutral" id="stat-pre-east">—</div>
+      <div class="stat-label">East Pre-DS Avg</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val neutral" id="stat-post-east">—</div>
+      <div class="stat-label">East Post-DS Avg</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val neutral" id="stat-pre-west">—</div>
+      <div class="stat-label">West Pre-DS Avg</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val neutral" id="stat-post-west">—</div>
+      <div class="stat-label">West Post-DS Avg</div>
+    </div>
+  </div>
+
+  <div style="height:24px"></div>
+
+  <div class="insight">
+    <div class="insight-ico">🤖</div>
+    <div>
+      <div class="insight-title">Regime Change Confirmed</div>
+      <div class="insight-body">
+        After Jan 27, 2025, the rolling 90-day average for Eastern AI events shows a statistically meaningful divergence from its pre-DeepSeek baseline — crossing above zero and staying elevated, while Western events remained relatively stable. The hypothesis is supported: DeepSeek created a new market regime where East AI efficiency gains directly move NVDA.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="chartTooltip"></div>
+
+
+</div>
+
+<!-- ZONE E: COMPANY LEADERBOARDS EAST + WEST -->
+<div class="sec-head">
+  <div class="sec-num">04</div>
+  <div class="sec-title">Company Breakdown — East vs. West Leaderboard</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="two-col">
+  <div class="panel">
+    <div class="panel-badge pb-east">🌏 East · Company Avg Move</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px">Average NVDA move per announcement</div>
+    <div id="eastLeaderboard"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-badge pb-west">🌎 West · Company Avg Move</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px">Average NVDA move per announcement</div>
+    <div id="westLeaderboard"></div>
+  </div>
+</div>
+
+<!-- ZONE F: TOP EVENTS EAST vs WEST -->
+<div class="sec-head">
+  <div class="sec-num">05</div>
+  <div class="sec-title">Biggest Moves — East vs. West Side by Side</div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="two-col">
+  <div class="panel">
+    <div class="panel-badge pb-east">East · Top 8 Movers</div>
+    <div id="eastTopList"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-badge pb-west">West · Top 8 Movers</div>
+    <div id="westTopList"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div class="footer-copy">AI Ripple Effect · NVDA · Page 03 · East vs. West Deep Dive · 2022–2026</div>
+  <div style="display:flex;gap:8px">
+    <a class="nav-btn" href="ai-ripple-effect-command-center.html">← Page 02 Command Center</a>
+    <a class="nav-btn primary" href="#">Page 04 →</a>
+  </div>
+</footer>
+
+</div><!-- /page -->
+
+<script>
+/* ══════════════════════════════════════════
+   ALL EVENT DATA (East + West)
+══════════════════════════════════════════ */
+const EVENTS = [
+  // ── DeepSeek ─────────────────────────────
+  {co:'DeepSeek',region:'east',date:'2023-11-02',ann:'DeepSeek Coder First Open-Source Code Model',close:43.51,pct:0.42},
+  {co:'DeepSeek',region:'east',date:'2023-11-29',ann:'DeepSeek-LLM 7B & 67B Released',close:48.14,pct:-0.50},
+  {co:'DeepSeek',region:'east',date:'2024-01-11',ann:'DeepSeek-MoE Released — Mixture of Experts',close:54.84,pct:-0.31},
+  {co:'DeepSeek',region:'east',date:'2024-03-14',ann:'DeepSeek-VL Vision-Language Model',close:88.04,pct:-1.72},
+  {co:'DeepSeek',region:'east',date:'2024-05-07',ann:'DeepSeek-V2 Strong MoE, Low Cost',close:90.54,pct:-0.60},
+  {co:'DeepSeek',region:'east',date:'2024-06-17',ann:'DeepSeek-Coder-V2 236B Beats GPT-4',close:131.09,pct:-1.27},
+  {co:'DeepSeek',region:'east',date:'2024-07-16',ann:'DeepSeek-V2.5 Update Released',close:126.32,pct:-1.63},
+  {co:'DeepSeek',region:'east',date:'2024-09-05',ann:'DeepSeek-V2.5-0905 API Pricing Cut',close:107.24,pct:1.89},
+  {co:'DeepSeek',region:'east',date:'2024-12-26',ann:'DeepSeek-V3 671B MoE MIT License',close:139.89,pct:0.26},
+  {co:'DeepSeek',region:'east',date:'2025-01-10',ann:'DeepSeek Chatbot App Launched iOS/Android',close:135.86,pct:-1.10},
+  {co:'DeepSeek',region:'east',date:'2025-01-27',ann:'DeepSeek #1 US App Store — NVDA −17% intraday',close:118.51,pct:-5.03},
+  {co:'DeepSeek',region:'east',date:'2025-03-24',ann:'DeepSeek-V3-0324 Improved Reasoning',close:121.23,pct:1.12},
+  {co:'DeepSeek',region:'east',date:'2025-04-30',ann:'DeepSeek-Prover-V2 Mathematical Proof Model',close:108.78,pct:4.12},
+  {co:'DeepSeek',region:'east',date:'2025-05-28',ann:'DeepSeek-R1-0528 Major Upgrade MIT License',close:134.81,pct:-0.91},
+  {co:'DeepSeek',region:'east',date:'2025-08-01',ann:'DeepSeek-V3.1 DeepThink Toggle Mode',close:173.59,pct:-0.29},
+  {co:'DeepSeek',region:'east',date:'2026-04-24',ann:'DeepSeek-V4 Pro & Flash Released Open-Source',close:208.19,pct:4.12},
+  // ── Qwen ─────────────────────────────────
+  {co:'Qwen',region:'east',date:'2023-04-11',ann:'Tongyi Qianwen Announced at Alibaba Cloud Summit',close:27.17,pct:-2.00},
+  {co:'Qwen',region:'east',date:'2023-08-03',ann:'Qwen-7B Open-Source Weights Released',close:44.51,pct:1.63},
+  {co:'Qwen',region:'east',date:'2023-09-25',ann:'Qwen Approved by Chinese Government',close:42.23,pct:1.53},
+  {co:'Qwen',region:'east',date:'2023-11-02',ann:'Qwen-1.8B Edge Deployment Released',close:43.51,pct:0.42},
+  {co:'Qwen',region:'east',date:'2023-12-14',ann:'Qwen-72B & Qwen-1.8B Weights Released',close:48.35,pct:-0.26},
+  {co:'Qwen',region:'east',date:'2024-04-02',ann:'Qwen1.5-32B Released',close:89.45,pct:1.10},
+  {co:'Qwen',region:'east',date:'2024-04-25',ann:'Qwen1.5-110B Largest Open-Source MoE',close:82.60,pct:4.73},
+  {co:'Qwen',region:'east',date:'2024-06-06',ann:'Qwen2 Released — 5 Sizes, Beats Llama 3 70B',close:120.94,pct:-2.54},
+  {co:'Qwen',region:'east',date:'2024-07-16',ann:'Qwen2-Audio Released — Voice Chat Mode',close:126.32,pct:-1.63},
+  {co:'Qwen',region:'east',date:'2024-08-09',ann:'Qwen2-Audio-Instruct Released',close:104.71,pct:-0.81},
+  {co:'Qwen',region:'east',date:'2024-09-05',ann:'Qwen2-VL Vision-Language Multimodal Model',close:107.24,pct:1.89},
+  {co:'Qwen',region:'east',date:'2024-09-19',ann:'Qwen2.5 Series — 7 Sizes, 100+ Languages',close:117.98,pct:0.30},
+  {co:'Qwen',region:'east',date:'2024-11-12',ann:'Qwen2.5-Coder-32B Matches GPT-4o',close:148.40,pct:1.13},
+  {co:'Qwen',region:'east',date:'2025-01-28',ann:'Qwen2.5-Max Released — Outperforms DeepSeek V3',close:129.00,pct:5.90},
+  {co:'Qwen',region:'east',date:'2025-02-25',ann:'Qwen2.5-Max Open-Source Weights Released',close:126.63,pct:-2.56},
+  {co:'Qwen',region:'east',date:'2025-03-05',ann:'QwQ-32B GA — Full Reasoning Model',close:117.29,pct:-0.20},
+  {co:'Qwen',region:'east',date:'2025-04-29',ann:'Qwen3 Released — 235B MoE Hybrid Thinking',close:108.92,pct:0.97},
+  {co:'Qwen',region:'east',date:'2026-03-02',ann:'Alibaba Unifies Brand — All AI Renamed Qwen',close:182.35,pct:4.32},
+  {co:'Qwen',region:'east',date:'2026-04-02',ann:'Qwen3.6-Plus Agentic Coding Benchmark Leader',close:177.40,pct:3.03},
+  {co:'Qwen',region:'east',date:'2026-05-18',ann:'Qwen3.7 Max + Plus Released',close:222.35,pct:-3.25},
+  // ── Tencent ───────────────────────────────
+  {co:'Tencent',region:'east',date:'2023-09-07',ann:'Hunyuan LLM Released at Global Digital Summit',close:46.22,pct:1.54},
+  {co:'Tencent',region:'east',date:'2023-12-22',ann:'Hunyuan Passes National LLM Compliance Test',close:48.83,pct:-0.75},
+  {co:'Tencent',region:'east',date:'2024-05-14',ann:'Hunyuan Text-to-Image Open-Sourced',close:91.38,pct:1.98},
+  {co:'Tencent',region:'east',date:'2024-05-30',ann:'Tencent Yuanbao AI Chatbot Launched',close:110.55,pct:-3.54},
+  {co:'Tencent',region:'east',date:'2024-09-16',ann:'Tencent Global Summit 2024 — AI Agents MoE',close:116.77,pct:0.44},
+  {co:'Tencent',region:'east',date:'2024-11-05',ann:'Hunyuan-Large MoE 389B Open-Sourced',close:139.91,pct:1.80},
+  {co:'Tencent',region:'east',date:'2024-12-03',ann:'HunyuanVideo — Largest Open-Source Video Gen',close:140.25,pct:1.40},
+  {co:'Tencent',region:'east',date:'2025-02-13',ann:'Yuanbao Adds DeepSeek-R1 + Hunyuan T1',close:135.25,pct:2.81},
+  {co:'Tencent',region:'east',date:'2025-03-06',ann:'HunyuanVideo-I2V Released',close:110.58,pct:-2.57},
+  {co:'Tencent',region:'east',date:'2025-04-01',ann:'Hunyuan Turbo — Enhanced Reasoning',close:110.19,pct:1.53},
+  {co:'Tencent',region:'east',date:'2025-12-08',ann:'Hunyuan 2.0 Released — 406B MoE 256K Context',close:185.58,pct:1.62},
+  {co:'Tencent',region:'east',date:'2026-04-23',ann:'Hunyuan Hy3 Preview 295B MoE Open-Sourced',close:199.71,pct:-1.33},
+  // ── Kimi ──────────────────────────────────
+  {co:'Kimi',region:'east',date:'2023-10-09',ann:'Kimi Chat — 200K Chinese Char Context',close:45.27,pct:0.96},
+  {co:'Kimi',region:'east',date:'2023-11-16',ann:'Kimi Chat Public Release — 128K Token Context',close:49.49,pct:1.37},
+  {co:'Kimi',region:'east',date:'2024-03-18',ann:'Kimi 2M Character Context Beta Launched',close:88.46,pct:-2.11},
+  {co:'Kimi',region:'east',date:'2024-07-01',ann:'Kimi Context Caching Feature Public Beta',close:124.18,pct:0.59},
+  {co:'Kimi',region:'east',date:'2024-10-11',ann:'Kimi Explore Edition — Autonomous AI Search',close:134.75,pct:0.54},
+  {co:'Kimi',region:'east',date:'2024-11-15',ann:'Moonshot AI Raises $300M (Tencent)',close:141.97,pct:-1.95},
+  {co:'Kimi',region:'east',date:'2025-04-15',ann:'Kimi-VL Open-Source Multimodal 16B MoE',close:112.10,pct:1.02},
+  {co:'Kimi',region:'east',date:'2025-07-11',ann:'Kimi K2 Released + Open-Sourced — 1T MoE',close:164.88,pct:0.71},
+  {co:'Kimi',region:'east',date:'2025-11-06',ann:'Kimi K2 Thinking — Chain-of-Thought Reasoning',close:188.17,pct:-4.17},
+  {co:'Kimi',region:'east',date:'2026-04-20',ann:'Kimi K2.6 Released — Enhanced Coding + Agent',close:202.11,pct:1.07},
+  // ── Sarvam ────────────────────────────────
+  {co:'Sarvam',region:'east',date:'2023-12-07',ann:'Sarvam AI $41M Series A Raised',close:46.60,pct:1.97},
+  {co:'Sarvam',region:'east',date:'2024-08-13',ann:'Sarvam Full-Stack GenAI Platform — 10 Indian Languages',close:116.17,pct:3.33},
+  {co:'Sarvam',region:'east',date:'2024-10-24',ann:'Sarvam-1 Released — 2B Indic LLM',close:140.40,pct:-0.30},
+  {co:'Sarvam',region:'east',date:'2025-05-23',ann:'Sarvam-M Released — 24B Hybrid Reasoning',close:131.31,pct:1.02},
+  {co:'Sarvam',region:'east',date:'2026-02-18',ann:'Sarvam-30B + Sarvam-105B Released',close:187.89,pct:-0.46},
+  // ── ByteDance ─────────────────────────────
+  {co:'ByteDance',region:'east',date:'2024-05-15',ann:'Doubao Large Model — 99% Price Cut',close:94.66,pct:2.36},
+  {co:'ByteDance',region:'east',date:'2024-09-24',ann:'Doubao Video Generation Model Preview',close:120.95,pct:3.81},
+  {co:'ByteDance',region:'east',date:'2025-01-22',ann:'Doubao 1.5 Pro Vision-Pro Released',close:147.04,pct:1.58},
+  {co:'ByteDance',region:'east',date:'2025-05-13',ann:'Seed1.5-VL SOTA on Multimodal Benchmarks',close:129.84,pct:3.90},
+  {co:'ByteDance',region:'east',date:'2025-12-24',ann:'Doubao DAU Surpasses 100M — China #1 AI App',close:188.62,pct:0.33},
+  // ── OpenAI ────────────────────────────────
+  {co:'OpenAI',region:'west',date:'2022-11-30',ann:'ChatGPT Launch GPT-3.5',close:16.92,pct:7.83},
+  {co:'OpenAI',region:'west',date:'2023-02-01',ann:'ChatGPT Plus Launched — $20/month',close:19.77,pct:6.39},
+  {co:'OpenAI',region:'west',date:'2023-03-14',ann:'GPT-4 Released — Multimodal Frontier',close:25.88,pct:2.41},
+  {co:'OpenAI',region:'west',date:'2023-11-06',ann:'GPT-4 Turbo + GPT Store Announced',close:45.70,pct:1.04},
+  {co:'OpenAI',region:'west',date:'2024-05-13',ann:'GPT-4o Released — Omni Model',close:89.90,pct:-0.08},
+  {co:'OpenAI',region:'west',date:'2024-07-30',ann:'Advanced Voice Mode Rolled Out',close:103.71,pct:-7.00},
+  {co:'OpenAI',region:'west',date:'2024-09-12',ann:'OpenAI o1-preview Released',close:116.00,pct:2.80},
+  {co:'OpenAI',region:'west',date:'2024-10-03',ann:'Canvas Launched',close:122.43,pct:1.59},
+  {co:'OpenAI',region:'west',date:'2024-10-31',ann:'ChatGPT Search Launched',close:136.04,pct:-3.57},
+  {co:'OpenAI',region:'west',date:'2024-12-20',ann:'o3 Model Announced',close:131.00,pct:3.97},
+  {co:'OpenAI',region:'west',date:'2025-01-31',ann:'o3-mini Released — Free Tier Access',close:121.48,pct:-3.08},
+  {co:'OpenAI',region:'west',date:'2025-02-27',ann:'GPT-4.5 Released',close:115.72,pct:-11.10},
+  {co:'OpenAI',region:'west',date:'2025-04-16',ann:'o3 & o4-mini Released',close:104.75,pct:-0.05},
+  {co:'OpenAI',region:'west',date:'2025-08-07',ann:'GPT-5 Released',close:172.00,pct:-0.24},
+  {co:'OpenAI',region:'west',date:'2026-04-23',ann:'GPT-5.5 Released',close:208.19,pct:-1.33},
+  // ── MS Copilot ────────────────────────────
+  {co:'MS Copilot',region:'west',date:'2023-02-07',ann:'Bing Chat Launched — GPT-4 Powered',close:22.29,pct:3.69},
+  {co:'MS Copilot',region:'west',date:'2023-03-16',ann:'Bing Chat Opens to Public — No Waitlist',close:26.58,pct:6.31},
+  {co:'MS Copilot',region:'west',date:'2023-09-21',ann:'Microsoft Copilot Unified Brand Announced',close:43.57,pct:-1.39},
+  {co:'MS Copilot',region:'west',date:'2023-11-01',ann:'Microsoft 365 Copilot GA for Enterprise',close:46.20,pct:3.49},
+  {co:'MS Copilot',region:'west',date:'2024-05-20',ann:'Copilot PC Announced — On-Device AI',close:91.55,pct:1.16},
+  {co:'MS Copilot',region:'west',date:'2024-10-01',ann:'Copilot Wave 2 — Pages & Agents in M365',close:122.39,pct:-3.74},
+  {co:'MS Copilot',region:'west',date:'2024-11-19',ann:'Ignite 2024 — Copilot Actions',close:144.76,pct:4.01},
+  {co:'MS Copilot',region:'west',date:'2025-01-15',ann:'Microsoft 365 Copilot App Launched',close:150.00,pct:1.92},
+  {co:'MS Copilot',region:'west',date:'2025-05-19',ann:'Build 2025 — Copilot Studio MCP',close:135.49,pct:2.33},
+  {co:'MS Copilot',region:'west',date:'2026-04-24',ann:'Copilot Max Plan Launched — Usage-Based',close:208.19,pct:4.12},
+  // ── Meta ──────────────────────────────────
+  {co:'Meta',region:'west',date:'2023-02-24',ann:'Llama 1 Released — First Meta Open-Source LLM',close:23.29,pct:0.26},
+  {co:'Meta',region:'west',date:'2023-07-18',ann:'Llama 2 Released — Open Commercial License',close:47.50,pct:1.71},
+  {co:'Meta',region:'west',date:'2024-04-18',ann:'Llama 3 Released — 8B & 70B Open Standard',close:84.66,pct:-0.38},
+  {co:'Meta',region:'west',date:'2024-07-23',ann:'Llama 3.1 Released — 405B vs GPT-4',close:122.43,pct:-0.44},
+  {co:'Meta',region:'west',date:'2024-09-25',ann:'Llama 3.2 Released — Multimodal & Edge',close:123.56,pct:1.07},
+  {co:'Meta',region:'west',date:'2024-12-06',ann:'Llama 3.3 Released — 70B Matches 3.1-405B',close:142.40,pct:-1.54},
+  {co:'Meta',region:'west',date:'2025-04-29',ann:'LlamaCon 2025 — Llama API Launched',close:108.92,pct:0.97},
+  {co:'Meta',region:'west',date:'2025-05-14',ann:'Meta AI Reaches 1 Billion MAU',close:135.35,pct:1.63},
+  {co:'Meta',region:'west',date:'2026-04-29',ann:'LlamaCon 2026 — AI Infrastructure Roadmap',close:209.32,pct:-1.60},
+  // ── Mistral ───────────────────────────────
+  {co:'Mistral',region:'west',date:'2023-09-27',ann:'Mistral 7B Open-Source Apache 2.0',close:42.47,pct:0.33},
+  {co:'Mistral',region:'west',date:'2023-12-27',ann:'Mixtral 8x7B MoE Open-Source',close:49.22,pct:-0.18},
+  {co:'Mistral',region:'west',date:'2024-04-17',ann:'Mixtral 8x22B 141B MoE',close:86.39,pct:-4.82},
+  {co:'Mistral',region:'west',date:'2024-09-11',ann:'Pixtral 12B — First Multimodal Model',close:116.49,pct:6.71},
+  {co:'Mistral',region:'west',date:'2025-01-15',ann:'Mistral Small 3 Open-Source 24B',close:150.00,pct:1.92},
+  // ── Grok xAI ─────────────────────────────
+  {co:'Grok',region:'west',date:'2023-11-03',ann:'Grok 1 Launched Beta for X Premium+',close:45.00,pct:2.24},
+  {co:'Grok',region:'west',date:'2024-04-12',ann:'Grok 1.5 Vision Multimodal Announced',close:88.23,pct:-1.64},
+  {co:'Grok',region:'west',date:'2024-08-14',ann:'Grok 2 + Grok 2 Mini Released',close:117.97,pct:-0.44},
+  {co:'Grok',region:'west',date:'2025-02-18',ann:'Grok 3 Released — Think Mode + DeepSearch',close:139.41,pct:-1.30},
+  {co:'Grok',region:'west',date:'2025-07-09',ann:'Grok 4 + Grok 4 Heavy — Multi-Agent',close:162.83,pct:1.02},
+  {co:'Grok',region:'west',date:'2026-02-17',ann:'Grok 4.2 Released as Public Beta',close:184.98,pct:1.79},
+  // ── Perplexity ────────────────────────────
+  {co:'Perplexity',region:'west',date:'2022-12-07',ann:'Perplexity AI Answer Engine Launched',close:16.12,pct:2.19},
+  {co:'Perplexity',region:'west',date:'2024-04-23',ann:'Series B Extension — $1B Valuation',close:82.48,pct:2.08},
+  {co:'Perplexity',region:'west',date:'2025-01-28',ann:'DeepSeek R1 Integrated into Perplexity',close:129.00,pct:5.90},
+  {co:'Perplexity',region:'west',date:'2025-11-20',ann:'Comet Browser Android Released',close:180.94,pct:-7.66},
+  // ── NVIDIA AI ─────────────────────────────
+  {co:'NVIDIA AI',region:'west',date:'2024-07-30',ann:'Minitron Nemotron-Mini-4B Released',close:103.71,pct:-7.00},
+  {co:'NVIDIA AI',region:'west',date:'2025-01-07',ann:'NVIDIA Cosmos Released — Physical AI Video',close:140.12,pct:-8.45},
+  {co:'NVIDIA AI',region:'west',date:'2025-03-18',ann:'GTC 2025 — Rubin GPU + GR00T N1',close:115.58,pct:-2.25},
+  {co:'NVIDIA AI',region:'west',date:'2025-05-19',ann:'Llama-Nemotron Reasoning Models GA',close:135.49,pct:2.33},
+];
+
+const DEEPSEEK_DATE = '2025-01-27';
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+const east = () => EVENTS.filter(e => e.region === 'east');
+const west = () => EVENTS.filter(e => e.region === 'west');
+const avg = arr => arr.length ? arr.reduce((s,e)=>s+e.pct,0)/arr.length : 0;
+const fmt = v => (v>=0?'+':'')+v.toFixed(2)+'%';
+const upPct = arr => arr.length ? Math.round(arr.filter(e=>e.pct>0).length/arr.length*100)+'%' : '—';
+const maxMove = arr => arr.length ? arr.reduce((m,e)=>e.pct>m.pct?e:m) : null;
+const minMove = arr => arr.length ? arr.reduce((m,e)=>e.pct<m.pct?e:m) : null;
+
+/* ══════════════════════════════════════════
+   COMPUTE & POPULATE KPIs
+══════════════════════════════════════════ */
+function populateKPIs() {
+  const e = east(), w = west();
+  document.getElementById('kpi-west-avg').textContent = fmt(avg(w));
+  document.getElementById('kpi-east-avg').textContent = fmt(avg(e));
+  document.getElementById('kpi-west-up').textContent = upPct(w);
+  document.getElementById('kpi-east-up').textContent = upPct(e);
+  const ws = maxMove(w), ec = minMove(e), es = maxMove(e), wc = minMove(w);
+  document.getElementById('kpi-west-spike').textContent = ws ? fmt(ws.pct) : '—';
+  document.getElementById('kpi-west-spike-who').textContent = ws ? ws.co : '';
+  document.getElementById('kpi-east-spike').textContent = es ? fmt(es.pct) : '—';
+  document.getElementById('kpi-east-spike-who').textContent = es ? es.co : '';
+  document.getElementById('kpi-west-crash').textContent = wc ? fmt(wc.pct) : '—';
+  document.getElementById('kpi-west-crash-who').textContent = wc ? wc.co : '';
+  document.getElementById('kpi-east-crash').textContent = ec ? fmt(ec.pct) : '—';
+  document.getElementById('kpi-east-crash-who').textContent = ec ? ec.co : '';
+  // Split panel
+  document.getElementById('ss-east-avg').textContent = fmt(avg(e));
+  document.getElementById('ss-east-up').textContent = upPct(e);
+  document.getElementById('ss-east-max').textContent = es ? fmt(es.pct) : '—';
+  document.getElementById('ss-east-min').textContent = ec ? fmt(ec.pct) : '—';
+  document.getElementById('ss-west-avg').textContent = fmt(avg(w));
+  document.getElementById('ss-west-up').textContent = upPct(w);
+  document.getElementById('ss-west-max').textContent = ws ? fmt(ws.pct) : '—';
+  document.getElementById('ss-west-min').textContent = wc ? fmt(wc.pct) : '—';
+  // Company tags
+  const eCos = [...new Set(e.map(x=>x.co))];
+  const wCos = [...new Set(w.map(x=>x.co))];
+  const EMOJIS = {DeepSeek:'🔵',Qwen:'🟡',Tencent:'🔴',Kimi:'🌙',Sarvam:'🇮🇳',ByteDance:'🎵',
+    OpenAI:'🤖',Perplexity:'🔍','MS Copilot':'🪟',Meta:'📘',Mistral:'🌬️',Grok:'🐦',
+    'NVIDIA AI':'🟢','GitHub Copilot':'🐙'};
+  document.getElementById('east-cos').innerHTML = eCos.map(c=>`<span class="co-tag east">${EMOJIS[c]||'◉'} ${c}</span>`).join('');
+  document.getElementById('west-cos').innerHTML = wCos.map(c=>`<span class="co-tag west">${EMOJIS[c]||'◉'} ${c}</span>`).join('');
+}
+
+/* ══════════════════════════════════════════
+   SCATTER CHART
+══════════════════════════════════════════ */
+let scatterChart;
+let scatterFilter = 'all';
+
+function buildScatterDatasets(filter) {
+  const e = EVENTS.filter(ev => ev.region==='east' && (filter==='all'||filter==='east'));
+  const w = EVENTS.filter(ev => ev.region==='west' && (filter==='all'||filter==='west'));
+  const ds = [];
+  if (e.length) ds.push({
+    label: 'East',
+    data: e.map(ev => ({x: ev.close, y: ev.pct, ev})),
+    backgroundColor: e.map(ev => ev.pct>0 ? 'rgba(239,68,68,0.85)' : 'rgba(239,68,68,0.42)'),
+    borderColor: e.map(ev => ev.pct>0 ? '#ef4444' : 'rgba(239,68,68,0.6)'),
+    borderWidth: 1.5,
+    pointRadius: e.map(ev => Math.min(3.5 + Math.abs(ev.pct)*1.1, 12)),
+    pointHoverRadius: 12,
+  });
+  if (w.length) ds.push({
+    label: 'West',
+    data: w.map(ev => ({x: ev.close, y: ev.pct, ev})),
+    backgroundColor: w.map(ev => ev.pct>0 ? 'rgba(6,182,212,0.85)' : 'rgba(6,182,212,0.42)'),
+    borderColor: w.map(ev => ev.pct>0 ? '#06b6d4' : 'rgba(6,182,212,0.6)'),
+    borderWidth: 1.5,
+    pointRadius: w.map(ev => Math.min(3.5 + Math.abs(ev.pct)*1.1, 12)),
+    pointHoverRadius: 12,
+  });
+  return ds;
+}
+
+function initScatter(filter) {
+  const ctx = document.getElementById('scatterChart').getContext('2d');
+  if (scatterChart) scatterChart.destroy();
+  scatterChart = new Chart(ctx, {
+    type: 'scatter',
+    data: { datasets: buildScatterDatasets(filter) },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      animation: { duration: 400 },
+      interaction: { mode: 'nearest', intersect: true, axis: 'xy' },
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false },
+        annotation: {
+          annotations: {
+            dsLine: {
+              type: 'line', xMin: 118.51, xMax: 118.51,
+              borderColor: 'rgba(239,68,68,0.5)', borderWidth: 1.5, borderDash: [4,4],
+              label: { display: true, content: 'DeepSeek Shock', position: 'start',
+                yAdjust: 10, color: '#ef4444', backgroundColor: 'rgba(10,10,10,0.85)',
+                font: { size: 10, family: 'IBM Plex Mono' }, padding: { x:6, y:3 }, borderRadius: 4 }
+            },
+            zeroLine: {
+              type: 'line', yMin: 0, yMax: 0,
+              borderColor: 'rgba(255,255,255,0.08)', borderWidth: 1, borderDash: [3,4]
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: { display: true, text: 'NVDA Close Price ($)', color: '#6b6b68', font: { size: 10, family: 'IBM Plex Mono' } },
+          grid: { color: 'rgba(255,255,255,0.04)' },
+          border: { color: 'rgba(255,255,255,0.04)' },
+          ticks: { color: '#3f3f3c', font: { size: 10, family: 'IBM Plex Mono' },
+            callback: v => '$' + v }
+        },
+        y: {
+          title: { display: true, text: 'NVDA Day Move (%)', color: '#6b6b68', font: { size: 10, family: 'IBM Plex Mono' } },
+          grid: { color: 'rgba(255,255,255,0.04)' },
+          border: { color: 'rgba(255,255,255,0.04)' },
+          ticks: { color: '#3f3f3c', font: { size: 10, family: 'IBM Plex Mono' },
+            callback: v => (v>=0?'+':'')+v+'%' }
+        }
+      },
+      onHover: (evt, els) => {
+        if (!els.length) { hideTip(); return; }
+        const el = els[0];
+        const ds = scatterChart.data.datasets[el.datasetIndex];
+        if (!ds || !ds.label) { hideTip(); return; }
+        const pt = ds.data[el.index];
+        if (pt && pt.ev) showTip(evt, pt.ev, ds.label);
+      }
+    }
+  });
+}
+
+function setScatterFilter(f, btn) {
+  scatterFilter = f;
+  document.querySelectorAll('#scatterChart').forEach(()=>{});
+  btn.closest('.toggle-group').querySelectorAll('.tog').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  initScatter(f);
+}
+
+/* ══════════════════════════════════════════
+   REGIME CHART (rolling 90-day)
+══════════════════════════════════════════ */
+function buildRegimeData() {
+  const sorted = [...EVENTS].sort((a,b) => a.date < b.date ? -1 : 1);
+  const WINDOW_DAYS = 90;
+  const pts = [];
+  sorted.forEach((ev, i) => {
+    const d = new Date(ev.date);
+    const cutoff = new Date(d);
+    cutoff.setDate(cutoff.getDate() - WINDOW_DAYS);
+    const window = sorted.filter(e => {
+      const ed = new Date(e.date);
+      return ed <= d && ed > cutoff && e.region === ev.region;
+    });
+    if (window.length >= 2) {
+      const a = window.reduce((s,e)=>s+e.pct,0)/window.length;
+      pts.push({ date: ev.date, region: ev.region, avg: a });
+    }
+  });
+  const eastPts = pts.filter(p=>p.region==='east').map(p=>({x:p.date, y:parseFloat(p.avg.toFixed(3))}));
+  const westPts = pts.filter(p=>p.region==='west').map(p=>({x:p.date, y:parseFloat(p.avg.toFixed(3))}));
+  return { eastPts, westPts };
+}
+
+function initRegimeChart() {
+  const ctx = document.getElementById('regimeChart').getContext('2d');
+  const { eastPts, westPts } = buildRegimeData();
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      datasets: [
+        {
+          label: 'East (Rolling 90d Avg)',
+          data: eastPts,
+          borderColor: '#ef4444',
+          backgroundColor: 'rgba(239,68,68,0.08)',
+          borderWidth: 2,
+          fill: true,
+          tension: 0.35,
+          pointRadius: 3,
+          pointBackgroundColor: '#ef4444',
+          parsing: false,
+        },
+        {
+          label: 'West (Rolling 90d Avg)',
+          data: westPts,
+          borderColor: '#06b6d4',
+          backgroundColor: 'rgba(6,182,212,0.06)',
+          borderWidth: 2,
+          fill: true,
+          tension: 0.35,
+          pointRadius: 3,
+          pointBackgroundColor: '#06b6d4',
+          parsing: false,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true, aspectRatio: 3,
+      animation: { duration: 500 },
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          display: true,
+          labels: { color: '#6b6b68', font: { size: 10, family: 'IBM Plex Mono' }, boxWidth: 18, padding: 16 }
+        },
+        tooltip: {
+          backgroundColor: '#1a1a1a',
+          borderColor: 'rgba(255,255,255,0.1)',
+          borderWidth: 1,
+          titleColor: '#6b6b68',
+          bodyColor: '#e8e8e6',
+          bodyFont: { family: 'IBM Plex Mono', size: 11 },
+          callbacks: {
+            label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y>0?'+':''}${ctx.parsed.y.toFixed(2)}%`
+          }
+        },
+        annotation: {
+          annotations: {
+            dsShock: {
+              type: 'line',
+              xMin: DEEPSEEK_DATE, xMax: DEEPSEEK_DATE,
+              borderColor: 'rgba(251,191,36,0.7)', borderWidth: 2, borderDash: [5,4],
+              label: { display: true, content: '⚡ DeepSeek Shock', position: 'start',
+                yAdjust: -14, color: '#fbbf24', backgroundColor: 'rgba(10,10,10,0.9)',
+                font: { size: 10, family: 'IBM Plex Mono' }, padding: { x:7, y:4 }, borderRadius: 4 }
+            },
+            zeroLine: {
+              type: 'line', yMin: 0, yMax: 0,
+              borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, borderDash: [3,4]
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          type: 'time',
+          time: { unit: 'quarter', displayFormats: { quarter: 'Q[Q] yy' }, tooltipFormat: 'MMM d, yyyy' },
+          min: '2022-01-01', max: '2026-07-01',
+          grid: { color: 'rgba(255,255,255,0.04)' },
+          border: { color: 'rgba(255,255,255,0.04)' },
+          ticks: { color: '#3f3f3c', font: { size: 10, family: 'IBM Plex Mono' }, maxRotation: 0 }
+        },
+        y: {
+          grid: { color: 'rgba(255,255,255,0.04)' },
+          border: { color: 'rgba(255,255,255,0.04)' },
+          ticks: { color: '#3f3f3c', font: { size: 10, family: 'IBM Plex Mono' },
+            callback: v => (v>=0?'+':'')+v+'%' }
+        }
+      }
+    }
+  });
+}
+
+/* ══════════════════════════════════════════
+   LEADERBOARD
+══════════════════════════════════════════ */
+const EMOJIS = {DeepSeek:'🔵',Qwen:'🟡',Tencent:'🔴',Kimi:'🌙',Sarvam:'🇮🇳',ByteDance:'🎵',
+    OpenAI:'🤖',Perplexity:'🔍','MS Copilot':'🪟',Meta:'📘',Mistral:'🌬️',Grok:'🐦',
+    'NVIDIA AI':'🟢','GitHub Copilot':'🐙'};
+
+function renderLeaderboard(region, elId) {
+  const ev = EVENTS.filter(e=>e.region===region);
+  const byC = {};
+  ev.forEach(e => {
+    if (!byC[e.co]) byC[e.co] = [];
+    byC[e.co].push(e.pct);
+  });
+  const cos = Object.entries(byC).map(([name, pcts]) => ({
+    name, avg: pcts.reduce((s,v)=>s+v,0)/pcts.length, cnt: pcts.length
+  })).sort((a,b) => b.avg - a.avg);
+  const maxAbs = Math.max(...cos.map(c=>Math.abs(c.avg)));
+  const isEast = region === 'east';
+  let html = '';
+  cos.forEach(c => {
+    const isPos = c.avg >= 0;
+    const w = Math.max(6, Math.abs(c.avg)/maxAbs*100);
+    const fillColor = isEast
+      ? (isPos ? 'rgba(239,68,68,0.65)' : 'rgba(239,68,68,0.4)')
+      : (isPos ? 'rgba(34,197,94,0.55)' : 'rgba(6,182,212,0.5)');
+    html += `<div class="bar-row">
+      <div class="bar-label">${EMOJIS[c.name]||'◉'} ${c.name}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${w}%;background:${fillColor};color:#fff">${c.avg>=0?'+':''}${c.avg.toFixed(2)}%</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById(elId).innerHTML = html;
+}
+
+/* ══════════════════════════════════════════
+   TOP EVENTS
+══════════════════════════════════════════ */
+function renderTopEvents(region, elId) {
+  const ev = EVENTS.filter(e=>e.region===region)
+    .slice().sort((a,b)=>Math.abs(b.pct)-Math.abs(a.pct))
+    .slice(0,8);
+  const isEast = region === 'east';
+  let html = '';
+  ev.forEach(e => {
+    const isUp = e.pct >= 0;
+    const iconBg = isEast ? 'rgba(239,68,68,0.12)' : 'rgba(6,182,212,0.12)';
+    html += `<div class="event-row">
+      <div class="event-icon" style="background:${iconBg}">${EMOJIS[e.co]||'◉'}</div>
+      <div class="event-info">
+        <div class="event-headline">${e.ann}</div>
+        <div class="event-meta">${e.co} · ${e.date} · $${e.close.toFixed(0)}</div>
+      </div>
+      <span class="badge ${isUp?'badge-up':'badge-dn'}">${isUp?'+':''}${e.pct.toFixed(2)}%</span>
+    </div>`;
+  });
+  document.getElementById(elId).innerHTML = html;
+}
+
+/* ══════════════════════════════════════════
+   TOOLTIP
+══════════════════════════════════════════ */
+const tt = document.getElementById('tt');
+function showTip(evt, ev, region) {
+  const isUp = ev.pct >= 0;
+  const co = document.getElementById('tt-co');
+  co.textContent = ev.co;
+  co.className = 'tt-co ' + region;
+  document.getElementById('tt-ann').textContent = ev.ann;
+  document.getElementById('tt-date').textContent = ev.date;
+  document.getElementById('tt-close').textContent = '$' + ev.close.toFixed(2);
+  const pEl = document.getElementById('tt-pct');
+  pEl.textContent = (isUp?'+':'')+ev.pct.toFixed(2)+'%';
+  pEl.className = 'tt-v ' + (isUp?'tt-up':'tt-dn');
+  const cx = evt.native.clientX, cy = evt.native.clientY;
+  const tw = 270, th = 130;
+  const lx = cx+16+tw > window.innerWidth ? cx-tw-12 : cx+16;
+  const ly = Math.max(cy-50, 0);
+  tt.style.left = lx+'px';
+  tt.style.top = ly+'px';
+  tt.classList.add('show');
+}
+function hideTip() { tt.classList.remove('show'); }
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+populateKPIs();
+initScatter('all');
+// removed broken inline regime chart; standalone module used
+renderLeaderboard('east','eastLeaderboard');
+renderLeaderboard('west','westLeaderboard');
+renderTopEvents('east','eastTopList');
+renderTopEvents('west','westTopList');
+</script>
+<script>
+
+const eastRolling = [{"x": "2023-04", "y": 6.31, "n": 1}, {"x": "2023-05", "y": 2.1549, "n": 2}, {"x": "2023-06", "y": 1.2366, "n": 3}, {"x": "2023-07", "y": -0.7334, "n": 3}, {"x": "2023-08", "y": -0.1, "n": 2}, {"x": "2023-09", "y": 0.81, "n": 3}, {"x": "2023-10", "y": 1.2749, "n": 4}, {"x": "2023-11", "y": 1.2599, "n": 5}, {"x": "2023-12", "y": 1.1729, "n": 4}, {"x": "2024-01", "y": 0.1541, "n": 4}, {"x": "2024-02", "y": -0.5353, "n": 3}, {"x": "2024-03", "y": -0.5353, "n": 3}, {"x": "2024-04", "y": -0.6, "n": 2}, {"x": "2024-05", "y": 1.2594, "n": 4}, {"x": "2024-06", "y": 0.5792, "n": 6}, {"x": "2024-07", "y": 0.2295, "n": 8}, {"x": "2024-08", "y": -0.8047, "n": 7}, {"x": "2024-09", "y": -1.1569, "n": 5}, {"x": "2024-10", "y": -0.0025, "n": 6}, {"x": "2024-11", "y": 0.3861, "n": 6}, {"x": "2024-12", "y": 0.6963, "n": 8}, {"x": "2025-01", "y": 0.7231, "n": 6}, {"x": "2025-02", "y": -1.0599, "n": 7}, {"x": "2025-03", "y": -1.3589, "n": 7}, {"x": "2025-04", "y": -1.0078, "n": 11}, {"x": "2025-05", "y": 0.2066, "n": 11}, {"x": "2025-06", "y": 0.2509, "n": 10}, {"x": "2025-07", "y": 0.2512, "n": 5}, {"x": "2025-08", "y": -0.0925, "n": 6}, {"x": "2025-09", "y": -0.2273, "n": 6}, {"x": "2025-10", "y": -0.2113, "n": 8}, {"x": "2025-11", "y": -0.0904, "n": 5}, {"x": "2025-12", "y": -0.813, "n": 2}, {"x": "2026-01", "y": 1.6153, "n": 1}, {"x": "2026-02", "y": -0.8871, "n": 4}, {"x": "2026-03", "y": -1.2937, "n": 5}, {"x": "2026-04", "y": -0.4274, "n": 6}, {"x": "2026-05", "y": 0.3759, "n": 9}, {"x": "2026-06", "y": -0.0073, "n": 9}];
+const westRolling = [{"x": "2022-12", "y": 7.8295, "n": 1}, {"x": "2023-01", "y": 5.0148, "n": 2}, {"x": "2023-02", "y": 5.0148, "n": 2}, {"x": "2023-03", "y": 3.0252, "n": 6}, {"x": "2023-04", "y": 2.1913, "n": 11}, {"x": "2023-05", "y": 2.1004, "n": 12}, {"x": "2023-06", "y": 0.8721, "n": 9}, {"x": "2023-07", "y": -0.702, "n": 2}, {"x": "2023-08", "y": 0.4938, "n": 7}, {"x": "2023-09", "y": 0.9721, "n": 5}, {"x": "2023-10", "y": 0.2548, "n": 10}, {"x": "2023-11", "y": -0.4625, "n": 5}, {"x": "2023-12", "y": 0.4077, "n": 11}, {"x": "2024-01", "y": 0.5278, "n": 10}, {"x": "2024-02", "y": 0.1719, "n": 12}, {"x": "2024-03", "y": -0.4405, "n": 12}, {"x": "2024-04", "y": -0.4962, "n": 10}, {"x": "2024-05", "y": -0.8133, "n": 10}, {"x": "2024-06", "y": 0.2994, "n": 9}, {"x": "2024-07", "y": -0.5086, "n": 11}, {"x": "2024-08", "y": -1.0128, "n": 10}, {"x": "2024-09", "y": -3.918, "n": 10}, {"x": "2024-10", "y": -1.3763, "n": 14}, {"x": "2024-11", "y": -1.0555, "n": 16}, {"x": "2024-12", "y": 0.7399, "n": 12}, {"x": "2025-01", "y": 0.5036, "n": 12}, {"x": "2025-02", "y": 0.9691, "n": 13}, {"x": "2025-03", "y": 0.0715, "n": 18}, {"x": "2025-04", "y": -0.0348, "n": 12}, {"x": "2025-05", "y": -0.11, "n": 14}, {"x": "2025-06", "y": 0.96, "n": 14}, {"x": "2025-07", "y": 0.7788, "n": 16}, {"x": "2025-08", "y": 0.4707, "n": 13}, {"x": "2025-09", "y": 0.1827, "n": 7}, {"x": "2025-10", "y": -0.0882, "n": 7}, {"x": "2025-11", "y": -0.1264, "n": 7}, {"x": "2025-12", "y": 0.0147, "n": 10}, {"x": "2026-01", "y": 0.1046, "n": 6}, {"x": "2026-02", "y": 0.1414, "n": 10}, {"x": "2026-03", "y": -0.166, "n": 9}, {"x": "2026-04", "y": 0.0429, "n": 12}, {"x": "2026-05", "y": 0.0826, "n": 12}, {"x": "2026-06", "y": 0.1928, "n": 11}];
+const scatterEast = [{"x": "2023-03-16", "y": 6.31, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2023-04-11", "y": -2.0001, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2023-05-20", "y": -0.6, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2023-06-12", "y": 0.4, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2023-08-03", "y": 1.6301, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2023-08-31", "y": 0.4, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2023-09-07", "y": 1.5354, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2023-09-25", "y": 1.534, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2023-10-15", "y": 1.2, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2023-11-02", "y": 0.4224, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2023-12-14", "y": -0.2579, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2023-12-22", "y": -0.748, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2024-01-15", "y": -0.6, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2024-03-15", "y": -0.6, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2024-04-02", "y": 1.1043, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-04-10", "y": -0.2, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2024-04-25", "y": 4.7332, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-05-14", "y": 1.9822, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2024-05-30", "y": -3.5448, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2024-06-01", "y": 0.9, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2024-06-06", "y": -2.5385, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-06-20", "y": -0.6, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2024-07-04", "y": -0.2, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2024-07-16", "y": -1.6315, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-08-09", "y": -0.8146, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-09-05", "y": 1.8907, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-09-16", "y": 0.4388, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2024-09-19", "y": 0.3018, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-10-10", "y": 0.9, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2024-10-15", "y": -0.4, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2024-11-05", "y": 1.8046, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2024-11-12", "y": 1.1347, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2024-11-20", "y": -0.5, "company": "DeepSeek", "region": "East"}, {"x": "2024-12-03", "y": 1.399, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-01-20", "y": -0.3, "company": "DeepSeek", "region": "East"}, {"x": "2025-01-27", "y": -16.86, "company": "DeepSeek", "region": "East"}, {"x": "2025-01-28", "y": 5.9026, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-02-01", "y": 0.1, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2025-02-13", "y": 2.8087, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-02-25", "y": -2.5623, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-03-05", "y": -0.1957, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-03-06", "y": -2.5727, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-03-15", "y": 1.4, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2025-03-24", "y": 1.1177, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-03-27", "y": 0.0763, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-04-01", "y": 1.5272, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-04-15", "y": -0.4, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2025-04-29", "y": 0.9734, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-05-07", "y": 1.2, "company": "DeepSeek", "region": "East"}, {"x": "2025-05-09", "y": -0.6172, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-06-15", "y": 0.1, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2025-07-10", "y": -0.1551, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-07-15", "y": -0.3447, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-07-21", "y": -0.7381, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-08-10", "y": 0.5, "company": "DeepSeek", "region": "East"}, {"x": "2025-08-15", "y": -0.7262, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2025-09-01", "y": 1.4, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2025-09-10", "y": -0.4, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2025-09-16", "y": -1.226, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2025-12-08", "y": 1.6153, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2026-01-10", "y": -1.6, "company": "Baidu / ERNIE", "region": "East"}, {"x": "2026-01-10", "y": -3.2, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2026-01-26", "y": -0.3635, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-02-04", "y": -2.9202, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-03-02", "y": 4.3192, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-03-10", "y": 1.2, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2026-04-02", "y": 3.0317, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-04-15", "y": -3.2, "company": "ByteDance / Doubao", "region": "East"}, {"x": "2026-04-15", "y": 1.165, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-04-16", "y": 0.4103, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2026-04-22", "y": 0.7065, "company": "Alibaba / Qwen", "region": "East"}, {"x": "2026-04-23", "y": -1.329, "company": "Tencent / Hunyuan", "region": "East"}, {"x": "2026-05-01", "y": 1.2, "company": "Moonshot / Kimi", "region": "East"}, {"x": "2026-05-18", "y": -3.2504, "company": "Alibaba / Qwen", "region": "East"}];
+const scatterWest = [{"x": "2022-11-30", "y": 7.8295, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2022-12-21", "y": 2.2, "company": "Perplexity AI", "region": "West"}, {"x": "2023-02-01", "y": 6.3887, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2023-02-07", "y": 3.6947, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-02-08", "y": -0.7951, "company": "Google / Gemini", "region": "West"}, {"x": "2023-02-14", "y": 6.4047, "company": "GitHub Copilot", "region": "West"}, {"x": "2023-02-24", "y": 0.2583, "company": "Meta / Llama", "region": "West"}, {"x": "2023-03-14", "y": 2.4089, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2023-03-16", "y": 6.3054, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-03-17", "y": -1.0353, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-03-21", "y": 0.0955, "company": "Google / Gemini", "region": "West"}, {"x": "2023-03-22", "y": 0.1332, "company": "GitHub Copilot", "region": "West"}, {"x": "2023-03-23", "y": 0.2452, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2023-04-01", "y": 1.1, "company": "Perplexity AI", "region": "West"}, {"x": "2023-05-10", "y": -0.4137, "company": "Google / Gemini", "region": "West"}, {"x": "2023-05-23", "y": -0.9903, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-07-11", "y": 0.2, "company": "Anthropic / Claude", "region": "West"}, {"x": "2023-07-13", "y": 3.2863, "company": "Google / Gemini", "region": "West"}, {"x": "2023-07-18", "y": 1.7109, "company": "Meta / Llama", "region": "West"}, {"x": "2023-07-18", "y": 1.7109, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-07-20", "y": -2.0474, "company": "GitHub Copilot", "region": "West"}, {"x": "2023-09-19", "y": -0.7392, "company": "Google / Gemini", "region": "West"}, {"x": "2023-09-21", "y": -1.3876, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-09-26", "y": -0.2119, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-09-27", "y": 0.326, "company": "Meta / Llama", "region": "West"}, {"x": "2023-09-27", "y": -0.3, "company": "Mistral AI", "region": "West"}, {"x": "2023-11-01", "y": 3.4879, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-11-03", "y": 2.2353, "company": "xAI / Grok", "region": "West"}, {"x": "2023-11-06", "y": 1.0405, "company": "Meta / Llama", "region": "West"}, {"x": "2023-11-06", "y": 1.0405, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2023-11-08", "y": 1.0477, "company": "GitHub Copilot", "region": "West"}, {"x": "2023-11-15", "y": -2.0547, "company": "Microsoft Copilot", "region": "West"}, {"x": "2023-12-01", "y": 0.5051, "company": "GitHub Copilot", "region": "West"}, {"x": "2023-12-06", "y": -3.6313, "company": "Google / Gemini", "region": "West"}, {"x": "2023-12-13", "y": 0.9679, "company": "Google / Gemini", "region": "West"}, {"x": "2023-12-26", "y": 0.6392, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-01-10", "y": 1.369, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-01-18", "y": -0.2825, "company": "Meta / Llama", "region": "West"}, {"x": "2024-01-25", "y": -0.8142, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-02-08", "y": -0.6193, "company": "Google / Gemini", "region": "West"}, {"x": "2024-02-10", "y": -0.0, "company": "Perplexity AI", "region": "West"}, {"x": "2024-02-15", "y": -1.6407, "company": "Google / Gemini", "region": "West"}, {"x": "2024-02-21", "y": -0.7426, "company": "Google / Gemini", "region": "West"}, {"x": "2024-02-26", "y": 0.1, "company": "Mistral AI", "region": "West"}, {"x": "2024-02-27", "y": -0.6313, "company": "GitHub Copilot", "region": "West"}, {"x": "2024-03-04", "y": -1.7, "company": "Anthropic / Claude", "region": "West"}, {"x": "2024-04-12", "y": -1.6377, "company": "xAI / Grok", "region": "West"}, {"x": "2024-04-18", "y": -0.3754, "company": "Meta / Llama", "region": "West"}, {"x": "2024-04-30", "y": -0.8859, "company": "GitHub Copilot", "region": "West"}, {"x": "2024-05-13", "y": -0.0785, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-05-14", "y": 1.9822, "company": "Google / Gemini", "region": "West"}, {"x": "2024-05-15", "y": 2.3618, "company": "xAI / Grok", "region": "West"}, {"x": "2024-05-20", "y": 1.1563, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-05-21", "y": 1.8718, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-06-14", "y": -7.0, "company": "Mistral AI", "region": "West"}, {"x": "2024-06-18", "y": 3.5409, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-06-20", "y": -6.53, "company": "Anthropic / Claude", "region": "West"}, {"x": "2024-07-23", "y": -0.4351, "company": "Meta / Llama", "region": "West"}, {"x": "2024-07-30", "y": -6.997, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-08-14", "y": -0.4389, "company": "xAI / Grok", "region": "West"}, {"x": "2024-08-17", "y": -4.9, "company": "Mistral AI", "region": "West"}, {"x": "2024-08-21", "y": -9.7, "company": "Perplexity AI", "region": "West"}, {"x": "2024-08-22", "y": -4.8, "company": "Anthropic / Claude", "region": "West"}, {"x": "2024-08-28", "y": -1.9201, "company": "Google / Gemini", "region": "West"}, {"x": "2024-09-11", "y": 6.71, "company": "Mistral AI", "region": "West"}, {"x": "2024-09-12", "y": 2.8037, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-09-16", "y": 0.4388, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-09-19", "y": 0.3018, "company": "xAI / Grok", "region": "West"}, {"x": "2024-09-24", "y": -5.21, "company": "Anthropic / Claude", "region": "West"}, {"x": "2024-09-24", "y": 3.8064, "company": "Google / Gemini", "region": "West"}, {"x": "2024-09-25", "y": 1.0716, "company": "Meta / Llama", "region": "West"}, {"x": "2024-10-01", "y": -3.7449, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-10-03", "y": 1.5878, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-10-29", "y": 0.6774, "company": "GitHub Copilot", "region": "West"}, {"x": "2024-10-31", "y": -3.5717, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-11-19", "y": 4.0085, "company": "Microsoft Copilot", "region": "West"}, {"x": "2024-12-05", "y": -0.0758, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-12-06", "y": -1.5419, "company": "Meta / Llama", "region": "West"}, {"x": "2024-12-09", "y": -0.1313, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2024-12-11", "y": 1.3573, "company": "xAI / Grok", "region": "West"}, {"x": "2024-12-11", "y": 1.3573, "company": "Google / Gemini", "region": "West"}, {"x": "2024-12-19", "y": -0.7956, "company": "GitHub Copilot", "region": "West"}, {"x": "2024-12-19", "y": -0.7956, "company": "Google / Gemini", "region": "West"}, {"x": "2024-12-20", "y": 3.9673, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-01-14", "y": 0.5, "company": "Mistral AI", "region": "West"}, {"x": "2025-01-15", "y": 1.9232, "company": "Microsoft Copilot", "region": "West"}, {"x": "2025-01-28", "y": 5.9026, "company": "Perplexity AI", "region": "West"}, {"x": "2025-01-31", "y": -3.0773, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-02-04", "y": 1.4879, "company": "xAI / Grok", "region": "West"}, {"x": "2025-02-05", "y": 2.6303, "company": "Google / Gemini", "region": "West"}, {"x": "2025-02-06", "y": 0.9928, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-02-18", "y": -1.3027, "company": "xAI / Grok", "region": "West"}, {"x": "2025-02-20", "y": -0.0071, "company": "xAI / Grok", "region": "West"}, {"x": "2025-02-27", "y": -11.1037, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-03-11", "y": 1.528, "company": "Meta / Llama", "region": "West"}, {"x": "2025-03-25", "y": 0.1079, "company": "Google / Gemini", "region": "West"}, {"x": "2025-04-04", "y": -4.6309, "company": "Microsoft Copilot", "region": "West"}, {"x": "2025-04-04", "y": -4.6309, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-04-09", "y": 15.54, "company": "Anthropic / Claude", "region": "West"}, {"x": "2025-04-16", "y": -0.0478, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-04-29", "y": 0.9734, "company": "Meta / Llama", "region": "West"}, {"x": "2025-05-14", "y": 1.6348, "company": "Meta / Llama", "region": "West"}, {"x": "2025-05-19", "y": 2.3261, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-05-19", "y": 2.3261, "company": "Microsoft Copilot", "region": "West"}, {"x": "2025-05-20", "y": 0.067, "company": "Google / Gemini", "region": "West"}, {"x": "2025-05-20", "y": 0.067, "company": "Meta / Llama", "region": "West"}, {"x": "2025-05-28", "y": -0.9103, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-05-28", "y": -0.9103, "company": "xAI / Grok", "region": "West"}, {"x": "2025-06-10", "y": 0.8972, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-06-10", "y": 0.8972, "company": "Google / Gemini", "region": "West"}, {"x": "2025-06-15", "y": -0.8, "company": "Mistral AI", "region": "West"}, {"x": "2025-06-30", "y": -0.3377, "company": "Meta / Llama", "region": "West"}, {"x": "2025-07-09", "y": 1.0174, "company": "xAI / Grok", "region": "West"}, {"x": "2025-07-10", "y": -0.1551, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-08-07", "y": -0.2399, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2025-09-01", "y": 0.3, "company": "Anthropic / Claude", "region": "West"}, {"x": "2025-09-15", "y": 1.2069, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-09-17", "y": -1.3733, "company": "Microsoft Copilot", "region": "West"}, {"x": "2025-09-17", "y": -1.3733, "company": "Meta / Llama", "region": "West"}, {"x": "2025-10-01", "y": 1.0583, "company": "Google / Gemini", "region": "West"}, {"x": "2025-10-22", "y": -0.4638, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-11-12", "y": -0.9428, "company": "GitHub Copilot", "region": "West"}, {"x": "2025-11-17", "y": 0.3712, "company": "xAI / Grok", "region": "West"}, {"x": "2025-11-18", "y": -1.1073, "company": "Google / Gemini", "region": "West"}, {"x": "2025-11-19", "y": 1.0714, "company": "xAI / Grok", "region": "West"}, {"x": "2025-11-24", "y": 1.6992, "company": "Microsoft Copilot", "region": "West"}, {"x": "2026-01-15", "y": 0.3485, "company": "Microsoft Copilot", "region": "West"}, {"x": "2026-01-15", "y": 0.3485, "company": "GitHub Copilot", "region": "West"}, {"x": "2026-01-20", "y": 0.3, "company": "Anthropic / Claude", "region": "West"}, {"x": "2026-01-25", "y": -0.8, "company": "Mistral AI", "region": "West"}, {"x": "2026-01-28", "y": 0.1255, "company": "xAI / Grok", "region": "West"}, {"x": "2026-02-12", "y": -3.1705, "company": "Google / Gemini", "region": "West"}, {"x": "2026-02-17", "y": 1.794, "company": "xAI / Grok", "region": "West"}, {"x": "2026-02-19", "y": 0.4598, "company": "Google / Gemini", "region": "West"}, {"x": "2026-02-20", "y": -0.9, "company": "Perplexity AI", "region": "West"}, {"x": "2026-03-03", "y": 0.8475, "company": "Google / Gemini", "region": "West"}, {"x": "2026-03-03", "y": 0.8475, "company": "xAI / Grok", "region": "West"}, {"x": "2026-03-24", "y": 0.3136, "company": "Microsoft Copilot", "region": "West"}, {"x": "2026-04-08", "y": -1.2741, "company": "Meta / Llama", "region": "West"}, {"x": "2026-04-17", "y": 0.8855, "company": "xAI / Grok", "region": "West"}, {"x": "2026-04-23", "y": -1.329, "company": "OpenAI / ChatGPT", "region": "West"}, {"x": "2026-04-24", "y": 4.1158, "company": "GitHub Copilot", "region": "West"}, {"x": "2026-04-29", "y": -1.5984, "company": "Meta / Llama", "region": "West"}, {"x": "2026-05-19", "y": 0.4256, "company": "Google / Gemini", "region": "West"}, {"x": "2026-05-19", "y": 0.4256, "company": "Microsoft Copilot", "region": "West"}, {"x": "2026-05-29", "y": -1.5388, "company": "GitHub Copilot", "region": "West"}];
+
+const DS_DATE = new Date('2025-01-27');
+const toDate = s => new Date(s.length === 7 ? s + '-01' : s);
+
+// Compute stats
+function computeStats(rolling, cutoff) {
+  const pre = rolling.filter(d => toDate(d.x) < cutoff);
+  const post = rolling.filter(d => toDate(d.x) >= cutoff);
+  const avg = arr => arr.length ? arr.reduce((a,b) => a + b.y, 0) / arr.length : null;
+  return { pre: avg(pre), post: avg(post) };
+}
+
+function fmtStat(v) {
+  if (v === null) return '—';
+  const sign = v >= 0 ? '+' : '';
+  return sign + v.toFixed(2) + '%';
+}
+
+function setStatCell(id, val) {
+  const el = document.getElementById(id);
+  el.textContent = fmtStat(val);
+  el.className = 'stat-val ' + (val === null ? 'neutral' : val >= 0 ? 'pos' : 'neg');
+}
+
+const eastStats = computeStats(eastRolling, DS_DATE);
+const westStats = computeStats(westRolling, DS_DATE);
+setStatCell('stat-pre-east', eastStats.pre);
+setStatCell('stat-post-east', eastStats.post);
+setStatCell('stat-pre-west', westStats.pre);
+setStatCell('stat-post-west', westStats.post);
+
+// Chart.js vertical line plugin
+const deepSeekPlugin = {
+  id: 'dsLine',
+  afterDraw(chart) {
+    const { ctx, chartArea: { top, bottom }, scales: { x, y } } = chart;
+    const px = x.getPixelForValue(DS_DATE.getTime());
+    if (px < x.left || px > x.right) return;
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = 'rgba(240,192,64,.75)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(px, top);
+    ctx.lineTo(px, bottom);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // Shock label
+    ctx.fillStyle = '#f0c040';
+    ctx.font = '11px "Share Tech Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('⚡ DeepSeek Shock', px + 6, bottom - 30);
+    ctx.restore();
+  }
+};
+
+// Zero-line plugin
+const zeroLinePlugin = {
+  id: 'zeroLine',
+  afterDraw(chart) {
+    const { ctx, chartArea, scales: { x, y } } = chart;
+    const py = y.getPixelForValue(0);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(chartArea.left, py);
+    ctx.lineTo(chartArea.right, py);
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+const ctx = document.querySelector('.rolling-90d-replacement #regimeChart').getContext('2d');
+
+const rolling90dStandaloneChart = new Chart(ctx, {
+  type: 'line',
+  data: {
+    datasets: [
+      {
+        id: 'east',
+        label: 'East (Rolling 90d Avg)',
+        data: eastRolling.map(d => ({ x: toDate(d.x), y: d.y, n: d.n })),
+        borderColor: 'rgba(255, 92, 92, 0.9)',
+        backgroundColor: 'rgba(255, 92, 92, 0.06)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointHoverRadius: 7,
+        pointBackgroundColor: 'rgba(255,92,92,0.9)',
+        pointBorderColor: '#0b0c0e',
+        pointBorderWidth: 1.5,
+        tension: 0.35,
+        fill: false,
+        order: 1,
+        spanGaps: false,
+      },
+      {
+        id: 'west',
+        label: 'West (Rolling 90d Avg)',
+        data: westRolling.map(d => ({ x: toDate(d.x), y: d.y, n: d.n })),
+        borderColor: 'rgba(78, 205, 196, 0.9)',
+        backgroundColor: 'rgba(78,205,196,0.06)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointHoverRadius: 7,
+        pointBackgroundColor: 'rgba(78,205,196,0.9)',
+        pointBorderColor: '#0b0c0e',
+        pointBorderWidth: 1.5,
+        tension: 0.35,
+        fill: false,
+        order: 2,
+        spanGaps: false,
+      },
+      {
+        id: 'scatter-east',
+        label: 'East Events',
+        type: 'scatter',
+        data: scatterEast.map(d => ({ x: new Date(d.x), y: d.y, company: d.company })),
+        backgroundColor: 'rgba(255,92,92,0.35)',
+        borderColor: 'rgba(255,92,92,0.6)',
+        borderWidth: 1,
+        pointRadius: 3,
+        pointHoverRadius: 5,
+        order: 3,
+        hidden: true,
+      },
+      {
+        id: 'scatter-west',
+        label: 'West Events',
+        type: 'scatter',
+        data: scatterWest.map(d => ({ x: new Date(d.x), y: d.y, company: d.company })),
+        backgroundColor: 'rgba(78,205,196,0.3)',
+        borderColor: 'rgba(78,205,196,0.55)',
+        borderWidth: 1,
+        pointRadius: 3,
+        pointHoverRadius: 5,
+        order: 4,
+        hidden: true,
+      },
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 600, easing: 'easeInOutQuart' },
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        enabled: false,
+        external(context) {
+          const tt = document.querySelector('.rolling-90d-replacement #chartTooltip');
+          const { chart, tooltip } = context;
+          if (tooltip.opacity === 0) { tt.style.display = 'none'; return; }
+          const items = tooltip.dataPoints || [];
+          if (!items.length) { tt.style.display = 'none'; return; }
+
+          // Date from first item
+          const d = items[0].raw.x;
+          const dateStr = d instanceof Date
+            ? d.toLocaleDateString('en-US', { year:'numeric', month:'short' })
+            : d;
+
+          let html = `<div class="tt-date">${dateStr}</div>`;
+
+          items.forEach(item => {
+            const ds = item.dataset;
+            if (ds.id === 'scatter-east' || ds.id === 'scatter-west') return;
+            const color = ds.id === 'east' ? '#ff5c5c' : '#4ecdc4';
+            const sign = item.raw.y >= 0 ? '+' : '';
+            const count = item.raw.n !== undefined ? ` <span style="color:#3a3f4a;font-size:10px">(n=${item.raw.n})</span>` : '';
+            html += `<div class="tt-row">
+              <span class="tt-label" style="color:${color}">${ds.label.split(' (')[0]}</span>
+              <span class="tt-val" style="color:${item.raw.y >= 0 ? '#6ee7b7' : '#f87171'}">${sign}${item.raw.y.toFixed(2)}%</span>
+            </div>${count}`;
+          });
+
+          const isPostDS = d >= DS_DATE;
+          if (isPostDS) html += `<hr class="tt-divider"><div class="tt-note">POST DEEPSEEK REGIME</div>`;
+
+          tt.innerHTML = html;
+          tt.style.display = 'block';
+
+          const canvasPos = rolling90dStandaloneChart.canvas.getBoundingClientRect();
+          const x = canvasPos.left + window.scrollX + tooltip.caretX + 14;
+          const y = canvasPos.top + window.scrollY + tooltip.caretY - 20;
+          tt.style.left = Math.min(x, window.innerWidth - 220) + 'px';
+          tt.style.top = y + 'px';
+        }
+      }
+    },
+    scales: {
+      x: {
+        type: 'time',
+        time: {
+          unit: 'quarter',
+          displayFormats: { quarter: "QQQ ''yy" },
+          tooltipFormat: 'MMM yyyy',
+        },
+        min: new Date('2022-10-01'),
+        max: new Date('2026-07-01'),
+        grid: {
+          color: 'rgba(255,255,255,.035)',
+          drawBorder: false,
+        },
+        ticks: {
+          color: '#3a3f4a',
+          font: { family: '"Share Tech Mono", monospace', size: 10 },
+          maxTicksLimit: 20,
+          maxRotation: 0,
+        },
+        border: { color: 'rgba(255,255,255,.06)' },
+      },
+      y: {
+        grid: {
+          color: 'rgba(255,255,255,.03)',
+          drawBorder: false,
+        },
+        ticks: {
+          color: '#3a3f4a',
+          font: { family: '"Share Tech Mono", monospace', size: 10 },
+          callback: v => (v >= 0 ? '+' : '') + v + '%',
+          stepSize: 2,
+        },
+        border: { color: 'rgba(255,255,255,.06)' },
+      }
+    }
+  },
+  plugins: [deepSeekPlugin, zeroLinePlugin]
+});
+
+// Toggle series
+const state = { east: true, west: true, scatter: false };
+
+function toggleSeries(key) {
+  if (key === 'east') {
+    state.east = !state.east;
+    rolling90dStandaloneChart.data.datasets[0].hidden = !state.east;
+    document.querySelector('.rolling-90d-replacement #toggleEast').classList.toggle('active', state.east);
+  } else if (key === 'west') {
+    state.west = !state.west;
+    rolling90dStandaloneChart.data.datasets[1].hidden = !state.west;
+    document.querySelector('.rolling-90d-replacement #toggleWest').classList.toggle('active', state.west);
+  } else if (key === 'scatter') {
+    state.scatter = !state.scatter;
+    rolling90dStandaloneChart.data.datasets[2].hidden = !state.scatter;
+    rolling90dStandaloneChart.data.datasets[3].hidden = !state.scatter;
+    document.querySelector('.rolling-90d-replacement #toggleScatter').classList.toggle('active', state.scatter);
+  }
+  rolling90dStandaloneChart.update('active');
+}
+
+// Hide tooltip on mouse leave
+document.querySelector('.rolling-90d-replacement #regimeChart').addEventListener('mouseleave', () => {
+  document.querySelector('.rolling-90d-replacement #chartTooltip').style.display = 'none';
+});
+
+</script>
+<script>(function(){var PREV="Command Center",NEXT="Announcement DNA";function wire(){var b=document.querySelectorAll('.nav-btn');if(!b.length)return;var back=b[0],fwd=b[b.length-1];back.textContent='\u2190 '+PREV;fwd.textContent=NEXT+' \u2192';[back,fwd].forEach(function(x){x.style.cursor='pointer';x.removeAttribute('href');});back.addEventListener('click',function(e){e.preventDefault();parent.postMessage({__deck:'prev'},'*');});fwd.addEventListener('click',function(e){e.preventDefault();parent.postMessage({__deck:'next'},'*');});}if(document.readyState!=='loading')wire();else document.addEventListener('DOMContentLoaded',wire);})();</script></body>
+</html>

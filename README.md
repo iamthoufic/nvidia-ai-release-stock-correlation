@@ -11,6 +11,19 @@ The project has two parts:
 | **Before GPT** | 22 Jan 1999 (IPO) → 30 Nov 2022 | Daily (6,005 trading days) | Returns, volatility, distribution shape, extreme moves, stationarity |
 | **After GPT** | 30 Nov 2022 → 29 May 2026 | Daily (876 days) + **1-minute** (340,346 bars) | Event study of NVDA on **395 announcements from 17 AI companies**, plus 10 charts |
 
+### Presentation deck — *AI Ripple Effect*
+
+An interactive four-page deck lives in [`docs/`](docs/) and is served with GitHub Pages:
+
+| Page | File |
+|---|---|
+| 01 · Origin Story | [`docs/pages/01-origin-story.html`](docs/pages/01-origin-story.html) |
+| 02 · Command Center | [`docs/pages/02-command-center.html`](docs/pages/02-command-center.html) |
+| 03 · East vs West Deep Dive | [`docs/pages/03-east-vs-west-deep-dive.html`](docs/pages/03-east-vs-west-deep-dive.html) |
+| 04 · Announcement DNA | [`docs/pages/04-announcement-dna.html`](docs/pages/04-announcement-dna.html) |
+
+Controls: `←` / `→` to change page, `Space` to toggle auto-loop. To view it locally, run `python -m http.server --directory docs` and open http://localhost:8000.
+
 ---
 
 ## Team
@@ -57,6 +70,10 @@ nvidia-ai-release-stock-correlation/
 │   │           ├── NVDA_<company>_full_minutes.csv  # every minute bar of those days
 │   │           └── NVDA_<company>_summary.xml
 │   └── figures/                         # viz_V1 … viz_V10 PNGs
+│
+├── docs/                            # GitHub Pages site: "AI Ripple Effect" deck
+│   ├── index.html                   # deck shell (navigation, auto-loop)
+│   └── pages/01…04-*.html           # the four deck pages
 │
 ├── requirements.txt
 ├── .env.example                         # names of the API-key environment variables
