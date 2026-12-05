@@ -34,6 +34,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 import numpy as np
 import pandas as pd
+from PIL import Image, ImageDraw   # installed with matplotlib
 
 from announcements import ALL_COMPANIES
 from config import ANNOUNCEMENTS_DIR, FIGURES_DIR, MINUTE_CSV
@@ -74,11 +75,36 @@ def load_data():
     return daily, master
 
 
+CARD_PAD = 48       # px of white space around every chart, so all images share the same margin
+CARD_RADIUS = 36    # px corner radius
+CARD_BORDER = (208, 215, 222, 255)   # EDGE as RGBA
+
+
+def round_card(path) -> None:
+    """Pad the saved chart with white, round its corners (transparent outside) and add a thin border."""
+    chart = Image.open(path).convert("RGBA")
+    w, h = chart.width + 2 * CARD_PAD, chart.height + 2 * CARD_PAD
+    card = Image.new("RGBA", (w, h), (255, 255, 255, 255))
+    card.paste(chart, (CARD_PAD, CARD_PAD))
+
+    # draw the mask and border at 4x and scale down, for smooth anti-aliased curves
+    k = 4
+    mask = Image.new("L", (w * k, h * k), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * k - 1, h * k - 1), CARD_RADIUS * k, fill=255)
+    border = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
+    ImageDraw.Draw(border).rounded_rectangle((0, 0, w * k - 1, h * k - 1), CARD_RADIUS * k,
+                                             outline=CARD_BORDER, width=2 * k)
+    card.putalpha(mask.resize((w, h), Image.LANCZOS))
+    card.alpha_composite(border.resize((w, h), Image.LANCZOS))
+    card.save(path, optimize=True)
+
+
 def save(fig, name: str) -> None:
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
     path = FIGURES_DIR / f"{name}.png"
-    fig.savefig(path, dpi=150, bbox_inches="tight", facecolor=BG)
+    fig.savefig(path, dpi=150, bbox_inches="tight", pad_inches=0.15, facecolor=BG)
+    round_card(path)
     if "--show" in sys.argv:
         plt.show()
     plt.close(fig)
