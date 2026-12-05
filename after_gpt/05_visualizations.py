@@ -38,19 +38,21 @@ import pandas as pd
 from announcements import ALL_COMPANIES
 from config import ANNOUNCEMENTS_DIR, FIGURES_DIR, MINUTE_CSV
 
-BG = "#0f1117"
-TITLE = "#e6edf3"
-MUTED = "#8b949e"
+BG = "#ffffff"
+TITLE = "#1f2328"
+MUTED = "#57606a"
+EDGE = "#d0d7de"
+PANEL = "#f6f8fa"
 UP, DOWN = "#2ea043", "#e74c3c"
-NVDA_GREEN = "#76b900"
+NVDA_GREEN = "#5a8f00"
 
 COMPANY_COLORS = {c.display_name: c.color for c in ALL_COMPANIES}
-GEO_COLORS = {"USA": "#3b82f6", "China": "#ef4444", "Europe": "#f59e0b", "India": "#10b981"}
+GEO_COLORS = {"USA": "#3b82f6", "China": "#8b5cf6", "Europe": "#f59e0b", "India": "#10b981"}
 
 plt.rcParams.update({
-    "figure.facecolor": BG, "axes.facecolor": BG, "axes.edgecolor": "#2a2d3a",
-    "axes.labelcolor": "#c9d1d9", "xtick.color": MUTED, "ytick.color": MUTED,
-    "text.color": "#c9d1d9", "grid.color": "#21262d", "grid.linewidth": 0.6,
+    "figure.facecolor": BG, "axes.facecolor": BG, "axes.edgecolor": EDGE,
+    "axes.labelcolor": TITLE, "xtick.color": MUTED, "ytick.color": MUTED,
+    "text.color": TITLE, "grid.color": "#d8dee4", "grid.linewidth": 0.6,
     "font.family": "DejaVu Sans", "figure.dpi": 140,
 })
 
@@ -103,7 +105,7 @@ def v1_timeline(daily, master):
                    alpha=0.35, linewidth=0.7, zorder=3)
     ax.legend(handles=[mpatches.Patch(color=c, label=n) for n, c in COMPANY_COLORS.items()],
               loc="upper left", ncol=3, fontsize=6.5, framealpha=0.2,
-              labelcolor="white", facecolor=BG, edgecolor="#2a2d3a")
+              labelcolor=TITLE, facecolor=BG, edgecolor=EDGE)
     ax.set_title("NVDA Stock Price vs All AI Company Announcements (Nov 2022 – May 2026)",
                  fontsize=13, pad=14, color=TITLE)
     ax.set_xlabel("Date")
@@ -149,7 +151,7 @@ def v3_up_vs_down(master):
                  "(by Company — % shows fraction that were UP days)",
                  fontsize=12, pad=12, color=TITLE)
     ax.set_ylabel("Number of Announcement Days")
-    ax.legend(fontsize=9, facecolor=BG, edgecolor="#2a2d3a", labelcolor="white")
+    ax.legend(fontsize=9, facecolor=BG, edgecolor=EDGE, labelcolor=TITLE)
     ax.grid(True, axis="y", alpha=0.3, zorder=0)
     save(fig, "viz_V3_up_vs_down_stacked")
 
@@ -163,13 +165,13 @@ def v4_scatter(master):
                    edgecolors="none", zorder=4)
     extremes = pd.concat([master.nlargest(3, "Pct_Change_%"), master.nsmallest(3, "Pct_Change_%")])
     for _, row in extremes.iterrows():
-        ax.annotate(f"{row['Company'][:12]}\n{row['Announcement'][:30]}…\n{row['Pct_Change_%']:+.1f}%",
+        ax.annotate(f"{row['Company']}\n{row['Announcement'][:34]}…\n{row['Pct_Change_%']:+.1f}%",
                     xy=(row["Date"], row["Pct_Change_%"]),
                     xytext=(15, 15 if row["Pct_Change_%"] > 0 else -35),
-                    textcoords="offset points", fontsize=6, color=TITLE,
+                    textcoords="offset points", fontsize=7, color=TITLE,
                     arrowprops=dict(arrowstyle="->", color=MUTED, lw=0.7),
-                    bbox=dict(boxstyle="round,pad=0.2", facecolor="#161b22",
-                              edgecolor="#2a2d3a", alpha=0.8))
+                    bbox=dict(boxstyle="round,pad=0.2", facecolor=PANEL,
+                              edgecolor=EDGE, alpha=0.95))
     ax.set_title("NVDA Daily % Change on Every AI Announcement Day\n(Each dot = one announcement event)",
                  fontsize=12, pad=12, color=TITLE)
     ax.set_xlabel("Date")
@@ -177,7 +179,7 @@ def v4_scatter(master):
     ax.yaxis.set_major_formatter(ticker.FormatStrFormatter("%.1f%%"))
     ax.grid(True, alpha=0.25, zorder=0)
     ax.legend(loc="upper left", fontsize=6.5, ncol=2, facecolor=BG,
-              edgecolor="#2a2d3a", labelcolor="white", framealpha=0.3)
+              edgecolor=EDGE, labelcolor=TITLE, framealpha=0.3)
     date_axis(ax)
     save(fig, "viz_V4_scatter_all_events")
 
@@ -188,6 +190,7 @@ def v5_heatmap(master):
     pivot = pivot.loc[pivot.mean(axis=1).sort_values(ascending=False).index]
     limit = np.nanmax(np.abs(pivot.values))
     fig, ax = plt.subplots(figsize=(11, 9))
+    ax.set_facecolor(PANEL)
     im = ax.imshow(pivot.values, cmap="RdYlGn", vmin=-limit, vmax=limit, aspect="auto")
     ax.set_xticks(range(len(pivot.columns)))
     ax.set_xticklabels(pivot.columns)
@@ -211,7 +214,7 @@ def v6_boxplot(master):
     fig, ax = plt.subplots(figsize=(15, 8))
     bp = ax.boxplot([master.loc[master["Company"] == c, "Pct_Change_%"].values for c in order],
                     patch_artist=True, showfliers=True,
-                    medianprops=dict(color="white", linewidth=1.5),
+                    medianprops=dict(color=TITLE, linewidth=1.5),
                     whiskerprops=dict(color=MUTED, linewidth=0.8),
                     capprops=dict(color=MUTED, linewidth=0.8),
                     flierprops=dict(marker="o", markersize=3, alpha=0.5, linestyle="none"))
@@ -254,7 +257,7 @@ def v7_rolling_density(daily, master):
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax1.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=9, facecolor=BG,
-               edgecolor="#2a2d3a", labelcolor="white")
+               edgecolor=EDGE, labelcolor=TITLE)
     ax1.set_title("NVDA Stock Price vs Rolling 90-Day AI Announcement Frequency\n"
                   "(Does announcement density correlate with NVDA price surges?)",
                   fontsize=12, pad=12, color=TITLE)
@@ -279,9 +282,10 @@ def v8_geography(master):
         ax.errorbar(sub["mean"], range(len(sub)), xerr=sem, fmt="none", color=MUTED,
                     capsize=3, linewidth=0.8, zorder=4)
         for bar, val in zip(bars, sub["mean"]):
-            ax.text(val + (0.05 if val >= 0 else -0.05), bar.get_y() + bar.get_height() / 2,
-                    f"{val:+.2f}%", va="center", ha="left" if val >= 0 else "right",
-                    fontsize=7, color=TITLE)
+            # value sits just above the bar, clear of the error bar
+            ax.text(val / 2, bar.get_y() + bar.get_height() + 0.04,
+                    f"{val:+.2f}%", va="bottom", ha="center", fontsize=7.5, color=TITLE)
+        ax.set_ylim(-0.6, len(sub) - 0.15)  # headroom for the value label above the top bar
         ax.axvline(0, color=MUTED, linewidth=0.7, linestyle="--", zorder=2)
         ax.set_title(geo, fontsize=11, color=GEO_COLORS[geo], pad=8)
         ax.set_xlabel("Avg NVDA %Δ", fontsize=8)
@@ -314,7 +318,7 @@ def v9_cumulative(daily, master):
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax1.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=9, facecolor=BG,
-               edgecolor="#2a2d3a", labelcolor="white", framealpha=0.3)
+               edgecolor=EDGE, labelcolor=TITLE, framealpha=0.3)
     ax1.set_title("NVDA Cumulative Return vs Cumulative AI Announcement Events\n(Nov 2022 → May 2026)",
                   fontsize=12, pad=12, color=TITLE)
     ax1.grid(True, alpha=0.2, zorder=0)
@@ -332,8 +336,9 @@ def v10_extremes(master):
     for i, (val, (_, row)) in enumerate(zip(values, extremes.iterrows())):
         ann = row["Announcement"]
         short = ann[:45] + "…" if len(ann) > 45 else ann
-        ax.text(val + (0.1 if val >= 0 else -0.1), i, f"{val:+.2f}%  •  {short}",
-                va="center", ha="left" if val >= 0 else "right", fontsize=7.5, color=TITLE)
+        # label on the empty side of the zero line so it never overlaps the bar or the y labels
+        ax.text(-0.2 if val >= 0 else 0.2, i, f"{val:+.2f}%  •  {short}",
+                va="center", ha="right" if val >= 0 else "left", fontsize=8, color=TITLE)
     ax.set_yticks(range(len(values)))
     ax.set_yticklabels([f"{r['Date']:%d %b %Y}\n{r['Company'][:18]}" for _, r in extremes.iterrows()],
                        fontsize=8)
